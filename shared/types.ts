@@ -4,7 +4,7 @@
 export type Level = "Foundational" | "Intermediate" | "Advanced" | "Expert";
 export const LEVELS: Level[] = ["Foundational", "Intermediate", "Advanced", "Expert"];
 
-// Internal identifiers (Level, DomainId, competency id, EvidenceDimension, QuestionType, etc.)
+// Internal identifiers (Level, DomainId, competency id, EvidenceDimension, etc.)
 // always stay in this canonical English form, everywhere — engine logic, comparisons, storage.
 // Only *display* text (names, descriptions, descriptor bullets, question prompts, report copy,
 // UI chrome) is localized. This keeps scoring/adaptive logic language-agnostic.
@@ -74,53 +74,23 @@ export type EvidenceDimension =
   | "Impact"
   | "OrganisationalInfluence";
 
-export type QuestionType =
-  | "behavioral"
-  | "scenario"
-  | "experience"
-  | "scope"
-  | "responsibility"
-  | "outcome"
-  | "evidence"
-  | "reflective"
-  | "scale"
-  | "frequency"
-  | "confidence"
-  | "factual"
-  | "evidence-selection";
-
-export type ResponseFormat = "free-text" | "single-select" | "multi-select" | "scale-1-5" | "frequency-select";
-
-export interface QuestionOption {
-  value: string;
-  label: string;
-  /** Signal strength (0-1) this option contributes toward each level, used only by scale/select questions. */
-  levelSignal?: Partial<Record<Level, number>>;
-}
-
-export interface SourceDescriptorRef {
-  competencyId: string;
-  level: Level;
-  descriptorIndex: number;
-  text: string;
-}
-
 export interface Question {
   id: string;
   competencyId: string;
-  /** The two (or more) levels this question is designed to discriminate between. */
-  targetLevels: Level[];
   dimension: EvidenceDimension;
-  type: QuestionType;
   prompt: string;
-  guidance?: string;
+  guidance: string;
   why: string;
-  responseFormat: ResponseFormat;
-  options?: QuestionOption[];
-  sourceDescriptors: SourceDescriptorRef[];
-  /** Flagship = hand-crafted; generated = template-produced from descriptor text. */
-  origin: "flagship" | "generated";
 }
+
+/** The behaviours of one level, offered as tick boxes under the question. */
+export interface BehaviourGroup {
+  level: Level;
+  items: string[];
+}
+
+/** Ticked behaviour positions, per level. */
+export type BehaviourTicks = Partial<Record<Level, number[]>>;
 
 export type EvidenceSourceType = "self-reported" | "documentary" | "scenario-performance" | "inferred";
 
@@ -183,8 +153,6 @@ export interface CompetencyAssessmentState {
   competencyId: string;
   relevanceCurrent: Relevance;
   relevanceTarget: Relevance;
-  /** Answers in a row that did not reach the next level. */
-  missesAtRung?: number;
   askedQuestionIds: string[];
   evidence: Evidence[];
   status: "not-started" | "in-progress" | "sufficient" | "skipped-low-relevance";

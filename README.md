@@ -1,6 +1,6 @@
 # RM Comp Self-Assessment Tool
 
-An adaptive, evidence-based self-assessment tool for research managers and research-management
+A role-adapted, evidence-based self-assessment tool for research managers and research-management
 professionals, built against the **European Competence Framework for Research Managers (RM Comp)**
 (European Commission, Research and Innovation, 2025 — `RM_Comp_Assesment.pdf`).
 
@@ -76,17 +76,16 @@ completed session's direct link somewhere public.
 |---|---|
 | Structured RM Comp dataset (50 competencies, 7 domains, verbatim descriptors) | `shared/framework.json` |
 | Role-profile relevance layer (application-layer, not RM Comp) | `shared/roleProfiles.json` |
-| Question generation engine (descriptor-traceable) | `server/src/engine/questionBank.ts`, `flagshipQuestions.ts` |
+| One question per competency | `server/src/engine/questionBank.ts` |
 | Evidence evaluator (written example + ticked behaviours) | `server/src/engine/evidenceEvaluator.ts` |
-| Optional LLM evidence evaluator | `server/src/engine/llmService.ts` |
-| Adaptive assessment engine | `server/src/engine/adaptiveEngine.ts` |
+| Assessment engine | `server/src/engine/adaptiveEngine.ts` |
 | Scoring / gap-analysis / report engine | `server/src/engine/scoringEngine.ts` |
 | Evidence upload (CV/JD/etc.) | `server/src/lib/documentExtract.ts`, `engine/documentaryEvidence.ts` |
 | Session persistence (pause/resume) | `server/src/store/sessionStore.ts` |
 | REST API | `server/src/routes/*.ts` |
 | Framework fidelity validator | `server/src/lib/fidelityCheck.ts` |
 | Test suite | `server/src/**/__tests__/*.test.ts` |
-| Full 8-step UI (mode → role → evidence → adaptive Q&A → dashboard → gaps → report) | `client/src/pages/*.tsx` |
+| Full 8-step UI (mode → role → evidence → questions → dashboard → gaps → report) | `client/src/pages/*.tsx` |
 | Dashboard (heatmap, current-vs-target, priority board) | `client/src/components/*.tsx` |
 | Report (view + PDF print + JSON/CSV export) | `client/src/pages/Report.tsx` |
 | Turkish translation (framework + role profiles) | `shared/framework.tr.json`, `shared/roleProfiles.tr.json` |
@@ -102,7 +101,7 @@ rm-comp-assessment/
   server/            # Express + TypeScript. Owns ALL scoring logic — the client never scores itself.
     src/
       lib/           # framework loader, document text extraction, fidelity checker
-      engine/        # question generation, evidence evaluation, adaptive engine, scoring
+      engine/        # questions, evidence evaluation, assessment engine, scoring
       routes/        # REST endpoints
       store/         # JSON-file session persistence (server/data/sessions/<id>.json)
   client/            # React + Vite + TypeScript + Tailwind. Rendering only.
@@ -130,14 +129,14 @@ silently filling it in or silently failing).
 
 `shared/roleProfiles.json` is a **separate, clearly-labelled application layer** — 12 role
 profiles (Research Support, Grant/Proposal Management, Post-Award Management, etc.) used only to
-weight which competencies get more questions and to suggest (never impose) a starting target
+decide which competencies are asked about and to suggest (never impose) a starting target
 level. Every place this appears in the UI says explicitly that it isn't part of RM Comp.
 
 ## Internationalization (English / Turkish)
 
 **Design principle: internal identifiers stay canonical English everywhere; only display text is
-localized.** `Level` values (`"Foundational"`, `"Advanced"`, …), competency/domain ids, dimension
-and question-type enums are never translated — all comparison, sorting, and scoring logic in
+localized.** `Level` values (`"Foundational"`, `"Advanced"`, …), competency/domain ids, and dimension
+enums are never translated — all comparison, sorting, and scoring logic in
 `adaptiveEngine.ts` / `scoringEngine.ts` is completely language-agnostic. Only the *text shown to
 the user* is swapped, via a display-only `levelLabel(level, lang)` helper on both sides.
 
@@ -147,46 +146,30 @@ the user* is swapped, via a display-only `levelLabel(level, lang)` helper on bot
   per-level if a translation is missing or has a mismatched bullet count** rather than silently
   showing nothing — and the fidelity checker (`translationParity` in its report) treats any such
   fallback as a failure, so a translation gap can't ship unnoticed.
-- The question bank (`questionBank.ts`, `flagshipQuestions.ts`), evidence heuristics
+- The question wording (`i18n/questionText.ts`), evidence heuristics
   (`i18n/textAnalysis.ts` — Turkish-aware tokenization, stopwords, and outcome-verb/vague-language
   detection using stem matching since Turkish is agglutinative), and all report/gap-analysis prose
   (`i18n/reportText.ts`) are fully bilingual, generated per-session from `session.lang`.
 - A session's language is fixed at creation (`POST /api/sessions` takes `{ lang }`) and never
   changes — the toggle in the header is disabled once a session exists, so a session can't end up
   with mixed-language questions and answers.
-- Optional LLM-assisted evaluation (see below) needs no special handling for Turkish: the
-  localized competency object (already in Turkish) is simply what gets passed into the prompt.
 
-## How adaptive questioning works
+## How the assessment works
 
-1. **Question generation** (`questionBank.ts`): for every competency, and for every level boundary
-   that has descriptors on both sides (F↔I, I↔A, A↔E), the engine generates 4 questions — one
-   behavioural free-text prompt, one autonomy/scope structured question, one
-   frequency/consistency question, and one outcome/evidence question — each one quoting the actual
-   descriptor bullet(s) it's testing. A handful of competencies (Research Project Management,
-   Pre-Award, Post-Award, People Management, Strategic Planning, Key Stakeholder Engagement) also
-   have hand-crafted scenario questions with graded multiple-choice options. This produces 853
-   traceable questions from the 50-competency framework — verified by the fidelity checker, which
-   fails the build if any question can't be traced back to real descriptor text.
+1. **Which competencies** (`roleEngine.ts`):
+   - *Quick:* 7, one per domain — the most relevant one for the selected role profiles.
+   - *Standard:* every competency of high or medium relevance (24–45 with one profile).
+   - *Full:* all 50.
+   - *Targeted:* the ones the user picks.
 
-2. **Evidence evaluation** (`evidenceEvaluator.ts`): each written question comes with tick boxes
-   listing the behaviours of the level being tested. A level is supported by an example of at least
-   25 own words (framework sentences pasted in don't count) **and** at least half of its behaviours
-   ticked. Wording is not matched against the framework, and the tool cannot verify that an example
-   is true or relevant, so results are partly self-declared; the text and ticks are stored for
-   review. Scenario multiple-choice questions use pre-authored level weights. Uploaded documents are
-   keyword-matched with a capped signal and cannot establish a level above the entry level. The
-   optional LLM scoring no longer applies to written answers.
+2. **One question per competency** (`questionBank.ts`): a request for one real example, quoting the
+   competency description, with the behaviours of every level listed underneath as tick boxes.
 
-3. **Adaptive engine** (`adaptiveEngine.ts`): RM Comp levels are treated as a ladder.
-   - Every competency first gets an opening question (highest role relevance first); after that,
-     one competency is finished before the next.
-   - The next question always tests the first level above the one already supported. One answer
-     can raise the level by at most one step.
-   - A competency closes after two answers in a row fail to reach the next level, at Expert, or at
-     the mode-dependent question cap.
-   - Autonomy and frequency self-ratings are not asked: they are generic ticks that could climb
-     the ladder without any example.
+3. **Scoring** (`evidenceEvaluator.ts`): RM Comp levels are treated as a ladder. A level counts when
+   the example has at least 25 own words (framework sentences pasted in don't count) **and** at least
+   half of the behaviours are ticked at that level and at every level below it. Wording is not matched
+   against the framework, and the tool cannot verify that an example is true or relevant, so results
+   are partly self-declared; the text and ticks are stored for review.
 
 4. **Conservative award rule**: a level needs direct evidence with signal ≥ 0.35 (weaker evidence
    is credited at the entry level only). Low-specificity answers are gated independently of the
@@ -207,21 +190,13 @@ a future role, or both (`RoleProfile.tsx`).
 - **Documentary** (uploaded CV/JD/etc.) — extracted via `pdf-parse` / `mammoth`, then matched
   against descriptor vocabulary in `documentaryEvidence.ts`. Deliberately capped low (max signal
   0.3): on its own it can credit the entry level at most.
-- **Scenario-performance** — graded multiple-choice scenario responses. One can raise a level by
-  one step without a written example.
 - Documents are processed locally by this app's own server.
-
-## LLM use
-
-`llmService.ts` remains in the code but is not used for written answers since the checklist rule
-replaced free-text scoring.
 
 ## Known limitations
 
 - Results are partly self-declared: the tool checks that an example is long enough and own-worded,
   not that it is true, relevant to the competency, or different from other answers.
-- Only 6 competencies have hand-crafted scenario questions; the rest use the template-generated
-  set.
+- Each competency rests on a single example. In Quick mode a domain level rests on one competency.
 - Document extraction supports `.txt`, `.md`, `.pdf`, `.docx`. No OCR for scanned/image-only PDFs.
 - Session storage is flat JSON files — fine for individual/small-team local use, not designed for
   concurrent multi-tenant production load.
@@ -240,8 +215,8 @@ replaced free-text scoring.
 
 `server/src/lib/fidelityCheck.ts` (also `GET /api/fidelity`, also run automatically in
 `npm test`) checks: all 50 competencies and 7 domains are present; every level's descriptors match
-the source verbatim; every generated question (in **both** English and Turkish) traces to real
-descriptor text or the competency's own description; any gap in level coverage (like the one
+the source verbatim; every question (in **both** English and Turkish) quotes the competency's own
+description; any gap in level coverage (like the one
 documented gap above) is an expected, labelled one rather than a silent omission; and the Turkish
 translation overlay has full structural parity with English (same competencies present, same
 levels populated, same bullet count per level) — a mismatch here is exactly the kind of thing that

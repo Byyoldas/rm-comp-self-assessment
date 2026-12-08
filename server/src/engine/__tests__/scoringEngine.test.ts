@@ -1,18 +1,17 @@
 import { describe, it, expect } from "vitest";
 import { computeGap, summarizeDomainLevel } from "../scoringEngine.js";
 import { initCompetencyState, recordAnswer } from "../adaptiveEngine.js";
-import { questionsForCompetency } from "../questionBank.js";
+import { questionFor } from "../questionBank.js";
 
 const COMPETENCY = "pre-award";
 
 describe("scoringEngine: gap analysis", () => {
   it("returns null (no gap) when current level already meets or exceeds target", () => {
     let state = initCompetencyState(COMPETENCY, "High", "High");
-    const opening = questionsForCompetency(COMPETENCY).find((q) => q.id.endsWith("__opening"))!;
     state = recordAnswer(
       state,
-      opening,
-      { levelSignal: { Foundational: 0.9, Intermediate: 0.5 }, specificityScore: 0.8, selfClaimLevel: null, sourceType: "scenario-performance", usedLLM: false },
+      questionFor(COMPETENCY),
+      { levelSignal: { Foundational: 0.9, Intermediate: 0.5 }, specificityScore: 0.8, selfClaimLevel: null, sourceType: "scenario-performance", behaviours: [] },
       "detailed concrete answer"
     );
     const gap = computeGap(state, "Foundational");
@@ -29,11 +28,10 @@ describe("scoringEngine: gap analysis", () => {
 
   it("quotes real descriptor text (not invented content) in missingBehaviours", () => {
     let state = initCompetencyState(COMPETENCY, "High", "High");
-    const opening = questionsForCompetency(COMPETENCY).find((q) => q.id.endsWith("__opening"))!;
     state = recordAnswer(
       state,
-      opening,
-      { levelSignal: { Foundational: 0.9 }, specificityScore: 0.8, selfClaimLevel: null, sourceType: "scenario-performance", usedLLM: false },
+      questionFor(COMPETENCY),
+      { levelSignal: { Foundational: 0.9 }, specificityScore: 0.8, selfClaimLevel: null, sourceType: "scenario-performance", behaviours: [] },
       "concrete example"
     );
     const gap = computeGap(state, "Intermediate");

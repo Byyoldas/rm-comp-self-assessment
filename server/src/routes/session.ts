@@ -1,14 +1,14 @@
 import { Router, type Request, type Response } from "express";
 import multer from "multer";
 import { randomUUID } from "node:crypto";
-import type { AssessmentMode, CompetencyAssessmentState, Lang, Level, UploadedDocument } from "../../../shared/types.js";
+import type { AssessmentMode, BehaviourTicks, Lang, Level, UploadedDocument } from "../../../shared/types.js";
 import { allCompetencies, getLocalizedCompetency } from "../lib/framework.js";
 import { extractText } from "../lib/documentExtract.js";
 import { createSession, loadSession, saveSession } from "../store/sessionStore.js";
-import { relevanceMap, activeCompetencyIds, maxQuestionsPerCompetency, suggestedTargetLevel } from "../engine/roleEngine.js";
-import { initCompetencyState, getNextQuestion, recordAnswer, finalizeIfSufficient, applyEvidence, behaviourChecklist } from "../engine/adaptiveEngine.js";
-import { evaluateExample, evaluateResponse } from "../engine/evidenceEvaluator.js";
-import { findQuestion } from "../engine/questionBank.js";
+import { relevanceMap, activeCompetencyIds, suggestedTargetLevel } from "../engine/roleEngine.js";
+import { initCompetencyState, nextCompetency, recordAnswer, applyEvidence, behaviourChecklist } from "../engine/adaptiveEngine.js";
+import { evaluateExample } from "../engine/evidenceEvaluator.js";
+import { questionFor } from "../engine/questionBank.js";
 import { extractDocumentaryEvidence } from "../engine/documentaryEvidence.js";
 import { buildReport } from "../engine/scoringEngine.js";
 
@@ -24,19 +24,9 @@ function requireSession(req: Request, res: Response) {
   return session;
 }
 
-function maxQFn(mode: AssessmentMode) {
-  return (_id: string, relevance: CompetencyAssessmentState["relevanceCurrent"]) => maxQuestionsPerCompetency(mode, relevance);
-}
-
 function computeProgress(session: ReturnType<typeof loadSession>) {
-  if (!session) return { total: 0, sufficient: 0, inProgress: 0, notStarted: 0 };
-  const states = Object.values(session.competencyStates);
-  return {
-    total: states.length,
-    sufficient: states.filter((s) => s.status === "sufficient" || s.status === "skipped-low-relevance").length,
-    inProgress: states.filter((s) => s.status === "in-progress").length,
-    notStarted: states.filter((s) => s.status === "not-started").length,
-  };
+  const states = Object.values(session?.competencyStates ?? {});
+  return { total: states.length, answered: states.filter((s) => s.askedQuestionIds.length > 0).length };
 }
 
 sessionRouter.post("/sessions", (req, res) => {
@@ -70,7 +60,7 @@ sessionRouter.post("/sessions/:id/role", (req, res) => {
   session.roleAnswers = req.body;
   const profileIds = req.body.selectedProfileIds ?? [];
   const relevance = relevanceMap(profileIds);
-  const ids = activeCompetencyIds(session.mode, relevance, session.targetedCompetencyIds);
+  const ids = activeCompetencyIds(session.mode, relevance, session.targetedCompetencyIds, profileIds);
 
   const suggested = (suggestedTargetLevel(profileIds, req.body.yearsExperienceBand ?? "3-5 years") as Level | null) ?? undefined;
   const futureOverride = req.body.futureRoleTargetLevelOverride as Level | undefined;
@@ -93,60 +83,37 @@ sessionRouter.post("/sessions/:id/role", (req, res) => {
 sessionRouter.get("/sessions/:id/next-question", (req, res) => {
   const session = requireSession(req, res);
   if (!session) return;
-  const activeIds = Object.keys(session.competencyStates);
-  const result = getNextQuestion(session.competencyStates, activeIds, maxQFn(session.mode), session.lang);
-  if (!result) {
+  const competencyId = nextCompetency(session.competencyStates);
+  if (!competencyId) {
     return res.json({ done: true, progress: computeProgress(session) });
   }
-  const competency = getLocalizedCompetency(result.competencyId, session.lang);
+  const competency = getLocalizedCompetency(competencyId, session.lang);
   res.json({
     done: false,
-    competencyId: result.competencyId,
+    competencyId,
     competencyName: competency.name,
     domain: competency.domain,
-    question: result.question,
-    checklist: behaviourChecklist(session.competencyStates[result.competencyId], result.question, session.lang)?.items ?? [],
+    question: questionFor(competencyId, session.lang),
+    checklist: behaviourChecklist(competencyId, session.lang),
     progress: computeProgress(session),
   });
 });
 
-sessionRouter.post("/sessions/:id/answer", async (req, res) => {
+sessionRouter.post("/sessions/:id/answer", (req, res) => {
   const session = requireSession(req, res);
   if (!session) return;
-  const { competencyId, questionId, response, behaviours } = req.body as {
-    competencyId: string;
-    questionId: string;
-    response: string | string[];
-    behaviours?: unknown;
-  };
+  const { competencyId, response, behaviours } = req.body as { competencyId: string; response: unknown; behaviours?: BehaviourTicks };
 
   const state = session.competencyStates[competencyId];
-  const question = findQuestion(competencyId, questionId, session.lang);
-  if (!state || !question) return res.status(400).json({ error: "Unknown competency or question for this session" });
+  if (!state) return res.status(400).json({ error: "Unknown competency for this session" });
+  if (state.askedQuestionIds.length > 0) return res.status(409).json({ error: "This competency has already been answered" });
 
-  const competency = getLocalizedCompetency(competencyId, session.lang);
-  const rawResponseText = Array.isArray(response) ? response.join(", ") : String(response ?? "");
-  const checklist = behaviourChecklist(state, question, session.lang);
-  let evaluation;
-  if (checklist) {
-    const ticked = checklist.items.filter((_, i) => Array.isArray(behaviours) && behaviours.includes(i));
-    evaluation = { ...evaluateExample(competency, checklist.level, ticked.length, rawResponseText, session.lang), behaviours: ticked };
-  } else {
-    evaluation = await evaluateResponse(question, competency, response, session.lang);
-  }
-
-  let newState = recordAnswer(state, question, evaluation, rawResponseText, session.lang);
-  newState = finalizeIfSufficient(newState, maxQuestionsPerCompetency(session.mode, newState.relevanceCurrent));
-  session.competencyStates[competencyId] = newState;
+  const text = typeof response === "string" ? response : "";
+  const evaluation = evaluateExample(getLocalizedCompetency(competencyId, session.lang), behaviours, text, session.lang);
+  session.competencyStates[competencyId] = recordAnswer(state, questionFor(competencyId, session.lang), evaluation, text, session.lang);
   saveSession(session);
 
-  const next = getNextQuestion(session.competencyStates, Object.keys(session.competencyStates), maxQFn(session.mode), session.lang);
-  res.json({
-    state: newState,
-    done: !next,
-    next: next ? { competencyId: next.competencyId, question: next.question } : null,
-    progress: computeProgress(session),
-  });
+  res.json({ done: !nextCompetency(session.competencyStates), progress: computeProgress(session) });
 });
 
 sessionRouter.post("/sessions/:id/target-level", (req, res) => {

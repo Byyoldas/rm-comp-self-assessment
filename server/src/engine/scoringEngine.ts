@@ -114,7 +114,7 @@ function buildRow(state: CompetencyAssessmentState, lang: Lang): CompetencyRepor
   const currentIdx = levelIndex(state.currentLevelEstimate);
   const level = state.currentLevelEstimate;
   // Prefer what the person actually ticked for this level over the level's full descriptor list.
-  const ticked = level ? [...new Set(state.evidence.filter((e) => (e.levelSignal[level] ?? 0) >= 0.35).flatMap((e) => e.behaviours ?? []))] : [];
+  const ticked = level ? [...new Set(state.evidence.flatMap((e) => e.behaviours ?? []).filter((b) => c.levels[level]?.includes(b)))] : [];
   const demonstrated = ticked.length > 0 ? ticked : level ? c.levels[level] ?? [] : [];
   const nextLevel = currentIdx >= 0 && currentIdx < LEVELS.length - 1 ? LEVELS[currentIdx + 1] : null;
   const notYet = nextLevel ? (c.levels[nextLevel] ?? []).slice(0, 3) : [];

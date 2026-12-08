@@ -14,20 +14,15 @@ describe("framework fidelity", () => {
     expect(framework.competencies.length).toBe(50);
   });
 
-  it("every question's source descriptor text matches the framework verbatim", () => {
+  it("every question quotes its competency description in both languages", () => {
     const report = runFidelityCheck();
-    expect(report.questionsReferencingUnknownDescriptors).toEqual([]);
-  });
-
-  it("every generated question (other than opening questions) traces to a source descriptor", () => {
-    const report = runFidelityCheck();
-    expect(report.questionsWithoutSourceDescriptors).toEqual([]);
+    expect(report.questionsNotQuotingDescription).toEqual([]);
   });
 
   it("the Turkish translation overlay has full structural parity with the English source", () => {
     const report = runFidelityCheck();
     expect(report.translationParity.missingCompetencies).toEqual([]);
     expect(report.translationParity.mismatchedCompetencies).toEqual([]);
-    expect(report.translationParity.totalGeneratedQuestionsTr).toBe(report.totalGeneratedQuestions);
+    expect(report.translationParity.totalQuestionsTr).toBe(report.totalQuestions);
   });
 });

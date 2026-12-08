@@ -1,23 +1,23 @@
 import { useEffect, useState } from "react";
-import type { AssessmentSession, Framework, Lang, Question } from "../../../shared/types";
+import type { AssessmentSession, BehaviourGroup, BehaviourTicks, Framework, Lang, Level, Question } from "../../../shared/types";
 import { api } from "../api";
 import { STRINGS } from "../i18n/strings";
+import { levelLabel } from "../lib/levelColors";
 
 interface Loaded {
   competencyId: string;
   competencyName: string;
   domain: string;
   question: Question;
-  checklist: string[];
+  checklist: BehaviourGroup[];
 }
 
 export default function Questioning({ lang, session, framework, onDone }: { lang: Lang; session: AssessmentSession; framework: Framework; onDone: () => void }) {
   const s = STRINGS[lang].questioning;
   const [current, setCurrent] = useState<Loaded | null>(null);
-  const [progress, setProgress] = useState({ total: 0, sufficient: 0, inProgress: 0, notStarted: 0 });
+  const [progress, setProgress] = useState({ total: 0, answered: 0 });
   const [textResponse, setTextResponse] = useState("");
-  const [selected, setSelected] = useState<string | null>(null);
-  const [ticked, setTicked] = useState<number[]>([]);
+  const [ticked, setTicked] = useState<BehaviourTicks>({});
   const [submitting, setSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -27,8 +27,7 @@ export default function Questioning({ lang, session, framework, onDone }: { lang
   const loadNext = async () => {
     setLoading(true);
     setTextResponse("");
-    setSelected(null);
-    setTicked([]);
+    setTicked({});
     try {
       const res = await api.nextQuestion(session.id);
       setProgress(res.progress);
@@ -49,16 +48,19 @@ export default function Questioning({ lang, session, framework, onDone }: { lang
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const toggle = (level: Level, i: number) =>
+    setTicked((t) => {
+      const at = t[level] ?? [];
+      return { ...t, [level]: at.includes(i) ? at.filter((x) => x !== i) : [...at, i] };
+    });
+
   const submit = async () => {
-    if (!current) return;
-    const q = current.question;
-    const response = q.responseFormat === "single-select" || q.responseFormat === "frequency-select" ? selected : textResponse;
-    if (!response || (typeof response === "string" && response.trim().length === 0)) return;
+    if (!current || textResponse.trim().length === 0) return;
 
     setSubmitting(true);
     setError(null);
     try {
-      const res = await api.answer(session.id, current.competencyId, q.id, response, ticked);
+      const res = await api.answer(session.id, current.competencyId, textResponse, ticked);
       setProgress(res.progress);
       if (res.done) {
         onDone();
@@ -72,7 +74,7 @@ export default function Questioning({ lang, session, framework, onDone }: { lang
     }
   };
 
-  const percent = progress.total > 0 ? Math.round((progress.sufficient / progress.total) * 100) : 0;
+  const percent = progress.total > 0 ? Math.round((progress.answered / progress.total) * 100) : 0;
 
   if (loading && !current) {
     return <div className="text-center py-20 text-slate-400">{s.loadingNext}</div>;
@@ -85,7 +87,7 @@ export default function Questioning({ lang, session, framework, onDone }: { lang
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
         <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
-          <span>{s.coveredLabel(progress.sufficient, progress.total)}</span>
+          <span>{s.coveredLabel(progress.answered, progress.total)}</span>
           <span>{percent}%</span>
         </div>
         <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
@@ -100,54 +102,37 @@ export default function Questioning({ lang, session, framework, onDone }: { lang
         </div>
 
         <p className="text-lg text-slate-900 font-medium leading-snug mb-2">{q.prompt}</p>
-        {q.guidance && <p className="text-sm text-slate-500 mb-4">{q.guidance}</p>}
+        <p className="text-sm text-slate-500 mb-4">{q.guidance}</p>
 
         <details className="mb-4 text-xs text-slate-400">
           <summary className="cursor-pointer hover:text-slate-600">{s.whyLabel}</summary>
           <p className="mt-1">{q.why}</p>
         </details>
 
-        {(q.responseFormat === "single-select" || q.responseFormat === "frequency-select") && q.options && (
-          <div className="space-y-2">
-            {q.options.map((opt) => (
-              <button
-                key={opt.value}
-                onClick={() => setSelected(opt.value)}
-                className={"w-full text-left p-3 rounded-lg border text-sm transition-colors " + (selected === opt.value ? "bg-brand-50 border-brand-400" : "border-slate-200 hover:border-slate-300")}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-        )}
+        <textarea
+          key={q.id}
+          className="input min-h-[140px]"
+          value={textResponse}
+          onChange={(e) => setTextResponse(e.target.value)}
+          placeholder={s.placeholder}
+          autoFocus
+        />
 
-        {q.responseFormat === "free-text" && (
-          <textarea
-            className="input min-h-[140px]"
-            value={textResponse}
-            onChange={(e) => setTextResponse(e.target.value)}
-            placeholder={s.placeholder}
-            autoFocus
-          />
-        )}
-
-        {current.checklist.length > 0 && (
-          <fieldset className="mt-4">
-            <legend className="text-sm font-medium text-slate-700 mb-1">{s.checklistLegend}</legend>
-            <p className="text-xs text-slate-500 mb-2">{s.checklistHint}</p>
-            {current.checklist.map((item, i) => (
-              <label key={item} className="flex gap-2 items-start text-sm text-slate-600 py-1 cursor-pointer">
-                <input
-                  type="checkbox"
-                  className="mt-1"
-                  checked={ticked.includes(i)}
-                  onChange={() => setTicked((t) => (t.includes(i) ? t.filter((x) => x !== i) : [...t, i]))}
-                />
-                <span>{item}</span>
-              </label>
-            ))}
-          </fieldset>
-        )}
+        <div className="mt-5">
+          <h2 className="text-sm font-medium text-slate-700 mb-1">{s.checklistLegend}</h2>
+          <p className="text-xs text-slate-500 mb-3">{s.checklistHint}</p>
+          {current.checklist.map((group) => (
+            <fieldset key={group.level} className="mb-3">
+              <legend className="text-xs font-semibold uppercase text-slate-400 mb-1">{levelLabel(group.level, lang)}</legend>
+              {group.items.map((item, i) => (
+                <label key={item} className="flex gap-2 items-start text-sm text-slate-600 py-1 cursor-pointer">
+                  <input type="checkbox" className="mt-1" checked={ticked[group.level]?.includes(i) ?? false} onChange={() => toggle(group.level, i)} />
+                  <span>{item}</span>
+                </label>
+              ))}
+            </fieldset>
+          ))}
+        </div>
 
         {error && <p className="text-sm text-red-600 mt-2">{error}</p>}
 

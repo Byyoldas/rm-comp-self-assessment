@@ -3,6 +3,8 @@ import type {
   AssessmentMode,
   AssessmentReport,
   AssessmentSession,
+  BehaviourGroup,
+  BehaviourTicks,
   FeedbackEntry,
   Framework,
   Lang,
@@ -27,7 +29,7 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  health: () => req<{ ok: boolean; llmEnabled: boolean }>("/health"),
+  health: () => req<{ ok: boolean }>("/health"),
   getFramework: (lang: Lang = "en") => req<Framework>(`/framework?lang=${lang}`),
   getRoleProfiles: (lang: Lang = "en") => req<RoleProfilesFile>(`/role-profiles?lang=${lang}`),
   getFidelity: () => req<Record<string, unknown>>("/fidelity"),
@@ -43,17 +45,15 @@ export const api = {
     req<AssessmentSession>(`/sessions/${id}/role`, { method: "POST", body: JSON.stringify(roleAnswers) }),
 
   nextQuestion: (id: string) =>
-    req<{ done: boolean; competencyId?: string; competencyName?: string; domain?: string; question?: Question; checklist?: string[]; progress: { total: number; sufficient: number; inProgress: number; notStarted: number } }>(
+    req<{ done: boolean; competencyId?: string; competencyName?: string; domain?: string; question?: Question; checklist?: BehaviourGroup[]; progress: { total: number; answered: number } }>(
       `/sessions/${id}/next-question`
     ),
 
-  answer: (id: string, competencyId: string, questionId: string, response: string | string[], behaviours: number[] = []) =>
-    req<{
-      state: AssessmentSession["competencyStates"][string];
-      done: boolean;
-      next: { competencyId: string; question: Question } | null;
-      progress: { total: number; sufficient: number; inProgress: number; notStarted: number };
-    }>(`/sessions/${id}/answer`, { method: "POST", body: JSON.stringify({ competencyId, questionId, response, behaviours }) }),
+  answer: (id: string, competencyId: string, response: string, behaviours: BehaviourTicks) =>
+    req<{ done: boolean; progress: { total: number; answered: number } }>(`/sessions/${id}/answer`, {
+      method: "POST",
+      body: JSON.stringify({ competencyId, response, behaviours }),
+    }),
 
   setTargetLevel: (id: string, competencyId: string, targetLevelCurrentRole?: Level, targetLevelFutureRole?: Level) =>
     req(`/sessions/${id}/target-level`, { method: "POST", body: JSON.stringify({ competencyId, targetLevelCurrentRole, targetLevelFutureRole }) }),

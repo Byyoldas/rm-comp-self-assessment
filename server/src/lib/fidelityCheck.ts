@@ -1,8 +1,8 @@
 // Automated framework fidelity validation (requirement: PHASE 13 / section 35).
 // Checks that every competency/level from the source PDF is represented, that no
-// descriptor text has been altered, and that every generated question (in both
-// English and Turkish) traces back to real descriptor text (or, for opening
-// questions, the competency description itself). Also checks that the Turkish
+// descriptor text has been altered, and that every question (in both English and
+// Turkish) quotes its competency description verbatim. The behaviours ticked under
+// a question are the framework's own bullets, so they need no separate check. Also checks that the Turkish
 // translation overlay is structurally complete — same competencies, same levels,
 // same bullet counts — so a translation typo/omission can't silently fall back
 // to English without being reported.
@@ -10,12 +10,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { framework } from "./framework.js";
-import { allQuestions } from "../engine/questionBank.js";
+import { questionFor } from "../engine/questionBank.js";
 import type { Level } from "../../../shared/types.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const sharedDir = path.resolve(__dirname, "../../../shared");
-const frameworkTrRaw: { competencies: { id: string; levels: Partial<Record<Level, string[]>> }[] } = JSON.parse(
+const frameworkTrRaw: { competencies: { id: string; description?: string; levels: Partial<Record<Level, string[]>> }[] } = JSON.parse(
   fs.readFileSync(path.join(sharedDir, "framework.tr.json"), "utf-8")
 );
 
@@ -27,11 +27,10 @@ export interface FidelityReport {
   totalDescriptors: number;
   levelsPerCompetency: Record<string, string[]>;
   competenciesMissingLevels: { competencyId: string; missingLevels: string[]; expected: boolean }[];
-  totalGeneratedQuestions: number;
-  questionsWithoutSourceDescriptors: string[];
-  questionsReferencingUnknownDescriptors: string[];
+  totalQuestions: number;
+  questionsNotQuotingDescription: string[];
   domainsCovered: string[];
-  translationParity: { totalGeneratedQuestionsTr: number; mismatchedCompetencies: string[]; missingCompetencies: string[] };
+  translationParity: { totalQuestionsTr: number; mismatchedCompetencies: string[]; missingCompetencies: string[] };
   passed: boolean;
   issues: string[];
 }
@@ -42,27 +41,13 @@ const KNOWN_GAPS: Record<string, string[]> = {
 };
 
 function checkQuestionsForLang(lang: "en" | "tr", refFramework: typeof framework | typeof frameworkTrRaw, issues: string[]) {
-  const questions = allQuestions(lang);
-  const withoutSource = questions.filter((q) => q.sourceDescriptors.length === 0 && !q.id.endsWith("__opening")).map((q) => q.id);
-  const referencingUnknown: string[] = [];
-  for (const q of questions) {
-    for (const sd of q.sourceDescriptors) {
-      const c = refFramework.competencies.find((c) => c.id === sd.competencyId);
-      const bullets = (c?.levels as Partial<Record<Level, string[]>> | undefined)?.[sd.level] ?? [];
-      if (!bullets.includes(sd.text)) {
-        referencingUnknown.push(`[${lang}] ${q.id} -> ${sd.competencyId}/${sd.level}[${sd.descriptorIndex}]`);
-      }
-    }
+  const notQuoting = refFramework.competencies
+    .filter((c) => !c.description || !questionFor(c.id, lang).prompt.includes(c.description))
+    .map((c) => `[${lang}] ${c.id}`);
+  if (notQuoting.length > 0) {
+    issues.push(`${notQuoting.length} question(s) do not quote the ${lang} competency description verbatim: ${notQuoting.slice(0, 5).join("; ")}`);
   }
-  if (withoutSource.length > 0) {
-    issues.push(
-      `[${lang}] ${withoutSource.length} question(s) have no source descriptor reference (only the per-competency opening question may reference the competency description instead of a level descriptor).`
-    );
-  }
-  if (referencingUnknown.length > 0) {
-    issues.push(`[${lang}] ${referencingUnknown.length} question(s) reference descriptor text that does not match the ${lang} framework verbatim: ${referencingUnknown.slice(0, 5).join("; ")}${referencingUnknown.length > 5 ? "…" : ""}`);
-  }
-  return { withoutSource, referencingUnknown, count: questions.length };
+  return { notQuoting, count: refFramework.competencies.length };
 }
 
 export function runFidelityCheck(): FidelityReport {
@@ -127,11 +112,10 @@ export function runFidelityCheck(): FidelityReport {
     totalDescriptors,
     levelsPerCompetency,
     competenciesMissingLevels,
-    totalGeneratedQuestions: en.count,
-    questionsWithoutSourceDescriptors: en.withoutSource,
-    questionsReferencingUnknownDescriptors: en.referencingUnknown,
+    totalQuestions: en.count,
+    questionsNotQuotingDescription: [...en.notQuoting, ...tr.notQuoting],
     domainsCovered: framework.meta.domains.map((d) => d.id),
-    translationParity: { totalGeneratedQuestionsTr: tr.count, mismatchedCompetencies, missingCompetencies },
+    translationParity: { totalQuestionsTr: tr.count, mismatchedCompetencies, missingCompetencies },
     passed: issues.length === 0,
     issues,
   };

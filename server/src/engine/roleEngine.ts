@@ -1,12 +1,11 @@
 // Turns role-profile answers into per-competency relevance (High/Medium/Low) and
 // a starting active-competency set for each assessment mode. Relevance here is an
-// application-layer construct (see roleProfiles.json disclaimer) — it decides how
-// many questions a competency gets, never whether the RM Comp descriptors apply.
+// application-layer construct (see roleProfiles.json disclaimer) — it decides which
+// competencies are asked about, never whether the RM Comp descriptors apply.
 import type { AssessmentMode, Competency, DomainId, Relevance, UserRoleAnswers } from "../../../shared/types.js";
 import { allCompetencies, roleProfilesFile } from "../lib/framework.js";
 
 const RELEVANCE_RANK: Record<Relevance, number> = { High: 3, Medium: 2, Low: 1 };
-const RANK_TO_RELEVANCE: Relevance[] = ["Low", "Low", "Low", "Medium", "High"]; // index by rounded rank, defensive fallback
 
 function maxRelevance(a: Relevance, b: Relevance): Relevance {
   return RELEVANCE_RANK[a] >= RELEVANCE_RANK[b] ? a : b;
@@ -41,27 +40,36 @@ export function suggestedTargetLevel(profileIds: string[], experienceBand: strin
   return levels.reduce((max, l) => (order.indexOf(l as string) > order.indexOf(max as string) ? l : max));
 }
 
+/** The most relevant competency of each domain; ties go to one a selected profile names itself. */
+function topPerDomain(relevance: Record<string, Relevance>, profileIds: string[]): string[] {
+  const named = new Set(
+    roleProfilesFile.profiles.filter((p) => profileIds.includes(p.id)).flatMap((p) => Object.keys(p.overrides))
+  );
+  const score = (id: string) => RELEVANCE_RANK[relevance[id]] * 2 + (named.has(id) ? 1 : 0);
+  const best = new Map<string, string>();
+  for (const c of allCompetencies()) {
+    const current = best.get(c.domain);
+    if (!current || score(c.id) > score(current)) best.set(c.domain, c.id);
+  }
+  return [...best.values()];
+}
+
 /**
- * Determines which competencies are "active" (get questions at all) for a given
+ * Determines which competencies are asked about (one question each) for a given
  * assessment mode, given the relevance map. Full mode always includes everything.
  */
 export function activeCompetencyIds(
   mode: AssessmentMode,
   relevance: Record<string, Relevance>,
-  targetedIds?: string[]
+  targetedIds?: string[],
+  profileIds: string[] = []
 ): string[] {
   const all = allCompetencies().map((c) => c.id);
   if (mode === "targeted") return targetedIds && targetedIds.length > 0 ? targetedIds : all;
   if (mode === "full") return all;
-  if (mode === "quick") return all.filter((id) => relevance[id] === "High");
+  if (mode === "quick") return topPerDomain(relevance, profileIds);
   // standard: High + Medium
   return all.filter((id) => relevance[id] === "High" || relevance[id] === "Medium");
-}
-
-export function maxQuestionsPerCompetency(mode: AssessmentMode, relevance: Relevance): number {
-  const base: Record<AssessmentMode, number> = { quick: 3, standard: 4, full: 5, targeted: 6 };
-  const bonus = relevance === "High" ? 1 : relevance === "Low" ? -1 : 0;
-  return Math.max(2, base[mode] + bonus);
 }
 
 export function defaultRoleAnswers(): Partial<UserRoleAnswers> {
