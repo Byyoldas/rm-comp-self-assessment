@@ -1,5 +1,5 @@
 // Localized phrase templates for gap analysis and final-report copy.
-import type { DomainId, Lang, Level } from "../../../shared/types.js";
+import type { Confidence, ConclusionStatus, DomainId, EvidenceStrength, Lang, Level, Relevance } from "../../../shared/types.js";
 
 const LEVEL_LABEL_TR: Record<Level, string> = { Foundational: "Temel", Intermediate: "Orta", Advanced: "İleri", Expert: "Uzman" };
 export function levelLabel(level: Level, lang: Lang): string {
@@ -17,13 +17,13 @@ const EVIDENCE_SUGGESTIONS_BY_DOMAIN_EN: Partial<Record<DomainId, string[]>> = {
 };
 
 const EVIDENCE_SUGGESTIONS_BY_DOMAIN_TR: Partial<Record<DomainId, string[]>> = {
-  COG: ["Aldığınız zorlu bir karar ve nedeni hakkında kısa bir yazılı yansıma", "Belirli bir durum hakkında bir meslektaşınızdan veya yöneticinizden geri bildirim"],
-  TECH: ["Tekniğin uygulandığını gösteren bir iş örneği (gerekirse gizlenmiş)", "Ürettiğiniz bir araç, betik veya analiz kaydı"],
-  RPO: ["Hazırladığınız bir proje planı, risk kaydı veya durum raporu", "Tamamlanmış bir projeden alınan bir geriye dönük değerlendirme veya öğrenilen dersler notu"],
-  STK: ["Bir paydaş ilişkisini nasıl yönettiğinizi gösteren bir e-posta yazışması veya toplantı notu", "Müzakere etmenize yardımcı olduğunuz bir ortaklık anlaşması veya mutabakat zaptı"],
-  LMT: ["360 derece veya ekip geri bildirimi", "Bir ekip üyesi için oluşturduğunuz bir gelişim planı"],
-  COM: ["Ürettiğiniz yayımlanmış bir rapor, iletişim planı veya medya içeriği", "Bir iletişim faaliyetinden elde edilen analitik veya erişim verileri"],
-  SME: ["Liderlik ettiğiniz bir fonlama başvurusu, sözleşme veya uyumluluk belgesi", "Hazırladığınız veya revize ettiğiniz bir politika veya süreç belgesi"],
+  COG: ["Aldığınız zor bir kararı ve gerekçesini anlatan kısa bir değerlendirme notu", "Belirli bir durumla ilgili bir meslektaşınızdan ya da yöneticinizden geri bildirim"],
+  TECH: ["Tekniği uyguladığınızı gösteren bir iş örneği (gerekirse anonimleştirilmiş)", "Hazırladığınız bir araç, betik ya da analizin kaydı"],
+  RPO: ["Hazırladığınız bir proje planı, risk kaydı ya da durum raporu", "Tamamlanan bir projeden proje sonu değerlendirmesi ya da çıkarılan dersler notu"],
+  STK: ["Bir paydaş ilişkisini nasıl yönettiğinizi gösteren bir e-posta yazışması ya da toplantı notu", "Müzakeresinde yer aldığınız bir ortaklık anlaşması ya da mutabakat zaptı"],
+  LMT: ["360 derece ya da ekip geri bildirimi", "Bir ekip üyesi için hazırladığınız gelişim planı"],
+  COM: ["Hazırlayıp yayımladığınız bir rapor, iletişim planı ya da medya içeriği", "Bir iletişim faaliyetinin erişim ve etkileşim verileri"],
+  SME: ["Yürütücülüğünü yaptığınız bir proje başvurusu, sözleşme ya da uyum belgesi", "Hazırladığınız ya da güncellediğiniz bir politika veya süreç belgesi"],
 };
 
 const DEVELOPMENT_ACTIVITIES_EN = [
@@ -35,17 +35,21 @@ const DEVELOPMENT_ACTIVITIES_EN = [
 ];
 
 const DEVELOPMENT_ACTIVITIES_TR = [
-  "sizi bu davranışla doğrudan temasa geçiren bir gelişim görevi (stretch assignment)",
-  "hedef düzeyde çalışan birinden gölgeleme (shadowing) veya mentorluk",
-  "sonraki birkaç ilgili durumunuz boyunca tutulan yapılandırılmış bir yansıtıcı uygulama günlüğü",
-  "belirlenen özel açığa yönelik hedeflenmiş resmi eğitim",
-  "bu yetkinliğe odaklanan akran öğrenimi veya bir uygulama topluluğu",
+  "bu davranışı doğrudan uygulayacağınız, sizi zorlayacak bir görev üstlenmek",
+  "hedef düzeyde çalışan birinin yanında işbaşında gözlem yapmak ya da mentorluk almak",
+  "benzer durumlarda ne yaptığınızı ve ne öğrendiğinizi not ettiğiniz bir günlük tutmak",
+  "bu açığa yönelik bir eğitime katılmak",
+  "bu yetkinlik üzerine akranlarınızla öğrenme ya da bir uygulama topluluğuna katılmak",
 ];
 
 export interface ReportTextPack {
+  confidenceLabels: Record<Confidence, string>;
+  evidenceStrengthLabels: Record<EvidenceStrength, string>;
+  relevanceLabels: Record<Relevance, string>;
+  statusLabels: Record<ConclusionStatus, string>;
   evidenceSuggestionsByDomain: Partial<Record<DomainId, string[]>>;
   developmentActivities: string[];
-  specificExampleSuggestion: (competencyNameLower: string) => string;
+  specificExampleSuggestion: (competencyName: string) => string;
   buildEvidenceOf: (behaviour: string, activity: string) => string;
   insufficientEvidenceWhy: string;
   insufficientEvidenceDevelopmentFocus: string;
@@ -64,9 +68,18 @@ export interface ReportTextPack {
 
 export const REPORT_TEXT: Record<Lang, ReportTextPack> = {
   en: {
+    confidenceLabels: { Low: "Low", Moderate: "Moderate", High: "High" },
+    evidenceStrengthLabels: { "Very Low": "Very Low", Low: "Low", Moderate: "Moderate", Strong: "Strong", "Very Strong": "Very Strong" },
+    relevanceLabels: { High: "High", Medium: "Medium", Low: "Low" },
+    statusLabels: {
+      demonstrated: "demonstrated",
+      "insufficient-evidence": "insufficient-evidence",
+      "not-demonstrated": "not-demonstrated",
+      "not-relevant": "not-relevant",
+    },
     evidenceSuggestionsByDomain: EVIDENCE_SUGGESTIONS_BY_DOMAIN_EN,
     developmentActivities: DEVELOPMENT_ACTIVITIES_EN,
-    specificExampleSuggestion: (name) => `A specific, recent example of ${name} in practice, including your personal role and the outcome`,
+    specificExampleSuggestion: (name) => `A specific, recent example of “${name}” in practice, including your personal role and the outcome`,
     buildEvidenceOf: (behaviour, activity) => `Build evidence of: "${behaviour}" — consider ${activity}.`,
     insufficientEvidenceWhy: "Not enough evidence has been gathered yet to determine the current level for this competency, so the gap cannot be confidently sized.",
     insufficientEvidenceDevelopmentFocus: "Provide one or two concrete, specific examples of recent work in this area to establish a baseline.",
@@ -91,30 +104,39 @@ export const REPORT_TEXT: Record<Lang, ReportTextPack> = {
       `Levels are reported as evidence-supported categories (Foundational/Intermediate/Advanced/Expert) with an accompanying confidence and evidence-strength rating, not as a numeric score.`,
   },
   tr: {
+    confidenceLabels: { Low: "Düşük", Moderate: "Orta", High: "Yüksek" },
+    evidenceStrengthLabels: { "Very Low": "Çok düşük", Low: "Düşük", Moderate: "Orta", Strong: "Güçlü", "Very Strong": "Çok güçlü" },
+    relevanceLabels: { High: "Yüksek", Medium: "Orta", Low: "Düşük" },
+    statusLabels: {
+      demonstrated: "düzey belirlendi",
+      "insufficient-evidence": "yetersiz kanıt",
+      "not-demonstrated": "gösterilmedi",
+      "not-relevant": "ilgili değil",
+    },
     evidenceSuggestionsByDomain: EVIDENCE_SUGGESTIONS_BY_DOMAIN_TR,
     developmentActivities: DEVELOPMENT_ACTIVITIES_TR,
-    specificExampleSuggestion: (name) => `Kişisel rolünüz ve sonucu dahil olmak üzere, pratikte ${name} konusunda somut, yakın zamanlı bir örnek`,
-    buildEvidenceOf: (behaviour, activity) => `Şu konuda kanıt oluşturun: "${behaviour}" — şunu düşünün: ${activity}.`,
-    insufficientEvidenceWhy: "Bu yetkinlik için mevcut düzeyi belirlemek üzere henüz yeterli kanıt toplanmadı, bu nedenle açık güvenilir biçimde ölçülemiyor.",
-    insufficientEvidenceDevelopmentFocus: "Bir başlangıç noktası oluşturmak için bu alandaki yakın zamanlı çalışmanıza dair bir veya iki somut, özel örnek sağlayın.",
-    behaviourNotYetDemonstrated: (level) => `${level} düzey davranışa ilişkin kanıt henüz gösterilmedi.`,
-    gapWhyHighPriority: (current, target) => `Bu yetkinlik hedef rol için son derece ilgilidir ve mevcut kanıt, ${target} hedefine karşı ${current} düzeyini destekliyor.`,
-    gapWhyDefault: (current, target) => `Bu yetkinlik için mevcut kanıt, ${target} hedefine karşı ${current} düzeyini destekliyor.`,
+    specificExampleSuggestion: (name) => `“${name}” alanından yakın zamanlı, somut bir örnek: sizin rolünüz neydi, sonuç ne oldu?`,
+    buildEvidenceOf: (behaviour, activity) => `Kanıt oluşturmak istediğiniz davranış: “${behaviour}” Öneri: ${activity}.`,
+    insufficientEvidenceWhy: "Bu yetkinlikte mevcut düzeyinizi belirleyecek kadar kanıt henüz yok; bu yüzden açığın büyüklüğü söylenemiyor.",
+    insufficientEvidenceDevelopmentFocus: "Başlangıç noktasını görebilmek için bu alandaki yakın zamanlı çalışmalarınızdan bir iki somut örnek paylaşın.",
+    behaviourNotYetDemonstrated: (level) => `${level} düzeyindeki davranışlar için henüz kanıt yok.`,
+    gapWhyHighPriority: (current, target) => `Bu yetkinlik hedef rolünüz için çok önemli. Mevcut kanıt ${current} düzeyini destekliyor; hedef ${target}.`,
+    gapWhyDefault: (current, target) => `Bu yetkinlikte mevcut kanıt ${current} düzeyini destekliyor; hedef ${target}.`,
     insufficientEvidenceLabel: "yetersiz kanıt",
     strengthWithLevel: (name, level) => `${name} (${level})`,
     gapEntry: (name, current, target) => `${name}: ${current} → ${target}`,
-    topStrengthEntry: (name, level, confidence, evidence) => `${name} — ${level} (güven: ${confidence}, kanıt: ${evidence})`,
-    uncertaintyInsufficient: (name) => `${name}: bir düzeyi güvenle belirlemek için yeterli kanıt toplanmadı. Ek somut örnekler yardımcı olacaktır.`,
-    uncertaintyLowConfidence: (name, level) => `${name}: ${level} düzeyi işaret ediliyor, ancak güven düşük — daha fazla kanıt bu sonucu güçlendirecektir.`,
+    topStrengthEntry: (name, level, confidence, evidence) => `${name} — ${level} (güven: ${confidence}, kanıt gücü: ${evidence})`,
+    uncertaintyInsufficient: (name) => `${name}: düzeyi güvenle belirleyecek kadar kanıt yok. Başka somut örnekler eklemek işe yarar.`,
+    uncertaintyLowConfidence: (name, level) => `${name}: ${level} düzeyine işaret ediliyor, ancak güven düşük. Ek kanıt bu sonucu güçlendirir.`,
     defaultContradictionNote: (selfClaim, evidence) =>
-      `Kendi kendine tanımlanan düzey (${selfClaim}), şu ana kadar somut kanıtlarla desteklenen düzeyden (${evidence}) belirgin biçimde daha yüksek. Daha spesifik, somut örnekler daha yüksek düzeyi doğrulamaya yardımcı olacaktır.`,
+      `Cevabınızda belirttiğiniz düzey (${selfClaim}), somut kanıtların şimdilik desteklediği düzeyden (${evidence}) belirgin biçimde yüksek. Daha ayrıntılı, somut örnekler yüksek düzeyi doğrulamaya yardımcı olur.`,
     executiveSummary: ({ count, demonstratedCount, topStrengthNames, highPriorityCount }) =>
-      `Bu değerlendirme, sağlanan yanıtlara ve kanıtlara dayanarak RM Comp çerçevesinden ${count} yetkinliği ele aldı. ` +
-      `Bunlardan ${demonstratedCount} tanesi için güvenilir bir mevcut düzey belirlendi. ` +
-      (topStrengthNames.length > 0 ? `En güçlü kanıtlanmış alanlar arasında ${topStrengthNames.slice(0, 3).join(", ")} bulunuyor. ` : "") +
+      `Bu değerlendirmede, verdiğiniz yanıtlar ve kanıtlar temel alınarak RM Comp çerçevesinden ${count} yetkinlik incelendi. ` +
+      `Bunlardan ${demonstratedCount} tanesinde mevcut düzeyiniz belirlenebildi. ` +
+      (topStrengthNames.length > 0 ? `En güçlü yönleriniz arasında şunlar öne çıkıyor: ${topStrengthNames.slice(0, 3).join(", ")}. ` : "") +
       (highPriorityCount > 0
         ? `Belirtilen hedef role göre ${highPriorityCount} yetkinlik yüksek öncelikli gelişim alanı olarak işaretlendi. `
         : "Belirtilen hedef role göre yüksek öncelikli bir açık belirlenmedi. ") +
-      `Düzeyler, sayısal bir puan olarak değil, bir güven ve kanıt gücü derecesiyle birlikte kanıta dayalı kategoriler (Temel/Orta/İleri/Uzman) olarak raporlanır.`,
+      `Sonuçlar sayısal bir puan olarak değil, kanıta dayalı düzeyler (Temel/Orta/İleri/Uzman) olarak, güven ve kanıt gücü bilgisiyle birlikte verilir.`,
   },
 };

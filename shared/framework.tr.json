@@ -25,12 +25,12 @@
         "Foundational": [
           "Araştırmada yaratıcılığın önemi ve problem çözmedeki kritik rolü hakkında temel düzeyde anlayış.",
           "Yeni fikirleri tutarlı bir şekilde üretme ve ifade etme konusunda potansiyel gösterir.",
-          "Yaratıcılık ile risk arasındaki ilişkiyi kabul eder.",
+          "Yaratıcılık ile risk arasındaki ilişkinin farkındadır.",
           "Yaratıcılığa katkı sağlamak için bilgiyi analiz edebilir ve temel bileşenleri belirleyebilir."
         ],
         "Intermediate": [
           "Çözümü geliştirmek ve inceltmek için metodolojiler ve/veya prosedürler kullanarak problem çözme becerisi.",
-          "Çözümler üretmek ve riski belirlemek için fikirlerle deney yapar ve işbirliği kurar.",
+          "Çözüm üretmek ve riski belirlemek için fikirleri dener ve iş birliği yapar.",
           "Gerçek bir merak göstererek farklı disiplin ve alan perspektiflerinden fikirleri araştırır.",
           "Yaratıcılığı engelleyebilecek kendi kişisel ve bilişsel önyargılarını sorgular."
         ],
@@ -50,7 +50,7 @@
     },
     {
       "id": "critical-thinking", "domain": "COG", "name": "Eleştirel Düşünme",
-      "description": "Bilgiyi sistematik biçimde analiz edebilme, araştırma metodolojilerinin geçerliliğini değerlendirebilme ve bilinçli kararlar alabilme. Olası önyargıları belirlemek, kanıtları nesnel biçimde değerlendirmek ve karmaşık araştırma yönetimi zorluklarında stratejik biçimde yol almak.",
+      "description": "Bilgiyi sistematik biçimde analiz edebilme, araştırma metodolojilerinin geçerliliğini değerlendirebilme ve bilinçli kararlar alabilme. Olası önyargıları belirlemek, kanıtları nesnel biçimde değerlendirmek ve araştırma yönetiminin karmaşık sorunlarını stratejik biçimde yönetmek.",
       "levels": {
         "Foundational": [
           "Eleştirel düşünmenin önemini ve karar almadaki rolünü anlar.",
@@ -85,26 +85,26 @@
         "Foundational": [
           "Çeşitli araştırma ortamlarında kültürel duyarlılığın önemi hakkında temel düzeyde anlayış.",
           "Kültürel farklılıklara, geleneklere ve göreneklere ilişkin temel bir farkındalığa sahiptir.",
-          "Her türlü iletişimde saygılı biçimde iletişim kurar.",
-          "Farklı kültürel geçmişlere sahip bireylere karşı anlayış gösterir."
+          "Her türlü iletişimde saygılı davranır.",
+          "Farklı kültürel geçmişlere sahip kişilere karşı anlayışlı davranır."
         ],
         "Intermediate": [
           "İş birlikçiler, ortaklar ve ekiple olan tüm etkileşimlerde etkili kültürler arası iletişim planlar ve gerçekleştirir.",
           "Farklı araştırma ekipleri ve/veya diğer ekiplerle çalışırken kültürel zekâ ve farkındalık sergiler.",
-          "İstenmeyen davranışlar yoluyla ortaya çıkan sorunları fark eder ve ele alır.",
-          "Farklı kültürel ortamlarda etkin biçimde yol alma ve iletişim kurma becerisi gösterir; farklı kültürel normlara ve uygulamalara karşı farkındalık, saygı ve uyum sağlama becerisi sergiler."
+          "İstemeden sergilenen davranışlardan doğan sorunları fark eder ve ele alır.",
+          "Farklı kültürel ortamlarda rahatça hareket edip etkili iletişim kurar; değişik kültürel norm ve uygulamalara karşı farkındalık, saygı ve uyum gösterir."
         ],
         "Advanced": [
           "Araştırma ekibi ve/veya diğer ekipler içinde kültürel açıdan çeşitli ve kapsayıcı bir ortam oluşturur.",
           "Kültürler arası araştırma iş birliklerinde ve ortak konsorsiyumlarda başarıyla etkileşim kurar.",
-          "Araştırma ekibi ve/veya diğer ekipler içinde prosedürler ve stratejiler oluşturarak kültürel farklılıkları güçlendirir.",
-          "Yüksek düzeyde kültürel farkındalık ve empati ile farklı kültürel ortamlarda sorunsuzca yol alma, kapsayıcı etkileşimler kurma ve kültürler arası iş birliklerine olumlu katkı sağlama becerisi sergiler."
+          "Araştırma ekibinde ve/veya diğer ekiplerde prosedür ve stratejiler oluşturarak kültürel farklılıkların bir güce dönüşmesini sağlar.",
+          "Yüksek bir kültürel farkındalık ve empatiyle farklı kültürel ortamlarda zorlanmadan hareket eder, kapsayıcı etkileşimler kurar ve kültürler arası iş birliklerine olumlu katkı sağlar."
         ],
         "Expert": [
           "Araştırma ve kurumsal kültürel duyarlılığı artırmak için üst yönetime ve kurumsal liderliğe uzman düzeyinde danışmanlık sağlar.",
           "Ekip, kurum, ulusal ve/veya uluslararası düzeyde kültürel duyarlılık stratejileri geliştirir ve uygular.",
           "Kültürler arası anlayışı geliştirme, kültürel çatışmaları çözme ve içgörülü liderlik ve mentorluk yoluyla kapsayıcı ortamlar için bir katalizör olma konusunda ileri düzey beceriler sergiler.",
-          "Karmaşık kültürel dinamikleri anlama, bunlara saygı gösterme ve bunlarda yol alma konusunda olağanüstü bir yeterlilik gösterir."
+          "Karmaşık kültürel dinamikleri anlama, bunlara saygı gösterme ve bunları yönetme konusunda olağanüstü bir yetkinlik gösterir."
         ]
       }
     },
@@ -122,7 +122,7 @@
           "Sorunu gözden geçirdikten sonra, sorunun kök nedenini belirleyebilir.",
           "Önerilen çözümlerin etkinliğini değerlendirir.",
           "Sorunları tartışmak, ele almak ve çözmek için ağ bağlantılarını ve meslektaşlarını kullanır.",
-          "Problem çözme becerilerini geliştirmek ve beklenmedik sorunlarda yol almak için eğitim ve mesleki gelişime katılır."
+          "Problem çözme becerilerini geliştirmek ve beklenmedik sorunların üstesinden gelebilmek için eğitim ve mesleki gelişim faaliyetlerine katılır."
         ],
         "Advanced": [
           "Ekipleri karmaşık problem çözme süreçlerinde yönlendirir ve bunu kolaylaştırır.",
@@ -133,7 +133,7 @@
         "Expert": [
           "Liderlik ve kurumsal düzeyde problem çözme stratejilerinin tasarlanması ve uygulanmasında uzman düzeyinde düşünce liderliği sağlar.",
           "Kurumsal, ulusal ve/veya uluslararası düzeyde sorunları ele alan ve çözen politika ve uygulamalar geliştirir ve uygular.",
-          "Kurumsal, araştırma ve uluslararası dinamikler konusunda derin bir anlayışla çok yönlü sorunları öngörme, bunlarda yol alma ve çözme becerisini sergileyerek, başkalarını karmaşık problem çözme süreçlerinde yönlendirmede liderlik sergiler.",
+          "Kurumsal, araştırmaya ilişkin ve uluslararası dinamikleri derinlemesine kavrayarak çok yönlü sorunları öngörür ve çözer; karmaşık problem çözme süreçlerinde başkalarına liderlik eder.",
           "Gelişmiş analitik teknikler kullanarak, disiplinler arası bilgiyi sentezleyerek ve yenilikçi biçimde çözümler üreterek son derece karmaşık zorlukları ele alma becerisi."
         ]
       }
@@ -151,7 +151,7 @@
         "Intermediate": [
           "Araştırma girişimi içindeki eğilimleri ve tehditleri belirleyebilir.",
           "Araştırma projesinin kurumsal strateji ve hedeflerle uyumlu olmasını sağlar.",
-          "Araştırmanın stratejisini kolaylaştırmak için onaylanmış kaynakları etkin biçimde tahsis eder.",
+          "Araştırma stratejisini hayata geçirmek için onaylanmış kaynakları etkin biçimde tahsis eder.",
           "Araştırma etkisini artıran stratejiler ve prosedürler uygular."
         ],
         "Advanced": [
@@ -170,10 +170,10 @@
     },
     {
       "id": "decision-making", "domain": "COG", "name": "Karar Alma",
-      "description": "Bu bağlamda etkili karar alma, proje ivmesini sürdürmek, hedeflere ulaşmak ve araştırma sürecine özgü karmaşıklıklarda yol almak için hayati önem taşır.",
+      "description": "Bu bağlamda etkili karar alma; proje ivmesini korumak, hedeflere ulaşmak ve araştırma sürecinin doğasındaki karmaşıklıkları yönetmek için hayati önem taşır.",
       "levels": {
         "Foundational": [
-          "Karar almayı bilgilendirmek için ilgili bilgileri toplamada temel beceriler sergiler.",
+          "Kararlarına dayanak oluşturacak bilgileri toplamada temel beceriler gösterir.",
           "Kararların olası sonuçlarını değerlendirmek için temel risk değerlendirme ilkelerini anlar.",
           "Kararların ve sonuçlarının izlenmesine ilişkin temel ilkeyi anlar.",
           "Bilinçli kararlar alırken iş birliğinin temel ilkesini anlar."
@@ -185,8 +185,8 @@
           "Karar almadan önce tüm olası senaryolara bağlı riskleri anlar."
         ],
         "Advanced": [
-          "Belirsiz durumlarda yol almak için yenilikçi stratejiler kullanır.",
-          "Karar almayı bilgilendirmek için karmaşık, birbirine bağlı veri ve bilgileri kullanır.",
+          "Belirsiz durumları yönetmek için yenilikçi stratejiler kullanır.",
+          "Kararlarını karmaşık, birbiriyle bağlantılı veri ve bilgilere dayandırır.",
           "Kararın kurum içindeki olası etkisini değerlendirir.",
           "Önceden tanımlanmış bir dönem boyunca kurum içinde alınan kritik kararların etkisini eleştirel biçimde değerlendirir."
         ],
@@ -206,13 +206,13 @@
           "Sınırlı yönlendirme ve gözetimle yabancı ve rahatsız edici durumların üstesinden gelir.",
           "Stresli ve baskılı durumlarda sınırlı destekle ilerlemeye devam eder.",
           "Stresin ne olduğunun ve kendi stresini yönetmek için ek destek ve kaynaklara nasıl ulaşılacağının farkındadır.",
-          "Derin nefes alma, meditasyon ve farkındalık gibi gevşeme tekniklerini öğrenir ve uygular."
+          "Derin nefes alma, meditasyon ve bilinçli farkındalık (mindfulness) gibi gevşeme tekniklerini öğrenir ve uygular."
         ],
         "Intermediate": [
           "Stres belirtilerini erken aşamada fark eder.",
           "Aksiliklere ve başarısızlıklara dayanır.",
           "Zorluklarla başa çıkar ve belirsizlik altında kararlar alır.",
-          "Refahı ve dayanıklılığı artırmak için pozitif psikoloji ilkelerini uygular. Stresle ilgili düşünceleri ve davranışları yönetmek için bilişsel-davranışçı stratejiler uygular."
+          "İyi oluşu ve dayanıklılığı artırmak için pozitif psikoloji ilkelerini uygular. Stresle ilgili düşünce ve davranışları yönetmek için bilişsel-davranışçı stratejiler kullanır."
         ],
         "Advanced": [
           "Belirsizlik ve olumsuzluklarla başa çıkmak için stratejiler geliştirir.",
@@ -261,7 +261,7 @@
         "Foundational": [
           "Değişimle ilişkili olası riskleri belirler ve azaltma stratejileri geliştirir; geçiş dönemlerinde açıklama isteyebilir veya ek bilgi ya da kaynak arayabilir.",
           "Çevresindeki değişimlerin farkındadır, bunları kabul eder ve ayarlamalar yapmaya hazırdır.",
-          "Uyum sağlama alanında sürekli öğrenmeye ve mesleki gelişime bağlıdır."
+          "Uyum becerisini geliştirmek için sürekli öğrenmeye ve mesleki gelişime önem verir."
         ],
         "Intermediate": [
           "Yeni zorlukları olumlu biçimde üstlenmek ve geçiş sırasında yeni fırsatlar bulmak için bir gelişim zihniyeti geliştirir.",
@@ -285,13 +285,13 @@
       "description": "Anlaşmazlıkları ve fikir ayrılıklarını yapıcı bir biçimde ele alma veya çözme uygulaması. Altta yatan sorunları belirlemeyi ve ele almayı; karşılıklı olarak kabul edilebilir çözümlere ulaşmak için müzakere, arabuluculuk ve problem çözme gibi stratejiler kullanmayı içerir.",
       "levels": {
         "Foundational": [
-          "Olumlu ve olumsuz çatışmaları belirler, çatışmayı ortaya çıkarmak için gerekli becerileri öğrenir ve uygular.",
-          "Ekip üyeleriyle nitelikli görüşmeler yürütmek için gereken temel sorgulama ve dinleme becerilerini anlar.",
+          "Olumlu ve olumsuz çatışmaları ayırt eder; çatışmaları açığa çıkarıp ele almak için gereken becerileri öğrenir ve uygular.",
+          "Ekip üyeleriyle nitelikli görüşmeler yürütmek için gereken temel soru sorma ve dinleme becerilerini anlar.",
           "Çatışma durumlarına yönelik bir dizi tepkiyi değerlendirir ve erken müdahalenin önemini anlar."
         ],
         "Intermediate": [
           "Çatışmayla başa çıkmak için gerekli becerileri öğrenir ve uygular.",
-          "Ekip üyeleriyle nitelikli görüşmeler yürütmek için gereken temel sorgulama ve dinleme becerilerini kullanır.",
+          "Ekip üyeleriyle nitelikli görüşmeler yürütmek için gereken temel soru sorma ve dinleme becerilerini kullanır.",
           "Yapısal, işlevsel ve süreç teorileri dahil olmak üzere çeşitli çatışma teori ve modellerini anlar."
         ],
         "Advanced": [
@@ -308,19 +308,19 @@
       }
     },
     {
-      "id": "reliability-trustfulness", "domain": "COG", "name": "Güvenilirlik ve Güven Duyulabilirlik",
-      "description": "İşinde güvenilir ve itimat edilir olmayı içerir. Güvenilir bireyler tutarlı biçimde yüksek kaliteli sonuçlar sunar, son tarihlere uyar ve güçlü bir itibarı sürdürür. Eylemlerde ve iletişimde dürüstlük, bütünlük ve şeffaflık göstermeyi içerir. Güven duyulabilirlik, ister kişisel ister mesleki olsun, ilişkiler kurma ve sürdürmenin temel bir unsurudur.",
+      "id": "reliability-trustfulness", "domain": "COG", "name": "Güvenilirlik ve Güven Verme",
+      "description": "İşinde güvenilir ve itimat edilir olmayı içerir. Güvenilir kişiler istikrarlı biçimde nitelikli sonuçlar ortaya koyar, son tarihlere uyar ve saygınlıklarını korur. Davranışlarda ve iletişimde dürüstlük, doğruluk ve şeffaflık göstermeyi gerektirir. Güven, kişisel olsun mesleki olsun, ilişki kurmanın ve sürdürmenin temel unsurudur.",
       "levels": {
         "Foundational": [
           "Güvenilirlik, açıklık ve tutarlılık gibi güven inşa etmenin temel unsurlarını anlar.",
           "Güvenme ve güven yaratma konusundaki kişisel kapasitesini değerlendirir.",
-          "Dürüstlük, bütünlük ve şeffaflık dahil olmak üzere yönetimdeki etik standartlara ve yönergelere aşinadır.",
-          "Süreçlere, kararlara ve iletişimlere ilişkin tutarlı ve kapsamlı belgeleri sürdürür."
+          "Dürüstlük, doğruluk ve şeffaflık dahil olmak üzere yönetimdeki etik standart ve ilkelere aşinadır.",
+          "Süreçlerin, kararların ve yazışmaların kayıtlarını tutarlı ve eksiksiz biçimde tutar."
         ],
         "Intermediate": [
           "Güven veya güvensizlik oluşturan davranışları belirler.",
           "Meslektaşlarla güvene dayalı ilişkiler geliştirir.",
-          "Tutarlılığı ve güvenilirliği sürdürmek için standart işletim prosedürleri geliştirir ve bunlara uyar.",
+          "Tutarlılığı ve güvenilirliği korumak için standart çalışma prosedürleri geliştirir ve bunlara uyar.",
           "Operasyonlar ve kararlar hakkında net ve doğru bir açıklama sunan ayrıntılı ve kapsamlı raporlar üretir."
         ],
         "Advanced": [
@@ -332,8 +332,8 @@
         "Expert": [
           "İnsanların değişimi kabul etmeye ve değişimin etkilerini başarıyla bütünleştirmek için birlikte çalışmaya daha istekli olduğu yüksek güvenli bir ortam yaratır.",
           "Etkili iş birliğini sağlamak için diğer paydaşlarla yapıcı ilişkiler geliştirir.",
-          "Operasyonların tüm yönlerinde en yüksek düzeyde güvenilirlik ve güven duyulabilirliği sağlayan sistemler ve süreçler kurar.",
-          "Güvenilirliği ve güven duyulabilirliği artıran yenilikçi uygulamalar geliştirir ve teşvik eder."
+          "Faaliyetlerin her alanında en yüksek güvenilirlik düzeyini güvence altına alan sistem ve süreçler kurar.",
+          "Güvenilirliği ve güveni artıran yenilikçi uygulamalar geliştirir ve yaygınlaştırır."
         ]
       }
     },
@@ -416,7 +416,7 @@
         "Advanced": [
           "Araştırma projesi veya kurumsal düzeyde hukuki riskleri belirler ve yönetir.",
           "Hukuki dilekçe veya belge hazırlama becerisi.",
-          "Zaman çizelgelerini, kaynakları ve araştırma ekibi üyeleriyle iş birliğini denetleyerek birden fazla hukuki davayı aynı anda yönetir.",
+          "Zaman çizelgelerini, kaynakları ve araştırma ekibiyle iş birliğini gözeterek birden fazla hukuki dosyayı aynı anda yönetir.",
           "Karmaşık hukuki sorunları teşhis eder ve giderir."
         ],
         "Expert": [
@@ -495,7 +495,7 @@
           "Araştırma bağlamında proje yönetiminin temel kavramlarını ve ilkelerini kavrar.",
           "Hedeflerin, kapsamın ve paydaşların tanımlanması dahil olmak üzere bir araştırma projesi başlatmanın temellerini anlar.",
           "Proje zaman çizelgeleri oluşturma ve araştırma projesi görevlerini yönetme konusunda temel beceriler geliştirir.",
-          "Proje güncellemeleri, koordinasyon ve yayma için temel iletişim becerileri gösterir."
+          "Proje bilgilendirmeleri, koordinasyon ve yaygınlaştırma için temel iletişim becerileri gösterir."
         ],
         "Intermediate": [
           "Ayrıntılı görev listeleri, kaynak tahsisi ve risk değerlendirmesi dahil olmak üzere proje planlarını geliştirir ve iyileştirir.",
@@ -530,19 +530,19 @@
         "Intermediate": [
           "Proje hedefleriyle uyumlu olmalarını sağlayarak birden fazla görevi aynı anda koordine eder ve yönetir.",
           "Kalite, doğruluk ve proje gereksinimlerine bağlılığa odaklanarak çıktıların üretilmesine yardımcı olur.",
-          "Bir yetkinlik portföyü kullanarak, proje sırasında ortaya çıkabilecek zorlukları ele almak için problem çözme becerileri geliştirir.",
+          "Farklı yetkinliklerini bir arada kullanarak proje sırasında ortaya çıkabilecek zorlukları ele almak için problem çözme becerileri geliştirir.",
           "İlerlemeyi ve zorlukları araştırma ekibi üyeleri ve paydaşlarla etkin biçimde iletir."
         ],
         "Advanced": [
           "Proje çıktılarının genel araştırma hedefleriyle stratejik biçimde uyumlu olmasını sağlar.",
           "Çıktıların elde edilmesini etkileyebilecek olası riskleri belirleyebilir ve proaktif biçimde ele alabilir.",
           "Çeşitli bakış açılarını ve uzmanlığı çıktı yürütmesine entegre ederek işlevler arası ekiplerle iş birliği yapar.",
-          "Bir yetkinlik portföyü kullanarak, proje çıktılarının kalitesini veya etkisini artırmak için yenilikçi yaklaşımlar veya yöntemler getirir."
+          "Farklı yetkinliklerini bir arada kullanarak proje çıktılarının kalitesini veya etkisini artırmak için yenilikçi yaklaşımlar veya yöntemler getirir."
         ],
         "Expert": [
           "Ekibi mükemmelliğe yönlendirerek yüksek etkili çıktıların teslimine liderlik sağlar.",
           "Çıktıların daha geniş araştırma ve kurumsal hedeflere katkıda bulunmasını sağlayarak çıktıların geliştirilmesine stratejik biçimde katkıda bulunur.",
-          "Proje çıktılarının anlık proje ötesinde bir etkiye sahip olmasını sağlayarak daha geniş bilimsel topluluğa veya topluma katkıda bulunur.",
+          "Proje çıktılarının projenin kendisini aşan bir etki yaratmasını sağlayarak bilim dünyasına ve topluma katkıda bulunur.",
           "Araştırma projesi çıktılarına ulaşmak için kullanılan süreç ve metodolojilerde sürekli iyileştirme girişimlerine liderlik eder."
         ]
       }
@@ -591,7 +591,7 @@
           "İlgili tüm yönleri dikkate alarak ayrıntılı ve kapsamlı bir proje kapsamı geliştirebilir.",
           "Kilometre taşları ve son tarihler dahil gerçekçi bir proje zaman çizelgesi oluşturabilir.",
           "Personel, ekipman, seyahat ve bütçe kısıtlamalarını dikkate alarak kaynakları etkin biçimde tahsis eder.",
-          "Bir yetkinlik portföyü kullanarak, projeyi etkileyebilecek olası riskleri belirler ve belgeler."
+          "Farklı yetkinliklerini bir arada kullanarak projeyi etkileyebilecek olası riskleri belirler ve belgeler."
         ],
         "Advanced": [
           "Proje planını daha geniş araştırma ve kurumsal stratejilerle uyumlu hale getirir.",
@@ -601,81 +601,81 @@
         ],
         "Expert": [
           "Kurumsal hedeflere katkıda bulunan araştırma projesi planları geliştirmede liderlik sağlar.",
-          "Bir yetkinlik portföyü kullanarak, verimliliği ve etkinliği artırmak için proje planlamasına yenilikçi yaklaşımlar ve metodolojiler getirir.",
+          "Farklı yetkinliklerini bir arada kullanarak verimliliği ve etkinliği artırmak için proje planlamasına yenilikçi yaklaşımlar ve metodolojiler getirir.",
           "İnsan, finansal ve teknik kaynaklar dahil olmak üzere karmaşık kaynak tahsislerini yönetir.",
           "Proje planlarının oluşturulmasında farklı ekipler ve paydaşlar arasında iş birliğini kolaylaştırır."
         ]
       }
     },
     {
-      "id": "research-outreach", "domain": "STK", "name": "Araştırma Erişimi (Outreach)",
-      "description": "Araştırma bulgularını yaymak ve çeşitli paydaşlarla etkileşim kurmak için stratejiler geliştirmek. Etkili iletişim kanallarını, dış ortaklarla iş birliklerini ve araştırma sonuçlarının ilgili kitlelere yayılmasını kapsayan erişim planları oluşturmak. Anlamlı bağlantılar kurmak ve araştırma girişimlerinin görünürlüğünü artırmak; böylece araştırmanın araştırma topluluğu içindeki ve ötesindeki daha geniş etkisine ve ilgililiğine katkıda bulunmak.",
+      "id": "research-outreach", "domain": "STK", "name": "Araştırma Tanıtımı ve Toplumla Buluşturma (Outreach)",
+      "description": "Araştırma bulgularını yaygınlaştırmak ve farklı paydaşlarla etkileşim kurmak için stratejiler geliştirmek. Etkili iletişim kanallarını, dış ortaklarla iş birliklerini ve sonuçların ilgili kitlelere ulaştırılmasını kapsayan tanıtım planları hazırlamak. Anlamlı bağlantılar kurup araştırma girişimlerinin görünürlüğünü artırmak; böylece araştırmanın hem araştırma topluluğu içinde hem de ötesinde daha geniş bir etki ve karşılık bulmasına katkıda bulunmak.",
       "levels": {
         "Foundational": [
-          "Araştırma erişiminin temel kavramları ve yaymadaki önemi hakkında bilgi gösterir.",
+          "Araştırma tanıtımının (outreach) temel kavramlarını ve yaygınlaştırmadaki önemini bilir.",
           "Çeşitli kitlelerle etkileşim kurmak için temel sözlü ve yazılı iletişim becerileri uygular.",
-          "Araştırma erişimi için hedef kitleleri belirleyebilir ve anlayabilir.",
-          "Sosyal medya, sunumlar ve yazılı materyaller dahil olmak üzere temel erişim kanallarına aşinalık kazanır."
+          "Tanıtım çalışmalarının hedef kitlelerini belirleyebilir ve ihtiyaçlarını anlayabilir.",
+          "Sosyal medya, sunumlar ve yazılı materyaller gibi temel tanıtım kanallarını tanır."
         ],
         "Intermediate": [
           "İlgi alanlarını, bilgi düzeylerini ve geçmişlerini dikkate alarak farklı kitlelere yönelik iletişim mesajlarını uyarlama becerileri geliştirir.",
-          "Çalıştaylar, web seminerleri veya seminerler gibi orta düzey araştırma erişim etkinliklerini planlar ve koordine eder.",
-          "Araştırma bulgularının yayılması için birden fazla medya kanalıyla etkileşim kurar.",
-          "Erişim için çevrimiçi platformları etkin biçimde kullanır, örn. bloglar, podcast'ler ve web içeriği."
+          "Çalıştay, webinar ya da seminer gibi orta ölçekli araştırma tanıtım etkinliklerini planlar ve koordine eder.",
+          "Araştırma bulgularını yaygınlaştırmak için birden fazla medya kanalını kullanır.",
+          "Blog, podcast ve web içeriği gibi çevrimiçi platformları tanıtım için etkili biçimde kullanır."
         ],
         "Advanced": [
-          "EDI (eşitlik, çeşitlilik, kapsayıcılık) ve etik ilkeleri de içeren bir yetkinlik portföyü kullanarak, araştırma erişimi için stratejik planlar geliştirir ve uygular; bunları kurumsal hedeflerle uyumlu hale getirir.",
-          "Erişim girişimleri için dış kuruluşlarla iş birliği yapar.",
-          "Araştırma erişim faaliyetlerinin etkisini ölçmek için metrikler ve değerlendirme stratejileri uygular.",
-          "Politika erişimine katılır, karar alıcıları etkiler ve politika tartışmalarına katkıda bulunur."
+          "Eşitlik, çeşitlilik ve kapsayıcılık (EDI) ile etik ilkeleri de gözeten farklı yetkinliklerini bir arada kullanarak kurum hedefleriyle uyumlu stratejik tanıtım planları geliştirir ve uygular.",
+          "Tanıtım girişimleri için dış kuruluşlarla iş birliği yapar.",
+          "Araştırma tanıtım faaliyetlerinin etkisini ölçmek için göstergeler ve değerlendirme stratejileri uygular.",
+          "Politika yapıcılara yönelik tanıtım çalışmaları yürütür, karar alıcıları etkiler ve politika tartışmalarına katkıda bulunur."
         ],
         "Expert": [
-          "Eğilimleri etkileyerek ve erişimin önemine ilişkin tartışmalara liderlik ederek alanda düşünce liderliği sağlar.",
-          "Kültürel nüansları ve uluslararası bağlamları dikkate alarak kurumsal düzeyde erişim stratejileri geliştirir ve uygular.",
-          "Etkili araştırma erişimi için farklı paydaşları bir araya getiren iş birlikçi girişimlere liderlik eder.",
-          "Bir yetkinlik portföyü kullanarak, iletişim eğilimlerinin en önünde kalırken araştırma erişimi için yenilikçi teknikler ve teknolojiler getirir."
+          "Eğilimlere yön vererek ve tanıtım çalışmalarının önemine ilişkin tartışmalara öncülük ederek alanda düşünce liderliği yapar.",
+          "Kültürel incelikleri ve uluslararası bağlamı gözeterek kurum düzeyinde tanıtım stratejileri geliştirir ve uygular.",
+          "Etkili araştırma tanıtımı için farklı paydaşları bir araya getiren ortak girişimlere liderlik eder.",
+          "Farklı yetkinliklerini bir arada kullanarak iletişim eğilimlerini yakından izleyip araştırma tanıtımına yenilikçi teknik ve teknolojiler kazandırır."
         ]
       }
     },
     {
-      "id": "academic-community-collaboration", "domain": "STK", "name": "Akademik Toplulukla İlişki İş Birliği",
+      "id": "academic-community-collaboration", "domain": "STK", "name": "Akademik Toplulukla İlişkiler ve İş Birliği",
       "description": "Akademik kurumlarla, akademisyenlerle ve araştırmacılarla güçlü ilişkiler kurmak ve sürdürmek. Araştırma ekosistemini geliştirmek için ortaklıkları, ortak girişimleri ve bilgi alışverişini kolaylaştırmak. Akademik topluluk içinde ve ötesinde yeniliği, kaynak paylaşımını ve araştırma gündemlerinin ilerletilmesini teşvik eden iş birlikçi bir ortama katkıda bulunmak.",
       "levels": {
         "Foundational": [
           "Akademik ve topluluk bağlamlarında iş birliğinin önemini anlar.",
           "Akademik akranlarla ve topluluk paydaşlarıyla etkileşim kurmak için iletişim becerileri sergiler.",
-          "Akademik ortaklarla karşılıklı çıkarları tanıyarak temel ilişkiler kurar.",
+          "Ortak ilgi alanlarını gözeterek akademik ortaklarla ilk ilişkileri kurar.",
           "İlk etkileşim yoluyla temel akademik topluluk ihtiyaçları ve zorlukları hakkında farkındalık geliştirir."
         ],
         "Intermediate": [
           "Akademik ve topluluk hedefleriyle uyumlu iş birlikçi programlar başlatır.",
           "İş birlikçi projelerde akademik personel, öğrenciler ve topluluk liderleri dahil çeşitli paydaşlarla etkileşim kurar.",
-          "Bir yetkinlik portföyü kullanarak, akademik toplulukla üretken bir ilişki geliştirir.",
+          "Farklı yetkinliklerini bir arada kullanarak akademik toplulukla üretken bir ilişki geliştirir.",
           "İlgili araştırma dernekleriyle iletişim kurar, ayrıca konferanslara ve ağ oluşturma etkinliklerine katılır."
         ],
         "Advanced": [
           "Akademik toplulukla stratejik ortaklıkların geliştirilmesine liderlik eder.",
           "İş birlikçi girişimlerin etkisini ölçer ve değerlendirir.",
-          "Akademik topluluk ihtiyaçlarını ele alan yöntem ve uygulamalar birlikte tasarlar ve/veya bunlara iş birliği yapar.",
+          "Akademik topluluğun ihtiyaçlarına yanıt veren yöntem ve uygulamaları birlikte tasarlar ve/veya bunların geliştirilmesinde iş birliği yapar.",
           "Araştırma derneklerinde temsili roller üstlenerek araştırma kültürü ve topluluklarının gelişimine katkıda bulunur."
         ],
         "Expert": [
           "Akademiyi, araştırma derneklerini ve araştırma topluluklarını içeren iş birlikçi ağlar kurar ve bunlara liderlik eder.",
           "Karmaşık araştırma ve toplumsal zorlukları ele alan iş birlikleri için stratejiler geliştirir ve uygular.",
-          "Alanın ilerlemesine katkıda bulunan yenilikçi modelleri ve akademi-topluluk iş birliğine yaklaşımları getirir.",
+          "Akademi-topluluk iş birliğine yenilikçi model ve yaklaşımlar kazandırarak alanın gelişimine katkıda bulunur.",
           "Disiplinler arası araştırma girişimlerini teşvik etmek, hibe fonlaması sağlamak ve bilgi alışverişini kolaylaştırmak için geniş ağlardan yararlanarak sağlam iş birliklerini stratejik biçimde geliştirme ve sürdürme becerisini gösterir."
         ]
       }
     },
     {
-      "id": "community-engagement", "domain": "STK", "name": "Araştırmayla Topluluk Katılımı",
+      "id": "community-engagement", "domain": "STK", "name": "Araştırmada Topluluk Katılımı",
       "description": "Araştırmadan etkilenen veya araştırmayla ilgilenen çeşitli topluluklarla anlamlı bağlantılar kurmak. Kapsayıcı iletişim için stratejiler geliştirmek, topluluk girdisi almak ve araştırmanın topluluk ihtiyaçları ve değerleriyle uyumlu olmasını sağlamak. Açık diyaloğu ve iş birliğini teşvik etmek, araştırmanın etik ve toplumsal açıdan etkili biçimde yürütülmesine katkıda bulunmak, topluluk katılımını ve araştırma sonuçlarının daha geniş topluluk için somut faydalara dönüştürülmesini teşvik etmek.",
       "levels": {
         "Foundational": [
           "Araştırma bağlamında topluluk katılımının temel kavramlarını anlar.",
           "Araştırma hakkında çeşitli topluluklarla etkileşim kurmak için iletişim becerileri sergiler.",
           "Çeşitli topluluk gruplarıyla etkileşim kurarken kültürel duyarlılığı kullanır ve uygular.",
-          "Araştırmanın topluluklar üzerindeki ve tam tersi yöndeki olası etkisini anlar."
+          "Araştırmanın topluluklar, toplulukların da araştırma üzerindeki olası etkisini anlar."
         ],
         "Intermediate": [
           "Araştırma ve araştırma projelerinde topluluk katılımı için tutarlı planlar geliştirir.",
@@ -685,9 +685,9 @@
         ],
         "Advanced": [
           "Toplulukları araştırma süreci boyunca katılıma dahil eden gelişmiş katılımcı teknikler uygulayabilir.",
-          "Bir yetkinlik portföyü kullanarak, araştırma ortaklıkları yoluyla toplulukları güçlendirir.",
+          "Farklı yetkinliklerini bir arada kullanarak araştırma ortaklıkları yoluyla toplulukları güçlendirir.",
           "Topluluk katılımı ve daha geniş araştırma etkisiyle ilgili politika eğilimlerinin ve çerçevelerinin farkındadır.",
-          "Topluluk girdisinin çalışma tasarımına, uygulamasına ve bulguların yayılmasına ayrılmaz bir parça olmasını sağlayarak şeffaf ve çift yönlü iletişimi teşvik eder."
+          "Topluluk görüşlerinin çalışmanın tasarımının, yürütülmesinin ve bulguların yaygınlaştırılmasının ayrılmaz parçası olmasını sağlayacak şeffaf ve çift yönlü bir iletişim kurar."
         ],
         "Expert": [
           "Toplumsal açıdan etkili araştırmanın ilerlemesine katkıda bulunmak için topluluk katılımı çerçevelerini araştırma stratejisiyle uyumlu hale getirir.",
@@ -698,7 +698,7 @@
       }
     },
     {
-      "id": "key-stakeholder-engagement", "domain": "STK", "name": "Kilit Paydaşlarla Katılım",
+      "id": "key-stakeholder-engagement", "domain": "STK", "name": "Kilit Paydaşlarla Etkileşim",
       "description": "Akademik kurumlar, sektör liderleri, politika yapıcılar, fon sağlayıcılar, sanayi ve topluluk temsilcileri dahil olmak üzere etkili ortaklarla iş birlikçi ilişkiler kurmak ve sürdürmek.",
       "levels": {
         "Foundational": [
@@ -710,17 +710,17 @@
         "Intermediate": [
           "Güç dinamiklerini ve etkiyi dikkate alarak stratejik paydaş haritalaması konusunda beceriler geliştirir.",
           "Kilit paydaşları içeren iş birlikçi karar alma süreçlerini teşvik etmek için çalışır.",
-          "Çok sayıda paydaşın çıkarlarını müzakere edebilir ve ele alabilir.",
+          "Çok sayıda paydaşla müzakere edebilir ve çıkarlarını gözetebilir.",
           "Paydaş katılımı sırasında ortaya çıkabilecek sorunları ele almak için çatışma çözme becerileri uygular."
         ],
         "Advanced": [
           "Kilit paydaşlarla stratejik ilişkiler kurar ve sürdürür.",
           "Farklı paydaş grupları arasında işlevler arası iş birliğini kolaylaştırır.",
-          "Bir yetkinlik portföyü kullanarak, paydaş katılımı stratejileri için veri ve analitikten yararlanır.",
+          "Farklı yetkinliklerini bir arada kullanarak paydaş etkileşimi stratejileri için veri ve analitikten yararlanır.",
           "Farklı paydaş ihtiyaçlarına göre uyarlanmış karmaşık iletişim stratejileri uygular."
         ],
         "Expert": [
-          "Kurumsal hedeflerle uyumlu paydaş katılımı stratejilerinin tasarlanması ve uygulanmasında liderlik sağlar.",
+          "Kurumsal hedeflerle uyumlu paydaş etkileşimi stratejilerinin tasarlanması ve uygulanmasında liderlik sağlar.",
           "Uzman düzeyinde paydaş katılımı için yenilikçi modeller ve yaklaşımlar getirir.",
           "Paydaş katılımı çabalarının sürdürülebilirliğini sağlar ve paydaş ilişkilerinde olumlu bir miras bırakır.",
           "Geniş ağlardan yararlanarak, diyaloğu kolaylaştırarak ve kurumun misyonunu ve hedeflerini ilerleten uzun vadeli ilişkileri teşvik ederek dönüştürücü bir etki yaratır."
@@ -747,19 +747,19 @@
           "Güveni artıran stratejik iş birliklerini teşvik etmek için stratejiler geliştirir.",
           "Karmaşık ortaklıklarda güveni sürdürmek için risk azaltma stratejileri kullanır.",
           "Güveni koruyarak çatışmaları ve zorlukları çözer.",
-          "Bir yetkinlik portföyü kullanarak, bilinçli güven inşası için tüm iletişim biçimlerinden yararlanır."
+          "Farklı yetkinliklerini bir arada kullanarak bilinçli güven inşası için tüm iletişim biçimlerinden yararlanır."
         ],
         "Expert": [
-          "Stratejik ortaklıklar içinde güveni sağlamak için liderlik ve doğrudan ilişki yönetimi girişimleri sağlar.",
+          "Stratejik ortaklıklarda güveni sağlayacak girişimlere liderlik eder ve ilişkileri doğrudan yönetir.",
           "Kurumun ortaklarla yapılan anlaşmalardaki taahhütleri yerine getirmesini sağlar.",
           "Uzun vadeli olumlu etkiye sahip iyi uygulamaların getirilmesi yoluyla kurumda kalıcı bir olumlu iz bırakır.",
-          "Karmaşık dinamiklerde yol almak için ileri düzey kişilerarası ve müzakere becerileri kullanır; karşılıklı saygı ve ortak hedefler kültürü oluşturur."
+          "İleri düzey kişilerarası iletişim ve müzakere becerileriyle karmaşık dinamikleri yönetir; karşılıklı saygıya ve ortak hedeflere dayalı bir kültür oluşturur."
         ]
       }
     },
     {
       "id": "diplomacy-negotiation-mediation", "domain": "STK", "name": "Diplomasi, Müzakere ve Arabuluculuk Becerileri",
-      "description": "Araştırma ekibi üyeleri veya paydaşlar arasında farklı bakış açılarını uzlaştırmak ve çıkarları uyumlu hale getirmek için nazik iletişim, ustaca müzakere stratejileri ve etkili arabuluculuk kullanmak.",
+      "description": "Araştırma ekibi üyeleri veya paydaşlar arasındaki farklı bakış açılarını uzlaştırmak ve çıkarları ortak noktada buluşturmak için incelikli iletişim, ustaca müzakere stratejileri ve etkili arabuluculuk kullanmak.",
       "levels": {
         "Foundational": [
           "Diplomasi, müzakere ve arabuluculuğun temel kavramlarına sahiptir.",
@@ -768,7 +768,7 @@
           "Müzakerelerde aktif dinlemenin temel ilkelerini bir beceri olarak anlar."
         ],
         "Intermediate": [
-          "Araştırma ekipleri içinde nazik iletişim stratejilerini planlama ve uygulama konusunda yeterlidir.",
+          "Araştırma ekiplerinde incelikli iletişim stratejileri planlama ve uygulamada yetkindir.",
           "Uzlaşma yeteneğiyle çeşitli müzakere tekniklerinden yararlanır.",
           "Arabuluculuk süreçlerini ve tekniklerini kullanır.",
           "Farklı ortamlarda etkili diplomasi için kültürel duyarlılık sergiler."
@@ -777,49 +777,49 @@
           "Araştırma ekibi üyeleri ve paydaşlar arasında çıkarları uyumlu hale getirir.",
           "Araştırma ekibi içinde öngörülemeyen farklı bakış açılarını diplomasi ve arabuluculuk yoluyla çözer.",
           "Başkalarını etkili ve kurumla uyumlu müzakere ve arabuluculuk stratejileri kullanmaya teşvik eder.",
-          "Karşılıklı yararlı sonuçlara ulaşmak için ileri düzey taktikler kullanarak karmaşık müzakerelerde yol alır."
+          "İleri taktikler kullanarak karmaşık müzakereleri yürütür ve her iki tarafın da kazançlı çıktığı sonuçlara ulaşır."
         ],
         "Expert": [
           "Yenilikçi çatışma çözüm modelleri ve yaklaşımları getirir.",
           "Araştırma ekibi, kurum veya paydaşlar içindeki farklı bakış açılarının etkisini azaltmak için kurumsal düzeyde stratejiler uygular.",
-          "Müzakereleri etkileyen kültürel nüanslar, güç dinamikleri ve psikolojik faktörler konusunda sofistike bir anlayış sergiler.",
+          "Müzakereleri etkileyen kültürel incelikleri, güç dinamiklerini ve psikolojik etkenleri derinlemesine kavrar.",
           "Kurumsal hedefleri ilerleten çok yönlü anlaşmazlıkları başarıyla çözme ve anlaşmalar müzakere etme konusunda kanıtlanmış bir geçmişe sahiptir."
         ]
       }
     },
     {
       "id": "difficult-conversations", "domain": "STK", "name": "Zor Görüşmeleri ve Ortaklıkları Yönetme",
-      "description": "Zorlu tartışmalarda incelik, empati ve problem çözme becerileriyle yol almak. Çatışmaları ele almak, beklentileri yönetmek ve araştırma ekibi/kurum ve/veya dış ortaklar içinde olumlu ilişkileri sürdürmek için çözümler aramak.",
+      "description": "Zorlu görüşmeleri incelik, empati ve problem çözme becerisiyle yürütmek. Araştırma ekibi/kurum içinde ve/veya dış ortaklarla olumlu ilişkileri sürdürmek için çatışmaları ele almak, beklentileri yönetmek ve çözüm aramak.",
       "levels": {
         "Foundational": [
-          "Yapılandırılmış zor görüşmelerin öneminin ve bunların ortaklıklardaki önemi hakkında temel düzeyde anlayış.",
-          "Zor görüşmelerde yol almak için iletişim becerilerini uyarlar.",
-          "Her türlü iletişim yoluyla saygılı ve etik biçimde iletişim kurar.",
-          "Zor görüşmeleri yönetirken duygusal zekâ kanıtı gösterir."
+          "Zor görüşmeleri yapılandırılmış biçimde yürütmenin ve bunun ortaklıklar için taşıdığı önemi temel düzeyde kavrama.",
+          "İletişim becerilerini zor görüşmelerin gereklerine göre uyarlar.",
+          "Her türlü iletişimde saygılı ve etik davranır.",
+          "Zor görüşmeleri yönetirken duygusal zekâsını ortaya koyar."
         ],
         "Intermediate": [
           "Araştırma ekibi üyeleriyle zorlu tartışmalar için önceden hazırlık yapar.",
           "Zorlukların üstesinden gelmek için çatışma çözme tekniklerini kullanır.",
           "Çatışmayı ele alırken, beklentileri yönetirken ve çözümler ararken ortak zemin bulmak için müzakere eder.",
-          "Gerektiğinde çatışma çözme prosedürlerine ve politikasına yükseltir."
+          "Gerektiğinde konuyu çatışma çözme prosedür ve politikaları uyarınca bir üst mercie taşır."
         ],
         "Advanced": [
           "Ekip içinde ve dış ortaklarla güveni ve iş birliğini sürdürmek için stratejiler uygular.",
-          "Bir yetkinlik portföyü kullanarak, ekip içinde beklentileri yönetir ve çatışma çözümü arar.",
+          "Farklı yetkinliklerini bir arada kullanarak ekip içinde beklentileri yönetir ve çatışma çözümü arar.",
           "Karmaşık sorunları ele almak ve farklılıkları çözmek için çeşitli paydaşlar ve ortaklarla etkileşim kurar.",
-          "Duyarlılık, incelik ve başkalarına saygı ile zorlu tartışmalarda yol alma becerisi gösterir."
+          "Zorlu görüşmeleri duyarlılık, incelik ve karşısındakine saygıyla yürütür."
         ],
         "Expert": [
           "Zor ortaklıklar için kapsamlı stratejilerin tasarlanmasında ve uygulanmasında liderlik sağlar.",
           "Kurumsal düzeyde yenilikçi çatışma çözüm modelleri ve yaklaşımları getirir.",
           "Açık ve şeffaf uygulama ile olumlu ilişkilerin sürdürülmesi yoluyla kalıcı bir olumlu iz bırakır.",
-          "Yüksek karmaşıklıktaki ve hassas tartışmalarda incelik ve stratejik keskinlikle yol alma konusunda eşsiz bir beceri gösterir."
+          "Son derece karmaşık ve hassas görüşmeleri incelik ve stratejik sezgiyle yürütmede eşsiz bir beceri gösterir."
         ]
       }
     },
     {
       "id": "business-commercial-liaison", "domain": "STK", "name": "İş ve Ticari İlişkiler Yönetimi",
-      "description": "Araştırma ekibi ile sanayi ortakları veya ticari kuruluşlar arasındaki iş birliklerini kolaylaştırmak. Akademi ile iş dünyasının kesişiminde yol almak; bilgi değerlendirmesi (knowledge valorisation), lisanslama veya ortak girişimler için fırsatları belirlemek.",
+      "description": "Araştırma ekibi ile sanayi ortakları veya ticari kuruluşlar arasındaki iş birliklerini kolaylaştırmak. Akademi ile iş dünyasının kesişiminde çalışarak bilginin değere dönüştürülmesi, lisanslama veya ortak girişim fırsatlarını belirlemek.",
       "levels": {
         "Foundational": [
           "Araştırma gündemi içinde iş ve ticari ilişkilerin önemini anlar.",
@@ -830,20 +830,20 @@
         "Intermediate": [
           "Stratejik iş ortaklıklarını planlama ve yapılandırma konusunda yeterlilik gösterir.",
           "İş ve araştırma hedeflerini etkin biçimde uyumlu hale getirmek için işlevler arası iş birliğine katılır.",
-          "Karmaşık iş ve araştırma etkileşimlerinde yol almak için müzakere tekniklerini kullanır.",
+          "Karmaşık iş ve araştırma ilişkilerini yönetmek için müzakere tekniklerini kullanır.",
           "İş ve ticari ortaklarla karar almaya rehberlik etmek için veri ve içgörüler kullanır."
         ],
         "Advanced": [
           "Stratejik ticari iş birliklerini teşvik etmek ve geliştirmek için stratejiler oluşturur.",
           "Farklı ve uluslararası bakış açılarını dikkate alarak sanayiyle ortaklık stratejileri yürütür.",
-          "Araştırma yayma ve çıktı bağlamında sanayi ilişkilerini yükseltmek ve zenginleştirmek için ileri görüşlü ilişki modelleri ve yaklaşımları getirir.",
+          "Araştırmanın yaygınlaştırılması ve çıktıları bağlamında sanayiyle ilişkileri güçlendirecek ileri görüşlü model ve yaklaşımlar getirir.",
           "Karmaşık iş dinamikleri, piyasa eğilimleri ve stratejik ortaklık geliştirme konusunda incelikli bir anlayış sergiler."
         ],
         "Expert": [
-          "Kapsamlı iş ilişkileri stratejilerinin tasarımına ve uygulanmasına liderlik eden liderlik becerileri gösterir.",
+          "Kapsamlı iş ilişkisi stratejilerinin tasarlanmasını ve uygulanmasını yöneterek liderlik gösterir.",
           "Ortaklıklarda yenilik ve etkinliği yönlendiren ticari iş birliği modelleri ve yaklaşımlarına öncülük eder.",
           "Küresel iş ve araştırma eğilimlerinin değişen ortamını dikkate alarak iş ilişkileri stratejilerini formüle eder ve uygular.",
-          "Karmaşık iş ortamlarında yol alma, ortaklık geliştirme için son derece sofistike stratejiler formüle etme ve uygulama, uzun vadeli ticari ilişkileri teşvik etme becerisine sahiptir."
+          "Karmaşık iş ortamlarında yetkinlikle hareket eder; ortaklık geliştirmeye yönelik ileri stratejiler kurgulayıp uygular ve uzun vadeli ticari ilişkiler geliştirir."
         ]
       }
     },
@@ -871,9 +871,9 @@
         ],
         "Expert": [
           "Kültürel açıdan çeşitli ve coğrafi olarak dağınık ekipleri yönetir.",
-          "Karmaşık küresel araştırma ortamlarında yol alır.",
-          "Zorlu ekip ve/veya kurumsal koşullarda dayanıklılık ve uyum sağlama gösterir.",
-          "Eğitim girişimlerini de içeren öncü ve son teknoloji liderlik uygulamalarını hayata geçirir."
+          "Karmaşık küresel araştırma ortamlarında etkili biçimde çalışır.",
+          "Zorlu ekip ve/veya kurum koşullarında dayanıklılık ve uyum becerisi gösterir.",
+          "Eğitim girişimlerini de içeren öncü ve yenilikçi liderlik uygulamaları geliştirip hayata geçirir."
         ]
       }
     },
@@ -882,7 +882,7 @@
       "description": "Olumlu bir çalışma kültürünü teşvik ederek, ekip üyelerini ortak hedeflerle uyumlu hale getirerek ve bireysel güçlü yönleri tanıyıp bunlardan yararlanarak iş birlikçi ve yüksek performanslı bir araştırma ekibi oluşturmak.",
       "levels": {
         "Foundational": [
-          "Ekip oluşturmanın temel kavramları ve kurumun araştırma gündemindeki önemi hakkında bilgi gösterir.",
+          "Ekip oluşturmanın temel kavramları ve kurumun araştırma gündemindeki önemini bilir.",
           "Temel ekip dinamikleri hakkında farkındalık gösterir.",
           "Temel çatışma çözme uygulamalarını anlar.",
           "Etkili ekip etkileşimi için temel iletişim becerilerine sahiptir."
@@ -903,13 +903,13 @@
           "Çok uluslu bağlamlarda çok ortaklı projeler üzerinde çalışan ekipler için iş birlikçi stratejiler geliştirir ve bunlara liderlik eder.",
           "Kültürel nüansları ve uluslararası bağlamları dikkate alarak kurumsal düzeyde olumlu çalışma kültürü stratejileri geliştirir ve uygular.",
           "Ortak hedefler içinde etkili araştırma için çeşitli paydaşları bir araya getiren iş birlikçi girişimlere liderlik eder.",
-          "Bir yetkinlik portföyü kullanarak, araştırma ekibi çıktısını artırmak için bireysel güçlü yönleri tanıma ve bunlardan yararlanma konusunda yenilikçi teknikler getirir."
+          "Farklı yetkinliklerini bir arada kullanarak araştırma ekibi çıktısını artırmak için bireysel güçlü yönleri tanıma ve bunlardan yararlanma konusunda yenilikçi teknikler getirir."
         ]
       }
     },
     {
       "id": "change-management", "domain": "LMT", "name": "Değişim Yönetimi",
-      "description": "Araştırma ortamı/kurumu içindeki geçişlerde yol almak ve bunları kolaylaştırmak. Değişiklikleri etkin biçimde iletmek, endişeleri ele almak ve araştırma ekibinin/kurumun yeni metodolojilere veya proje yönlerine uyum sağlamasını kolaylaştırmak.",
+      "description": "Araştırma ortamındaki/kurumdaki geçiş süreçlerini yönetmek ve kolaylaştırmak. Değişiklikleri etkili biçimde duyurmak, endişeleri ele almak ve araştırma ekibinin/kurumun yeni metodolojilere veya proje yönlerine uyum sağlamasını desteklemek.",
       "levels": {
         "Foundational": [
           "Değişim yönetiminin bağlamını ve araştırma veya kurum üzerindeki olası etkisini anlar.",
@@ -926,14 +926,14 @@
         "Advanced": [
           "Değişimi kurumsal kültüre yerleştirmek için kültürel dönüşüm çabalarına liderlik eder.",
           "Değişim girişimlerinin yürütülmesinde ve denetlenmesinde liderlik sağlar.",
-          "Bir yetkinlik portföyü kullanarak, değişim yönetimi stratejilerini bilgilendirmek ve geliştirmek için ileri veri analizinden yararlanır.",
+          "Farklı yetkinliklerini bir arada kullanarak değişim yönetimi stratejilerini güçlendirmek için ileri veri analizinden yararlanır.",
           "Bireysel ve kurumsal düzeyde değişime direnci azaltmak için ileri stratejiler geliştirir."
         ],
         "Expert": [
           "Üst düzey değişim yönetimi için yenilikçi değişim modelleri ve metodolojileri getirir.",
           "Araştırma ekosistemi içindeki karmaşık değişiklikleri ele alan stratejiler geliştirir ve uygular.",
-          "Alanın ilerlemesine katkıda bulunan değişim yönetimine yenilikçi modeller ve yaklaşımlar getirir.",
-          "Karmaşık kurumsal dinamikleri analiz etme, olası zorlukları belirleme ve dirence etkin biçimde ele almak için özel müdahaleler tasarlama konusunda ileri düzey yeterlilik sergiler."
+          "Değişim yönetimine yenilikçi model ve yaklaşımlar kazandırarak alanın gelişimine katkıda bulunur.",
+          "Karmaşık kurumsal dinamikleri analiz etme, olası zorlukları belirleme ve direnci etkili biçimde ele alacak özel müdahaleler tasarlama konusunda ileri düzeyde yetkindir."
         ]
       }
     },
@@ -950,19 +950,19 @@
         "Intermediate": [
           "Koçluk modellerini ve çerçevelerini (örn. GROW modeli) anlar ve uygular.",
           "Ekip üyelerinin ve/veya çalışanların performans ve gelişim hedefleri belirlemesine ve bunlara ulaşmasına yardımcı olur.",
-          "Çalışan yansımasını yönlendirmek için etkili sorgulama tekniklerini kullanır.",
+          "Çalışanların kendi üzerine düşünmesini sağlamak için etkili soru sorma teknikleri kullanır.",
           "Bireylerin güçlü yönlerinin ve gelişim alanlarının içgörülü değerlendirmelerini yapma, yapıcı geri bildirim ve rehberlik sağlama becerisi geliştirir."
         ],
         "Advanced": [
           "Kurumsal ve bireysel hedeflerle uyumlu koçluk planları geliştirir.",
           "Farklı bakış açılarını karşılamak için koçlukta kültürel duyarlılık uygular.",
-          "Öz-yansımayı ve anlamlı değişimi teşvik eden derinlemesine değerlendirmeler ve nüanslı geri bildirimler yapar.",
+          "Kişiyi kendini değerlendirmeye ve anlamlı değişime yönlendiren derinlemesine değerlendirmeler yapar, incelikli geri bildirim verir.",
           "Koçluk yaklaşımlarını farklı bireylere ve karmaşık durumlara uyarlar."
         ],
         "Expert": [
           "Ekip ve kurumsal düzeyde yenilikçi koçluk yaklaşımları ve metodolojileri getirir.",
           "Kapasite oluşturmak için kurum ve araştırma liderlerini kurum genelinde koçluk çerçevelerinin uygulanmasına dahil eder.",
-          "Araştırmacılara, araştırma yöneticilerine ve ekiplere etkin biçimde yardımcı olmak için kurumsal karmaşıklıklarda yol alır.",
+          "Araştırmacıları, araştırma yöneticilerini ve ekipleri etkili biçimde desteklemek için kurumun karmaşık yapısını ustalıkla yönetir.",
           "Yeni metodolojilerin geliştirilmesi, etkili çalışmaların yayımlanması ve diğer koçluk profesyonellerine mentorluk yoluyla koçluğun bir disiplin olarak ilerlemesine katkıda bulunur."
         ]
       }
@@ -980,7 +980,7 @@
         "Intermediate": [
           "Araştırma ekipleri ve projeleri için stratejik yetenek haritalaması konusunda beceriler geliştirir.",
           "Araştırma ve araştırma yönetiminde liderlik potansiyeline sahip bireyleri belirler ve destekler.",
-          "Araştırma yeteneğini kolaylaştırmak için mentorluk programlarına katkıda bulunur.",
+          "Araştırmacı yetenekleri destekleyen mentorluk programlarına katkıda bulunur.",
           "Araştırmacılara ve araştırma yöneticilerine kariyer hedeflerine dayalı bireysel gelişim planları oluşturmalarında yardımcı olur."
         ],
         "Advanced": [
@@ -991,9 +991,9 @@
         ],
         "Expert": [
           "Kurum içindeki araştırmacılar ve araştırma yöneticileri için yetenek yönetimi stratejileri tasarlar ve uygular.",
-          "Bir yetkinlik portföyü kullanarak, yetenek geliştirme ve mesleki gelişim için yenilikçi modeller ve yaklaşımlar getirir.",
+          "Farklı yetkinliklerini bir arada kullanarak yetenek geliştirme ve mesleki gelişim için yenilikçi modeller ve yaklaşımlar getirir.",
           "Temel becerilerin belirlenmesi ve hedeflenmiş eğitim girişimleri yoluyla kurumun genel araştırma kapasitesinin oluşturulmasına katkıda bulunur.",
-          "Bireysel ve kurumsal düzeyde çeşitli araştırma beceri kümeleri ve potansiyeli konusunda sofistike bir anlayış sergiler."
+          "Birey ve kurum düzeyinde farklı araştırma becerilerini ve potansiyelini derinlemesine kavrar."
         ]
       }
     },
@@ -1017,19 +1017,19 @@
           "Araştırma hedeflerini, fonlama fırsatlarını da içeren stratejik ortaklıkların kurulmasıyla uyumlu hale getirir.",
           "Çeşitli paydaşlarla etkileşim kurarak sektörler arası iş birliğini kolaylaştırır.",
           "Araştırma ortakları ve fon sağlayıcılarla çatışmaları çözer ve anlaşmalar müzakere eder.",
-          "Bir yetkinlik portföyü kullanarak, bilinçli ilişki yönetimi ve karar alma için veri ve analitikten yararlanır."
+          "Farklı yetkinliklerini bir arada kullanarak bilinçli ilişki yönetimi ve karar alma için veri ve analitikten yararlanır."
         ],
         "Expert": [
-          "Araştırma başarısı için liderlik ve doğrudan ilişki yönetimi girişimleri sağlar.",
+          "Araştırmanın başarısına yönelik girişimlere liderlik eder ve ilişkileri doğrudan yönetir.",
           "Ulusal ve uluslararası düzeyde ilişkileri ve iş birliklerini yönetmek için stratejiler geliştirir ve uygular.",
           "Uzun vadeli olumlu etkiye sahip iyi uygulamaların getirilmesi yoluyla kurumda kalıcı bir olumlu iz bırakır.",
-          "Karmaşık dinamiklerde yol alma ve uzun vadeli iş birlikleri geliştirme konusunda eşsiz bir beceri sergiler."
+          "Karmaşık dinamikleri yönetme ve uzun vadeli iş birlikleri geliştirme konusunda eşsiz bir beceri gösterir."
         ]
       }
     },
     {
       "id": "communication-plans", "domain": "COM", "name": "Araştırma İletişim Planları Tasarlama ve Uygulama",
-      "description": "Araştırma bulgularını etkin biçimde yaymak için stratejiler oluşturarak araştırma iletişim planları tasarlamak ve uygulamak. Hedef kitleleri belirlemek, uygun iletişim kanallarını seçmek ve etkiyi en üst düzeye çıkarmak için mesajları uyarlamak. Araştırma sonuçlarının görünürlüğünü artırmak, iş birliğini teşvik etmek ve akademik, araştırma, mesleki ve kamu/özel alanlarda araştırmanın daha geniş biçimde anlaşılmasına ve uygulanmasına katkıda bulunmak için açık ve ilgi çekici iletişim yaratmak.",
+      "description": "Araştırma bulgularını etkin biçimde yaygınlaştırmak için stratejiler oluşturarak araştırma iletişim planları tasarlamak ve uygulamak. Hedef kitleleri belirlemek, uygun iletişim kanallarını seçmek ve etkiyi en üst düzeye çıkarmak için mesajları uyarlamak. Araştırma sonuçlarının görünürlüğünü artırmak, iş birliğini teşvik etmek ve akademik, araştırma, mesleki ve kamu/özel alanlarda araştırmanın daha geniş biçimde anlaşılmasına ve uygulanmasına katkıda bulunmak için açık ve ilgi çekici iletişim yaratmak.",
       "levels": {
         "Foundational": [
           "Araştırmayı iletmenin önemini anlar.",
@@ -1053,7 +1053,7 @@
           "Araştırma etkisini yönlendiren iletişim stratejileri tasarlar ve uygular.",
           "Uzman düzeyde yenilikçi iletişim modelleri ve yaklaşımlar getirir.",
           "Genel kurumsal araştırma iletişimini ulusal ve uluslararası düzeyde yönetmek için stratejiler geliştirir ve uygular.",
-          "Farklı iletişim stratejileri ve kanalları konusunda sofistike bir anlayışı tutarlı biçimde gösterir."
+          "Farklı iletişim stratejileri ve kanalları konusunda istikrarlı biçimde derin bir kavrayış gösterir."
         ]
       }
     },
@@ -1062,26 +1062,26 @@
       "description": "Araştırma faaliyetlerini ve sonuçlarını tanıtmak için medya ile ilişkiler kurmak ve yönetmek. Gazetecilerle etkileşim kurmak, röportajları kolaylaştırmak ve araştırma bulgularını kamuoyuna stratejik biçimde iletmek. Doğru bilginin yayılmasına katkıda bulunmak, araştırma projelerinin görünürlüğünü artırmak ve araştırma grubu, kurum veya organizasyon hakkında olumlu bir kamu algısını teşvik etmek.",
       "levels": {
         "Foundational": [
-          "Medyayla ilişki kurmanın önemine ve araştırma sonuçlarının yayılmasındaki rolüne dair temel düzeyde anlayış.",
+          "Medyayla ilişki kurmanın önemine ve araştırma sonuçlarının yaygınlaştırılmasındaki rolüne dair temel düzeyde anlayış.",
           "Çevrimiçi ve çevrimdışı medya ortamına dair anlayış ve farkındalık gösterir.",
-          "Her türlü iletişim yoluyla saygılı ve etik biçimde iletişim kurar.",
+          "Her türlü iletişimde saygılı ve etik davranır.",
           "Medya temsilcileriyle etkili araştırma iletişiminin temel ilkeleri konusunda iyi bir kavrayışa sahiptir."
         ],
         "Intermediate": [
           "Medyayla etkileşim için stratejik yaklaşımlar hazırlar.",
           "Medyayla etkin iletişim için temel mesajlar oluşturur ve uyarlar.",
-          "Basılı, yayın ve çevrimiçi dahil olmak üzere çeşitli medya kanallarıyla etkileşim kurar.",
+          "Basılı medya, radyo-televizyon ve çevrimiçi mecralar dahil çeşitli medya kanallarıyla çalışır.",
           "Araştırmayla ilgili medya sorularına ve taleplerine etkin ve doğru biçimde yanıt verebilir."
         ],
         "Advanced": [
           "Medyayla kriz iletişimi için planlar geliştirir.",
           "Araştırmacılar, araştırma yöneticileri ve diğerleri için medya eğitim programları uygular.",
-          "Bir yetkinlik portföyü kullanarak, bilinçli medya katılım stratejileri için veri ve analitikten yararlanır.",
+          "Farklı yetkinliklerini bir arada kullanarak medyayla etkileşim stratejilerini veri ve analitiğe dayandırır.",
           "Medya kanalları aracılığıyla çeşitli paydaşlarla ileri düzeyde etkileşim kurar."
         ],
         "Expert": [
-          "Kurumsal ihtiyaçlar ve hedeflerle uyumlu medya katılım stratejilerinin tasarlanmasında ve uygulanmasında liderlik sağlar.",
-          "Ekip, kurum, ulusal ve/veya uluslararası düzeyde medya katılım stratejileri geliştirir ve uygular.",
+          "Kurumun ihtiyaç ve hedefleriyle uyumlu medya etkileşim stratejilerinin tasarlanmasına ve uygulanmasına liderlik eder.",
+          "Ekip, kurum, ulusal ve/veya uluslararası düzeyde medya etkileşim stratejileri geliştirir ve uygular.",
           "Açık ve şeffaf uygulama yoluyla medyayla kalıcı bir olumlu iz bırakır.",
           "Doğru ve içgörülü bilgi için güvenilir bir kaynak olarak konumlanarak medya kuruluşlarıyla ilişkiler geliştirmede öne çıkar."
         ]
@@ -1092,7 +1092,7 @@
       "description": "Karmaşık araştırma bulgularını açık ve ikna edici anlatılara dönüştürmek. Raporların yönergelerle uyumlu olmasını sağlamak, proje sonuçlarını etkin biçimde iletmek ve araştırma girişimlerinin etkisini göstermek.",
       "levels": {
         "Foundational": [
-          "Araştırmayı çeşitli kitlelere yaymak için açık ve ikna edici anlatılar yazmanın önemini anlar.",
+          "Araştırmayı çeşitli kitlelere ulaştırmak için açık ve ikna edici anlatılar yazmanın önemini anlar.",
           "Araştırma sonuçlarını fon sağlayıcılara ve diğer paydaşlara etkin ve tutarlı biçimde sunabilir.",
           "Çeşitli rapor türlerine ilişkin yönergeler ve standartlar konusunda farkındalığa sahiptir.",
           "Farklı kitlelere ikna edici araştırma anlatıları sunar."
@@ -1118,8 +1118,8 @@
       }
     },
     {
-      "id": "social-media-engagement", "domain": "COM", "name": "Sosyal Medya Katılımı",
-      "description": "Araştırma bulgularını yaymak, kamuoyuyla etkileşim kurmak ve daha geniş bir kitle oluşturmak için dijital platformlardan yararlanmak. İlgi çekici içerik oluşturma, ilgili tartışmalara katılma ve farklı paydaşlarla bağlantılar kurma dahil olmak üzere sosyal medyada etkili iletişim için stratejiler geliştirmek ve uygulamak.",
+      "id": "social-media-engagement", "domain": "COM", "name": "Sosyal Medya Etkileşimi",
+      "description": "Araştırma bulgularını yaygınlaştırmak, kamuoyuyla etkileşim kurmak ve daha geniş bir kitle oluşturmak için dijital platformlardan yararlanmak. İlgi çekici içerik oluşturma, ilgili tartışmalara katılma ve farklı paydaşlarla bağlantılar kurma dahil olmak üzere sosyal medyada etkili iletişim için stratejiler geliştirmek ve uygulamak.",
       "levels": {
         "Foundational": [
           "Farklı sosyal medya platformlarını kullanmanın önemini anlar.",
@@ -1128,61 +1128,61 @@
         ],
         "Intermediate": [
           "Sosyal medya içeriğini stratejik biçimde planlar ve zamanlar.",
-          "Sosyal medyada kitlelerle etkileşim kurmak ve iletişim kurmak için stratejiler uygular.",
+          "Sosyal medyada kitlelerle iletişim ve etkileşim kurmaya yönelik stratejiler uygular.",
           "Sosyal medya performansını ölçmek ve analiz etmek için analitik araçlar kullanır.",
           "Birden fazla platformda bağlantılar ve içerik referansları yoluyla sosyal medya etkisini en üst düzeye çıkarır."
         ],
         "Advanced": [
           "Kurumsal hedeflerle uyumlu sosyal medya kampanyaları geliştirir ve yürütür.",
-          "Sosyal medya erişimini artırmak için etkileyicilerle ve kilit paydaşlarla iş birliği yapar.",
+          "Sosyal medyada daha geniş kitlelere ulaşmak için etki sahibi kişilerle (influencer) ve kilit paydaşlarla iş birliği yapar.",
           "Sosyal medyada zorlu konuları ele almak için kriz yönetimi stratejileri uygular.",
           "Sosyal medya stratejilerinde bilinçli karar alma için ileri veri ve içgörüler kullanır."
         ],
         "Expert": [
           "Kurumsal düzeyde kapsamlı sosyal medya stratejileri tasarlar ve yürütür.",
-          "Araştırma bulgularını farklı kitlelere etkin biçimde ileten son derece sofistike ve hedeflenmiş sosyal medya kampanyaları geliştirir ve yürütür.",
+          "Araştırma bulgularını farklı kitlelere etkin biçimde ileten son derece gelişkin ve hedefli sosyal medya kampanyaları geliştirir ve yürütür.",
           "Kurum üyelerinin sosyal medya kullanımı için davranış kuralları ve etik yönergeler tanımlar ve/veya oluşturur.",
-          "Gelişen dijital ortamlar, algoritmalar ve kitle davranışları konusunda derin bir anlayış gösterir."
+          "Değişen dijital ortamı, algoritmaları ve kitle davranışlarını derinlemesine kavrar."
         ]
       }
     },
     {
       "id": "pre-award", "domain": "SME", "name": "Hibe Öncesi (Pre-Award)",
-      "description": "Fonlama fırsatlarını belirlemek ve yaymak; fonlama optimizasyon stratejileri geliştirmek ve uygulamak; paydaş gereksinimleriyle uyum, bütçeleme ve maliyetlendirme ile inceleme dahil olmak üzere hibe başvurularının yazılmasını kolaylaştırmak; onayların ve başvuruların koordinasyonunu sağlamak.",
+      "description": "Fon fırsatlarını belirlemek ve duyurmak; fon kazanımını artıracak stratejiler geliştirip uygulamak; paydaş gereklilikleriyle uyum, bütçeleme, maliyetlendirme ve gözden geçirme dahil proje önerilerinin yazımını desteklemek; onay ve başvuru süreçlerini koordine etmek.",
       "levels": {
         "Foundational": [
-          "Araştırma ortamı ve ekosistemi hakkında temel düzeyde anlayışa sahiptir; araştırma başvuruları ve hibe başvurularıyla ilgili düzenleyici ve fon sağlayıcı uyumluluğunun temel yönlerini anlar.",
-          "Araştırma başvurusunun ana bileşenlerini, yani araştırma beyanını, hedefleri ve bütçeyi kavrar; araştırma başvurularının sunumu için kullanılan çevrimiçi ve e-platformlara aşinadır.",
-          "Araştırma başvurusunun geliştirilmesi ve sunulmasıyla ilgili temel idari görevleri etkin biçimde yürütür ve belgeleri doğru biçimde saklar.",
-          "Araştırmacılar, paydaşlar ve ekip üyeleriyle etkileşim için temel iletişim becerilerine uyar.",
+          "Araştırma ortamını ve ekosistemini temel düzeyde bilir; proje önerileri ve hibe başvurularına ilişkin mevzuat ve fon sağlayıcı kurallarının temel yönlerini anlar.",
+          "Proje önerisinin ana bileşenlerini (araştırma özeti, hedefler ve bütçe) kavrar; proje sunumunda kullanılan çevrimiçi platformlara aşinadır.",
+          "Proje önerisinin hazırlanıp sunulmasına ilişkin temel idari işleri verimli biçimde yürütür ve belgeleri düzgün biçimde tutar.",
+          "Araştırmacılar, paydaşlar ve ekip üyeleriyle iletişimde temel iletişim becerilerini uygular.",
           "Ana bütçe kalemleri ve maliyet uygunluğu dahil olmak üzere fonlama programlarının finansal gereksinimlerine aşinadır."
         ],
         "Intermediate": [
-          "Araştırma fonlama fırsatlarını düzenli olarak analiz eder, güncel çağrıların farkındadır ve bilgiyi ilgili araştırmacılara ve araştırma gruplarına yayar.",
+          "Fon fırsatlarını düzenli olarak inceler, güncel çağrıları takip eder ve bilgiyi ilgili araştırmacılara ve gruplara ulaştırır.",
           "Hibe başvurusu hakkında derinlemesine bilgiye sahiptir, kendi başına danışmanlık yapabilir veya belirli bir uzmanlık için kiminle iletişime geçilmesi gerektiğini bilir.",
           "Araştırma ekibi üyelerinin belirlenmesi, bütçenin hazırlanması, metnin yazılması ve gözden geçirilmesini içerebilecek hibe başvurularının geliştirilmesini kolaylaştırır ve değerlendirir.",
-          "Başvuru için gerekli bilgileri toplamak ve kolaylaştırmak için paydaşlarla etkileşim kurar.",
+          "Proje önerisi için gerekli bilgileri toplamak ve süreci yürütmek üzere paydaşlarla etkileşim kurar.",
           "Ortak düzeyinde hibe başvurusunun bütçesinin hazırlanmasını proaktif biçimde kolaylaştırabilir ve karmaşık bütçeleri yönetebilir."
         ],
         "Advanced": [
-          "Kurumsal araştırma fırsatlarını ve önceliklerini fonlama fırsatlarıyla uyumlu hale getirir; araştırmacılar ve araştırma ekipleri için başvuru sahibi hibe başarısını sağlayacak bireysel planlar geliştirir.",
-          "Emilen fonlamayı en üst düzeye çıkarmak, hibe başvurusu mobilizasyonunda en iyi uygulamaları kıyaslamak için bireylerin ve ekibin ardışık başvurularını koordineli bir biçimde geliştirir ve kolaylaştırır.",
+          "Kurumun araştırma fırsat ve önceliklerini fon fırsatlarıyla eşleştirir; araştırmacıların hibe kazanma şansını artıracak bireysel ve ekip planları geliştirir.",
+          "Kuruma kazandırılan fonu en üst düzeye çıkarmak için kişilerin ve ekiplerin art arda yapacağı başvuruları eşgüdümlü biçimde planlayıp destekler; fon sağlamadaki iyi uygulamaları karşılaştırmalı olarak inceler.",
           "Başvurunun rekabetçiliğini artırmak için rakip başvuruları ve fonlama eğilimlerini analiz eder.",
-          "Fon sağlayıcı kuruluşlar, devlet organları, sanayi ortakları ve diğer ilgili paydaşlarla yapılan görüşmelerde kurumu yönlendirir ve/veya temsil eder.",
+          "Fon kuruluşları, kamu kurumları, sanayi ortakları ve diğer paydaşlarla yapılan görüşmelere liderlik eder ve/veya kurumu temsil eder.",
           "Konsorsiyum düzeyinde hibe başvurusunun bütçesinin hazırlanmasını proaktif biçimde kolaylaştırabilir ve karmaşık bütçeleri yönetebilir."
         ],
         "Expert": [
           "Kurumsal, ulusal ve uluslararası hedeflerle uyumlu hale getirerek kurumsal araştırma fonlama stratejilerinin geliştirilmesine katkıda bulunur.",
           "Hibe başvurusu sunumu için standartlar ve hedefler belirleyerek başvuru geliştirmeye yönelik yenilikçi yaklaşımların geliştirilmesine ve uygulanmasına liderlik eder.",
-          "Stratejilere karşı mükemmelliği ve performansı teşvik etmek için finansal ve diğer teşvik/araştırma gelir tahsis modelleri tasarlar.",
-          "Başvuru geliştirmeyi ve fonlama mobilizasyonunu kolaylaştırmak için kilit paydaşlar ve kuruluşlarla stratejik ortaklıklar kurar ve yönetir.",
-          "Üçüncü akım gelirler dahil olmak üzere stratejik, sürdürülebilir ve öngörülebilir kurumsal fonlamayı güvence altına almak için dengeli ve çeşitlendirilmiş bir fonlama portföyü sağlar."
+          "Mükemmelliği ve stratejilere uygun performansı teşvik edecek mali ve diğer teşvik/araştırma geliri dağıtım modelleri tasarlar.",
+          "Proje önerisi geliştirmeyi ve fon sağlamayı kolaylaştırmak için kilit paydaş ve kuruluşlarla stratejik ortaklıklar kurar ve yönetir.",
+          "Üçüncü kaynak gelirleri de kapsayan, dengeli ve çeşitlendirilmiş bir fon portföyü oluşturarak kuruma stratejik, sürdürülebilir ve öngörülebilir finansman sağlar."
         ]
       }
     },
     {
       "id": "post-award", "domain": "SME", "name": "Hibe Sonrası (Post-Award)",
-      "description": "Sözleşmeleri müzakere etmek, değişiklikleri yönetmek; projenin, konsorsiyumun ve içindeki iletişimin dahili kurulumunu yönetmek; fon sağlayıcılarla ilişki kurmak; idari kolaylaştırma, ilerleme yönetimi, muhasebe sağlamak; proje değerlendirmesi, fon sağlayıcı raporlaması ve hukuki danışmanlık yürütmek.",
+      "description": "Sözleşmeleri müzakere etmek ve değişiklikleri yönetmek; projenin ve konsorsiyumun iç yapısını ve iletişimini kurmak; fon sağlayıcılarla ilişkileri yürütmek; idari destek, ilerleme takibi, muhasebe, proje değerlendirmesi, fon sağlayıcıya raporlama ve hukuki danışmanlık sağlamak.",
       "levels": {
         "Foundational": [
           "Planlama, yürütme, izleme ve kapatma dahil olmak üzere araştırma yönetimindeki süreçler hakkında temel düzeyde anlayışa sahiptir.",
@@ -1202,14 +1202,14 @@
           "Araştırma projelerinin kurumun stratejik hedefleri ve öncelikleriyle uyumlu olmasını sağlar; hibe sonrasında iyi uygulamaları kıyaslar ve uygular.",
           "Şartları, koşulları ve bütçe değerlendirmelerini ele alarak fon sağlayıcı kuruluşlarla hibe anlaşmalarını müzakere eder ve sonuçlandırır.",
           "Üst yönetime ve fon sağlayıcı kuruluşlara kapsamlı araştırma projesi raporları hazırlar ve sunar.",
-          "Anlaşmalar, uyumluluk ve raporlama dahil olmak üzere ortak ve konsorsiyum ilişkilerini etkin biçimde yönetir.",
+          "Anlaşmalar, uyum ve raporlama dahil ortak ve konsorsiyum ilişkilerini etkin biçimde yönetir.",
           "Karmaşık proje bütçelerini yönetir, kararları hazırlamak ve finansal performansı artırmak için finansal analiz yürütür."
         ],
         "Expert": [
           "Araştırma proje yönetiminde uzman düzeyinde rehberlik sağlar ve yenilikçi proje yönetimi uygulamalarının ve çözümlerinin geliştirilmesine ve uygulanmasına liderlik eder.",
           "Çeşitli fonlama kaynaklarına sahip çok kurumlu veya çok disiplinli araştırma projelerini denetler; kurumsal, ulusal veya uluslararası düzeyde araştırma politikalarını ve standartlarını etkiler.",
-          "Araştırma proje sonuçlarını ve verimliliğini artırmak için süreçler başlatır ve uygular; fonlanan araştırmayı yönetmek için temel performans göstergelerini/metriklerini ifade eder ve ödüllendirir.",
-          "Fon sağlayıcı kuruluşlar, devlet organları, sanayi ortakları ve diğer ilgili paydaşlarla yapılan görüşmelerde kurumu yönlendirir ve/veya temsil eder.",
+          "Araştırma projelerinin sonuçlarını ve verimliliğini artıracak süreçler başlatıp uygular; fonlu araştırmaların yönetimine ilişkin temel performans göstergelerini tanımlar ve ödüllendirir.",
+          "Fon kuruluşları, kamu kurumları, sanayi ortakları ve diğer paydaşlarla yapılan görüşmelere liderlik eder ve/veya kurumu temsil eder.",
           "Proje yönetiminde verimliliği ve etkinliği en üst düzeye çıkarmak için kaynakların tahsisinde ve yönetiminde ustalık gösterir."
         ]
       }
@@ -1221,13 +1221,13 @@
         "Foundational": [
           "Kilit terimler ve tanımlar dahil olmak üzere eşitlik, çeşitlilik ve kapsayıcılıkla (EDI) ilgili temel kavramları anlar.",
           "Kişisel önyargıları ve klişeleri tanır ve kabul eder; bunların iş yeri dinamikleri üzerindeki olası etkisini anlar.",
-          "İş yerindeki eşitlik, çeşitlilik ve kapsayıcılıkla ilgili ilgili yasalar ve politikalar konusunda farkındalık kazanır.",
+          "İş yerinde eşitlik, çeşitlilik ve kapsayıcılığa ilişkin yasa ve politikalar konusunda farkındalık kazanır.",
           "Kapsayıcılığı teşvik eden ve istemeden oluşan önyargılardan kaçınan temel iletişim becerileri geliştirir."
         ],
         "Intermediate": [
           "Geçmişlerdeki, deneyimlerdeki ve bakış açılarındaki farklılıkları anlayarak ve takdir ederek kültürel yeterliliği artırır.",
-          "Daha kapsayıcı ve saygılı bir çalışma ortamını teşvik etmek için kapsamlı uygulamalar uygulayabilir.",
-          "Kapsayıcılığa ve çeşitliliğe saygı gösteren ekiplerde ve iş birliği ortaklıklarında münhasıran çalışır.",
+          "Daha kapsayıcı ve saygılı bir çalışma ortamı için kapsamlı yöntemler uygulayabilir.",
+          "Yalnızca kapsayıcılığa ve çeşitliliğe saygı gösteren ekiplerde ve iş birliklerinde yer alır.",
           "Çeşitlilikle ilgili zorlukları analiz etme ve değerlendirme, kapsayıcı çözümler önerme becerisi sergiler."
         ],
         "Advanced": [
@@ -1245,62 +1245,62 @@
       }
     },
     {
-      "id": "data-stewardship", "domain": "SME", "name": "Veri Sorumluluğu (Data Stewardship)",
+      "id": "data-stewardship", "domain": "SME", "name": "Veri Emanetçiliği (Data Stewardship)",
       "description": "Araştırma verilerinin yaşam döngüsü boyunca sorumlu ve etik biçimde ele alınması. Sağlam veri yönetimi uygulamaları, veri güvenliği, gizlilik düzenlemelerine uyum ve şeffaf belgeleme.",
       "levels": {
         "Foundational": [
-          "Araştırma Veri Yönetimini (AVY) tanımlayabilir ve ilgililiğini ile faydalarını açıklayabilir. Veri yönetim planlarına aşinadır.",
+          "Araştırma Veri Yönetimini (AVY) tanımlayabilir önemini ve faydalarını açıklayabilir. Veri yönetim planlarına aşinadır.",
           "Araştırma verisiyle ilgili politika ve yasal ortamın farkındadır. (veri koruma, HRR, bilgi edinme hakkı, FAIR, CARE, fikri mülkiyet, lisanslama).",
           "Veri kalitesinin temel ilkelerini ve düşük veri kalitesinin sonuçlar üzerindeki etkisini tanır.",
-          "Temel veri uyumluluğu gereksinimlerini ve bunların sorumluluk (stewardship) açısından etkilerini anlar."
+          "Temel veri uyumu gerekliliklerini ve bunların veri emanetçiliği açısından sonuçlarını anlar."
         ],
         "Intermediate": [
           "Araştırma veri yaşam döngüsünü ve araştırmanın farklı aşamalarında hangi AVY önlemlerinin alındığını anlar. Bir Veri Yönetim Planının geliştirilmesine katkıda bulunur.",
           "Bir birim veya proje genelinde mevzuat ve politikaya uyum gereksinimini uygular veya ana hatlarıyla belirler.",
-          "Mevcut kontrol panellerini ve veri kaynaklarını kullanarak raporlar çalıştırma ve metrikleri yakalama becerisi.",
+          "Mevcut gösterge panellerini ve veri kaynaklarını kullanarak rapor alma ve gösterge toplama becerisi.",
           "Veri kalitesinin nasıl belirleneceğini ve tekrarlanabilir iş akışları gibi kalite kontrol yöntemlerinin nasıl uygulanacağını açıklayabilir."
         ],
         "Advanced": [
           "AVY ilke ve uygulamalarını bir proje veya birime uygulama konusunda kendinden emindir.",
-          "Araştırma verisiyle ilgili ilgili metrikleri belirleyebilir ve yakalayabilir. Metriklerin sorumlu kullanımı konusunda tavsiyede bulunabilir.",
+          "Araştırma verisine ilişkin anlamlı göstergeleri belirleyip toplayabilir; göstergelerin sorumlu kullanımı konusunda danışmanlık yapabilir.",
           "Veri modellerini, şemalarını ve standartlarını doğrular; veri kalitesini ve bütünlüğünü doğrulama becerisine sahiptir.",
-          "Bir Veri Yönetim Planının (VYP) proje boyunca güncellenmesi gereken canlı bir belge olduğunu tanır."
+          "Veri Yönetim Planının (VYP) proje boyunca güncellenmesi gereken yaşayan bir belge olduğunu bilir."
         ],
         "Expert": [
           "Fon sağlayıcı gereksinimlerine ve yükümlülüklerine, ilgili mevzuata ve ulusal/uluslararası politikalara (GDPR, DPIA, Etik, fikri mülkiyet vb.) atıfla bir birim veya proje genelinde bir veri yönetim planı geliştirebilir ve uygulayabilir.",
-          "Uyumu değerlendirebilir ve analiz edebilir; ilgili uzmanlara danışarak bunları çözebilir.",
+          "Uyumu değerlendirip analiz edebilir ve ilgili uzmanlara danışarak uyum sorunlarını çözebilir.",
           "Kurumsal veri yönetişimi girişimlerinin kurulmasında ve yönetilmesinde liderlik sağlar; veri yönetişimini bir kurumda başarıyla yerleştirmek için stratejiler geliştirir.",
-          "Makine tarafından okunabilir veri ve meta veri dahil olmak üzere ortaya çıkan teknolojilerin entegrasyonu da dahil olmak üzere veri yönetimine yenilikçi yaklaşımlar getirir."
+          "Gelişen teknolojilerin, makinece okunabilir veri ve üst verinin entegrasyonu gibi yenilikçi veri yönetimi yaklaşımları getirir."
         ]
       }
     },
     {
-      "id": "knowledge-valorisation", "domain": "SME", "name": "Bilgi Değerlendirmesi (Teknoloji Transferi)",
-      "description": "Araştırma yeniliklerinin akademik, araştırma veya laboratuvar ortamından piyasadaki pratik uygulamalara başarılı geçişini kolaylaştırmak. Ticarileştirme fırsatlarını belirlemek, sanayi ortaklarıyla iş birlikleri kurmak ve toplumsal etkiye ve araştırma sonuçlarının ekonomik değerine yol açan teknoloji transferinin hukuki ve düzenleyici yönlerinde yol almak.",
+      "id": "knowledge-valorisation", "domain": "SME", "name": "Bilginin Değere Dönüştürülmesi (Teknoloji Transferi)",
+      "description": "Araştırmadan doğan yeniliklerin akademi veya laboratuvar ortamından piyasadaki uygulamalara başarıyla geçmesini sağlamak. Ticarileştirme fırsatlarını belirlemek, sanayi ortaklarıyla iş birliği kurmak ve teknoloji transferinin hukuki ve düzenleyici yönlerini yöneterek araştırma sonuçlarının toplumsal etkiye ve ekonomik değere dönüşmesini sağlamak.",
       "levels": {
         "Foundational": [
-          "Bilgi değerlendirmesinin temel kavramlarını ve ilkelerini, araştırma ve yenilikteki rolünü kavrar.",
+          "Bilgiyi değere dönüştürmenin temel kavram ve ilkelerini, araştırma ve yenilikteki rolünü kavrar.",
           "Patentler, telif hakları ve ticari markalar dahil olmak üzere fikri mülkiyet (FM) haklarının temellerini anlar.",
-          "Bilgi değerlendirmesi faaliyetleriyle ilgili hukuki ve düzenleyici çerçeveler konusunda farkındalık kazanır.",
-          "Bilgi değerlendirmesi süreçlerini kaydetmek ve yönetmek için temel belgeleme becerileri geliştirir."
+          "Bilgiyi değere dönüştürme faaliyetleriyle ilgili hukuki ve düzenleyici çerçeveler konusunda farkındalık kazanır.",
+          "Bilgiyi değere dönüştürme süreçlerini kaydetmek ve yönetmek için temel belgeleme becerileri geliştirir."
         ],
         "Intermediate": [
           "Fikri mülkiyet varlıklarının ve teknolojilerin ticari potansiyelini değerlendirir.",
-          "Bilgi değerlendirmesi için lisanslama anlaşmalarını müzakere etme ve hazırlama sürecini anlar.",
+          "Bilgiyi değere dönüştürme için lisanslama anlaşmalarını müzakere etme ve hazırlama sürecini anlar.",
           "Bir teknolojiyi belirli sektörlere transfer etmenin uygulanabilirliğini ve potansiyelini değerlendirmek için piyasa analizinin uygulanması konusunda tavsiyede bulunur.",
-          "İhtiyaçlarını anlamak ve başarılı bilgi değerlendirmesini kolaylaştırmak için sanayi paydaşlarıyla etkileşim kurar."
+          "İhtiyaçlarını anlamak ve başarılı bilginin değere dönüştürülmesini kolaylaştırmak için sanayi paydaşlarıyla etkileşim kurar."
         ],
         "Advanced": [
-          "Bir kurum veya kuruluş içinde bilgi değerlendirmesi için stratejik planlar geliştirir ve uygular.",
-          "Bilgi değerlendirmesi anlaşmalarındaki karmaşık sorunları ele almak için geliştirilmiş müzakere becerilerini kullanır.",
+          "Bir kurum veya kuruluş içinde bilginin değere dönüştürülmesi için stratejik planlar geliştirir ve uygular.",
+          "Bilgiyi değere dönüştürme anlaşmalarındaki karmaşık sorunları ele almak için geliştirilmiş müzakere becerilerini kullanır.",
           "Teknoloji ticarileştirmesi için yeni fırsatları belirleyebilir ve bunların peşine düşebilir.",
-          "Hukuki, finansal ve teknik riskleri ele alan bilgi değerlendirmesi projeleri için risk yönetimi stratejileri uygulayabilir."
+          "Hukuki, finansal ve teknik riskleri ele alan bilgiyi değere dönüştürme projeleri için risk yönetimi stratejileri uygulayabilir."
         ],
         "Expert": [
           "Kurum için kapsamlı teknoloji ticarileştirme stratejilerinin geliştirilmesinde ve uygulanmasında liderlik sağlar.",
-          "Bilgi değerlendirmesiyle ilgili kurumsal ve ulusal politikaların geliştirilmesine katkıda bulunur.",
-          "Kültürel ve hukuki farklılıkları dikkate alarak bilgi değerlendirmesini uluslararası ölçekte yürütür ve kolaylaştırır.",
-          "Kesintisiz bilgi değerlendirmesini ve ticarileştirmeyi kolaylaştıran yenilik ekosistemleri ve politikaları oluşturmaya katkıda bulunur."
+          "Bilgiyi değere dönüştürmeyle ilgili kurumsal ve ulusal politikaların geliştirilmesine katkıda bulunur.",
+          "Kültürel ve hukuki farklılıkları gözeterek bilgiyi değere dönüştürme çalışmalarını uluslararası ölçekte yürütür.",
+          "Kesintisiz bilginin değere dönüştürülmesini ve ticarileştirmeyi kolaylaştıran yenilik ekosistemleri ve politikaları oluşturmaya katkıda bulunur."
         ]
       }
     },
@@ -1315,21 +1315,21 @@
           "Personel kayıtlarını tutar ve İK ile kurumsal düzenlemelere uyumu sağlar."
         ],
         "Intermediate": [
-          "İstihdam sözleşmeleri düzenler ve maaş yerleştirmeyi sağlar. Kurum içi İK BT sistemlerini buna göre günceller.",
+          "İş sözleşmelerini düzenler ve ücret kademesini belirler; kurumun İK bilgi sistemlerini buna göre günceller.",
           "Araştırma ekipleri ve/veya personel içindeki çatışmaları çözme becerileri geliştirir; olumlu bir çalışma ortamını teşvik eder.",
           "Araştırma personelinin becerilerini ve kariyer gelişimini artırmak için eğitim ve gelişim fırsatlarını kolaylaştırır.",
           "Kurumdaki araştırmacıların istihdam döngüsüyle ilgili rutin ve rutin olmayan sorguları ele alır."
         ],
         "Advanced": [
-          "Bir yetkinlik portföyü kullanarak, kurumdaki araştırma personelinin istihdam döngüsüyle ilgili rutin olmayan sorunların çözümü için çalışır.",
+          "Farklı yetkinliklerini bir arada kullanarak kurumdaki araştırma personelinin istihdam döngüsüyle ilgili rutin olmayan sorunların çözümü için çalışır.",
           "İnsan kaynaklarını araştırma hedefleri ve kurumsal stratejiyle uyumlu hale getirerek stratejik iş gücü planlamasına katkıda bulunur.",
           "Araştırmada İK Mükemmelliği gibi girişimleri kullanarak araştırma bağlamında çalışan bağlılığını ve iş memnuniyetini artırmak için kararlaştırılmış stratejiler uygular.",
           "Araştırmacılar ve araştırma yöneticileri için kariyer gelişim programlarına katkıda bulunur."
         ],
         "Expert": [
-          "Araştırma ortamı içinde olumlu bir kurumsal insan kültürünü şekillendirmek ve geliştirmek için girişimlere liderlik eder.",
+          "Araştırma ortamında insan odaklı, olumlu bir kurum kültürü oluşturacak girişimlere liderlik eder.",
           "Araştırma personelinin benzersiz ihtiyaçlarına göre uyarlanmış İK politikalarının geliştirilmesine ve iyileştirilmesine katkıda bulunur.",
-          "Özellikle araştırma bağlamlarında İK yönetiminde hukuki ve etik değerlendirmelerde yol alma konusunda uzmanlığa sahiptir.",
+          "Özellikle araştırma ortamlarında İK yönetiminin hukuki ve etik boyutlarını yönetme konusunda uzmandır.",
           "Ulusal ve uluslararası düzeyde politikayı, uygulamaları ve standartları etkileyerek Araştırma için İK alanında düşünce liderliğine katkıda bulunur."
         ]
       }
@@ -1366,17 +1366,17 @@
     },
     {
       "id": "clinical-research-management", "domain": "SME", "name": "Klinik Araştırma Yönetimi",
-      "description": "Bir sağlık veya ilaç ortamında klinik araştırma faaliyetlerini denetlemek ve koordine etmek. Araştırma protokollerinin başarılı uygulanmasını sağlamak, çalışma bütçelerini yönetmek ve düzenleyici yönergelere uyumu sürdürmek. Paydaşlarla iletişimi kolaylaştırmak ve klinik denemelerin etik ve verimli yürütülmesine katkıda bulunmak.",
+      "description": "Sağlık veya ilaç sektöründe klinik araştırma faaliyetlerini denetlemek ve koordine etmek. Araştırma protokollerinin başarıyla uygulanmasını sağlamak, çalışma bütçelerini yönetmek ve mevzuata uyumu korumak. Paydaşlarla iletişimi kolaylaştırmak ve klinik araştırmaların etik ve verimli yürütülmesine katkıda bulunmak.",
       "levels": {
         "Foundational": [
-          "Dahil etme/hariç tutma kriterleri ve çalışma sonlanım noktaları gibi temel bileşenler dahil olmak üzere klinik araştırma protokollerini anlamada temel bilgi gösterir.",
+          "Dahil etme/hariç tutma kriterleri ve çalışma sonlanım noktaları gibi temel bileşenler dahil olmak üzere klinik araştırma protokolleri hakkında temel bilgiye sahiptir.",
           "Bilgilendirilmiş onamın ve katılımcı gizliliğinin korunmasının önemi dahil olmak üzere klinik araştırmadaki temel etik değerlendirmeleri anlar.",
           "Katılımcı kayıtları ve düzenleyici sunumlar gibi doğru ve düzenli çalışma belgelerinin sürdürülmesinde temel beceriler geliştirir.",
           "Araştırma ekipleriyle etkin biçimde iş birliği yapabilir; çalışma güncellemelerini iletmeyi ve rutin operasyonel zorlukları ele almayı öğrenir."
         ],
         "Intermediate": [
           "Klinik araştırmanın tüm yönlerinin ilgili yönergelere ve standartlara uymasını sağlayarak düzenleyici gereksinimler konusunda nüanslı bir anlayış sergiler.",
-          "Katılımcı işe alımı, veri toplama ve çalışma zaman çizelgeleri dahil olmak üzere klinik denemelerin birden fazla yönünü koordine etme konusunda yeterlilik gösterir.",
+          "Katılımcı alımı, veri toplama ve çalışma takvimi dahil klinik denemelerin farklı yönlerini koordine etmede yetkinlik gösterir.",
           "Klinik çalışmaların günlük yönetiminde rehberlik sağlayabilir.",
           "Bütçe yönetiminde beceriler kazanır; klinik denemelerin çalışma kalitesini korurken finansal kısıtlamalar ve politika dahilinde yürütülmesini sağlar."
         ],
@@ -1387,22 +1387,22 @@
           "Çalışma tasarımına en son metodolojileri ve teknolojileri dahil ederek yenilikçi araştırma protokollerinin uygulanmasına katkıda bulunur."
         ],
         "Expert": [
-          "Düzenleyici işlerde uzman olarak hizmet eder; onayların alınması ve sürekli uyumun sağlanması için kapsamlı stratejiler geliştirir ve uygular.",
+          "Ruhsat ve onay süreçlerinde uzman olarak görev yapar; onay almaya ve sürekli uyuma yönelik kapsamlı stratejiler geliştirip uygular.",
           "Birden fazla klinik çalışmayı denetler ve bunları daha geniş kurumsal hedeflerle uyumlu hale getirir.",
-          "Saygın dergilerde yayın ve/veya konferanslarda sunum yoluyla araştırma bulgularının yayılmasına katkıda bulunur; bilimsel bilginin ilerlemesine katkıda bulunur.",
+          "Saygın dergilerde yayın ve/veya konferanslarda sunum yoluyla araştırma bulgularının yaygınlaştırılmasına katkıda bulunur; bilimsel bilginin ilerlemesine katkıda bulunur.",
           "Genç meslektaşlara mentorluk yapar; eğitim girişimleri yoluyla ekibin mesleki gelişimine ve daha geniş klinik araştırma topluluğunu etkilemeye aktif olarak katkıda bulunur."
         ]
       }
     },
     {
-      "id": "research-ethics-integrity", "domain": "SME", "name": "Araştırma Etiği ve Bütünlüğü",
-      "description": "Tüm araştırma faaliyetlerinin etik standartlara uymasını, katılımcıların haklarını ve refahını korumasını sağlamak. Araştırma ekibi içinde bütünlük kültürünü teşvik ederken şeffaflığı, dürüstlüğü ve hesap verebilirliği teşvik etmek.",
+      "id": "research-ethics-integrity", "domain": "SME", "name": "Araştırma Etiği ve Dürüstlüğü",
+      "description": "Tüm araştırma faaliyetlerinin etik standartlara uymasını ve katılımcıların haklarının ve esenliğinin korunmasını sağlamak. Araştırma ekibinde dürüstlük kültürünü geliştirirken şeffaflığı ve hesap verebilirliği desteklemek.",
       "levels": {
         "Foundational": [
-          "Veri toplama ve analizde bütünlüğü korur; araştırma uygulamalarında yerleşik etik yönergelere uyar.",
-          "Araştırma etiğinin temel ilkelerini anlar; intihal ve veri uydurma dahil olmak üzere araştırma suistimali biçimlerini önlemek için kendini eğitir.",
+          "Veri toplama ve analizinde dürüstlükten ödün vermez; araştırmada yerleşik etik ilkelere uyar.",
+          "Araştırma etiğinin temel ilkelerini anlar; intihal ve veri uydurma gibi etik ihlalleri önlemek için kendini geliştirir.",
           "Araştırma uygulamalarında dürüstlüğün, şeffaflığın ve gizliliğin önemini kavrar.",
-          "Araştırma süreci boyunca sorumlu davranışa bağlılığı teşvik eder."
+          "Araştırma süreci boyunca sorumlu davranışı benimser ve teşvik eder."
         ],
         "Intermediate": [
           "Araştırma faaliyetleri sırasında ortaya çıkabilecek çıkar çatışmalarını belirleyebilir ve yönetebilir.",
@@ -1412,15 +1412,15 @@
         ],
         "Advanced": [
           "Araştırma sırasında ortaya çıkabilecek karmaşık etik ikilemleri analiz edebilme ve ele alabilme becerisi.",
-          "Savunmasız popülasyonları içeren araştırmaların yönetiminde uzmanlık geliştirir; ek güvenceler ve değerlendirmeler sağlar.",
-          "Araştırma bağlamında bütünlüğü ve etik standartlara uyumu koruyan bilgilendirilmiş çözümler önerebilir.",
-          "Çeşitli araştırma metodolojilerinin etik etkileri konusunda sofistike bir anlayış sergiler ve bu içgörüyü etik açıdan sağlam çalışmaları tasarlamak ve yürütmek için uygular."
+          "Ek güvence ve özen gerektiren kırılgan grupları içeren araştırmaların yönetiminde uzmanlaşır.",
+          "Araştırmada dürüstlüğü ve etik standartlara uyumu koruyan, bilgiye dayalı çözümler önerebilir.",
+          "Çeşitli araştırma metodolojilerinin etik sonuçlarını derinlemesine kavrar ve bu içgörüyü etik açıdan sağlam çalışmaları tasarlamak ve yürütmek için uygular."
         ],
         "Expert": [
-          "Başkalarına mentorluk yapmak dahil olmak üzere bir araştırma bütünlüğü kültürünü teşvik etmede liderlik sergiler; daha geniş araştırma topluluğunda etik standartların ilerlemesine katkıda bulunur.",
-          "Araştırma bütünlüğü ve etik konularda kurumsal, ulusal ve uluslararası politika ve uygulamaların geliştirilmesine katkıda bulunur.",
+          "Başkalarına mentorluk yapmak da dahil olmak üzere araştırma dürüstlüğü kültürünün yerleşmesine liderlik eder; araştırma camiasında etik standartların gelişmesine katkıda bulunur.",
+          "Araştırma dürüstlüğü ve etik konularında kurumsal, ulusal ve uluslararası politika ve uygulamaların geliştirilmesine katkıda bulunur.",
           "Bilimsel çalışma, sunumlar ve liderlik yoluyla etik bilginin ilerlemesine katkıda bulunur.",
-          "Disiplinler arası ve son teknoloji araştırmalardaki etik etkiler konusunda derin bir anlayış sergiler; politika geliştirme ve uygulamayı etkiler."
+          "Disiplinler arası ve öncü araştırmaların etik boyutlarını derinlemesine kavrar; politikaların oluşturulmasını ve uygulanmasını etkiler."
         ]
       }
     },
@@ -1456,33 +1456,33 @@
     },
     {
       "id": "research-strategy-policy", "domain": "SME", "name": "Araştırma, Strateji ve Politika Geliştirme",
-      "description": "Araştırma ve/veya bilgi değerlendirmesi politikalarının ve stratejilerinin geliştirilmesini, uygulanmasını, izlenmesini ve değerlendirilmesini kolaylaştırmak.",
+      "description": "Araştırma ve/veya bilgiyi değere dönüştürme politikalarının ve stratejilerinin geliştirilmesini, uygulanmasını, izlenmesini ve değerlendirilmesini kolaylaştırmak.",
       "levels": {
         "Foundational": [
-          "Kurumsal araştırma ve/veya bilgi değerlendirmesi politikalarının ve stratejilerinin temel kavramlarını ve önemini anlar.",
-          "Kurumsal araştırma ve/veya bilgi değerlendirmesi politikası ve stratejisinin izlenmesi ve değerlendirilmesiyle ilgili temel göstergelerin farkındadır.",
-          "Kurumsal araştırma ve/veya bilgi değerlendirmesi politikasının ve stratejisinin geliştirilmesine ve uygulanmasına katkıda bulunur.",
-          "Kurumsal araştırma ve/veya bilgi değerlendirmesi politikası ve stratejisiyle ilgili kilit paydaşların farkındadır.",
+          "Kurumsal araştırma ve/veya bilgiyi değere dönüştürme politikalarının ve stratejilerinin temel kavramlarını ve önemini anlar.",
+          "Kurumsal araştırma ve/veya bilgiyi değere dönüştürme politikası ve stratejisinin izlenmesi ve değerlendirilmesiyle ilgili temel göstergelerin farkındadır.",
+          "Kurumsal araştırma ve/veya bilgiyi değere dönüştürme politikasının ve stratejisinin geliştirilmesine ve uygulanmasına katkıda bulunur.",
+          "Kurumsal araştırma ve/veya bilgiyi değere dönüştürme politikası ve stratejisiyle ilgili kilit paydaşların farkındadır.",
           "Araştırma değerlendirmesinin temel kavramlarını ve amaçlarını, temel değerlendirme yöntemleri ve metrikleri dahil olmak üzere anlar."
         ],
         "Intermediate": [
-          "Araştırma yönetimi istihbaratı için veri toplar ve inceler; mevcut araştırma ve/veya bilgi değerlendirmesi politikalarının ve stratejilerinin etkinliğini ve etkisini değerlendirmek için analiz yürütür.",
-          "Kurumsal araştırma ve/veya bilgi değerlendirmesi politikasının ve stratejisinin izlenmesini ve değerlendirilmesini sağlayacak kanıtları toplar.",
+          "Araştırma yönetimine ışık tutacak verileri toplayıp inceler; mevcut araştırma ve/veya bilgiyi değere dönüştürme politika ve stratejilerinin etkililiğini analiz eder.",
+          "Kurumsal araştırma ve/veya bilgiyi değere dönüştürme politikasının ve stratejisinin izlenmesini ve değerlendirilmesini sağlayacak kanıtları toplar.",
           "Kurumun yasal ve kalite güvence yükümlülüklerini karşıladığından emin olur.",
-          "Araştırma ve/veya bilgi değerlendirmesi politikaları hakkında girdi toplamak ve fikir birliği oluşturmak için paydaşlarla etkileşim kurar.",
+          "Araştırma ve/veya bilgiyi değere dönüştürme politikaları hakkında girdi toplamak ve fikir birliği oluşturmak için paydaşlarla etkileşim kurar.",
           "Kurumsal hedeflerle uyumlu olmalarını sağlayarak ve uygun metrikleri ve metodolojileri kullanarak ayrıntılı araştırma değerlendirme planları yürütür."
         ],
         "Advanced": [
-          "Etkiyi ve eğilimleri değerlendirmek için ortamı tarar; net, ölçülebilir hedefler belirleyerek uzun vadeli araştırma ve/veya bilgi değerlendirmesi politikaları ve stratejileri geliştirir.",
-          "Kurumsal araştırma ve/veya bilgi değerlendirmesi politikasının ve stratejisinin izlenmesi ve değerlendirilmesi için kullanılan göstergelerin değerlendirilmesine ve geliştirilmesine katkıda bulunur.",
-          "Araştırma ve/veya bilgi değerlendirmesi politikası ve stratejisi geliştirmeye yardımcı olacak istihbarat toplar.",
-          "Araştırma ve/veya bilgi değerlendirmesi politikası geliştirmeyi kolaylaştırmak için kilit paydaşlar ve kuruluşlarla stratejik ortaklıklar kurar ve yönetir.",
-          "Anlamlı içgörüler elde etmek ve stratejik kararları bilgilendirmek için ileri teknikler kullanarak değerlendirme verilerinin derinlemesine analizini ve yorumlanmasını gerçekleştirir."
+          "Etkiyi ve eğilimleri değerlendirmek için ortamı tarar; net, ölçülebilir hedefler belirleyerek uzun vadeli araştırma ve/veya bilgiyi değere dönüştürme politikaları ve stratejileri geliştirir.",
+          "Kurumsal araştırma ve/veya bilgiyi değere dönüştürme politikasının ve stratejisinin izlenmesi ve değerlendirilmesi için kullanılan göstergelerin değerlendirilmesine ve geliştirilmesine katkıda bulunur.",
+          "Araştırma ve/veya bilgiyi değere dönüştürme politika ve stratejisinin geliştirilmesine ışık tutacak bilgileri toplar.",
+          "Araştırma ve/veya bilgiyi değere dönüştürme politikası geliştirmeyi kolaylaştırmak için kilit paydaşlar ve kuruluşlarla stratejik ortaklıklar kurar ve yönetir.",
+          "Anlamlı sonuçlar çıkarmak ve stratejik kararlara dayanak oluşturmak için ileri teknikler kullanarak değerlendirme verilerini derinlemesine analiz eder ve yorumlar."
         ],
         "Expert": [
-          "Kurumsal araştırma ve/veya bilgi değerlendirmesi politikaları ve stratejilerinin kıyaslamalarını, değerlendirmesini ve etki değerlendirmesini yürüterek kanıt toplar ve bunların daha da geliştirilmesini sağlar.",
-          "Kurumsal araştırma ve/veya bilgi değerlendirmesi politikasının ve stratejisinin izlenmesi ve değerlendirilmesi için kullanılan göstergelerin değerlendirilmesine ve geliştirilmesine liderlik eder.",
-          "Kurumun araştırma ve bilgi değerlendirmesi portföyünü en üst düzeye çıkarmak ve kurumsal araştırma gündemini teşvik etmek için stratejiler ve politikalar geliştirir.",
+          "Kurumsal araştırma ve/veya bilgiyi değere dönüştürme politikaları ve stratejilerinin kıyaslamalarını, değerlendirmesini ve etki değerlendirmesini yürüterek kanıt toplar ve bunların daha da geliştirilmesini sağlar.",
+          "Kurumsal araştırma ve/veya bilgiyi değere dönüştürme politikasının ve stratejisinin izlenmesi ve değerlendirilmesi için kullanılan göstergelerin değerlendirilmesine ve geliştirilmesine liderlik eder.",
+          "Kurumun araştırma ve bilgiyi değere dönüştürme portföyünü en üst düzeye çıkarmak ve kurumsal araştırma gündemini teşvik etmek için stratejiler ve politikalar geliştirir.",
           "Farklılaşmış tematik ve sektörel paydaş çıkarlarına yanıt verir; kurumun yararına siyasi kurumları ve kamu görevlilerini etkiler.",
           "Politikayı etkileyen, sürekli iyileştirmeyi yönlendiren ve küresel en iyi uygulamalara bağlı kalan kapsamlı, yenilikçi araştırma değerlendirme girişimlerine liderlik etme konusunda uzmanlık gösterir."
         ]
@@ -1502,15 +1502,15 @@
         ],
         "Advanced": [
           "Araştırma destek hizmeti stratejisini uygulamak için yenilikçi sistemler ve süreçler geliştirir; temel performans göstergelerini izler.",
-          "Kurumsal ve sektörel uygulamaları ve politikaları çevirir; kolaylaştırma işlevlerini haritalandırır ve gözden geçirir; riskleri azaltır ve gerekirse ayarlamalar başlatır.",
-          "Araştırma destek ekibine rehberlik etmek ve onu motive etmek için liderlik becerileri geliştirir; mesleki gelişimini de içerir, yetenekleri belirler ve geliştirir.",
-          "Kıyaslama, en iyi uygulamaların benimsenmesi, araştırma kolaylaştırma operasyonlarını iyileştirmek için yeni çalışma yöntemleri ve teknolojiler dahil olmak üzere araştırma destek hizmetlerinin kalitesini ve verimliliğini artırmak için sürekli iyileştirme süreçleri geliştirir ve uygular.",
+          "Kurumsal ve sektörel uygulama ve politikaları işleyişe aktarır; destek işlevlerini haritalayıp gözden geçirir, riskleri azaltır ve gerekirse düzeltmeler başlatır.",
+          "Mesleki gelişimlerini de gözeterek araştırma destek ekibine yol göstermek ve onu motive etmek için liderlik becerilerini geliştirir; yetenekleri belirler ve yetiştirir.",
+          "Araştırma destek hizmetlerinin kalitesini ve verimliliğini artırmak için kıyaslama, iyi uygulamaların benimsenmesi, yeni çalışma yöntemleri ve teknolojiler dahil sürekli iyileştirme süreçleri geliştirir ve uygular.",
           "Kilit paydaşlar ve kuruluşlarla stratejik ortaklıklar kurar ve yönetir."
         ],
         "Expert": [
-          "Kurumsal hedeflerle uyumlu olarak kurum içinde iyileştirmek için kanıta dayalı stratejiler geliştirir ve uygular. Kurumsal, ulusal veya uluslararası düzeyde araştırma politikalarını ve standartlarını etkiler.",
+          "Kurum hedefleriyle uyumlu iyileşmeler sağlayacak kanıta dayalı stratejiler geliştirir ve uygular. Kurumsal, ulusal veya uluslararası düzeyde araştırma politika ve standartlarını etkiler.",
           "Etkin, verimli ve saygın bir hizmeti sürdürür; hizmetlerin verimliliğini ve etkinliğini en üst düzeye çıkarmak için kaynakların yönetiminde ustalık gösterir.",
-          "Araştırma destek ekibinin sürekli beceri geliştirmesini ve kapasite oluşturmasını sağlayan stratejiler geliştirir ve uygular; araştırma kolaylaştırma personeline mentorluk yapar.",
+          "Araştırma destek ekibinin sürekli gelişimini ve kapasitesini güçlendiren stratejiler geliştirip uygular; araştırma destek personeline mentorluk yapar.",
           "Araştırma faaliyetlerini kolaylaştırmak için kaynakların tahsisinde ve yönetiminde ustalık gösterir; stratejik planlama ve kaynak yönetimi yoluyla araştırma destek hizmetlerinin sürdürülebilirliğini sağlar.",
           "Araştırma destek hizmetinin saygı gördüğü ve değer verildiği bir kurumsal kültür yaratır; karar alma süreçlerini etkiler."
         ],

@@ -40,7 +40,7 @@ export default function Report({
       <div className="no-print flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">{s.heading}</h1>
-          <p className="text-xs text-slate-400">{s.generatedAt(new Date(report.generatedAt).toLocaleString(lang === "tr" ? "tr-TR" : "en-US"), report.mode)}</p>
+          <p className="text-xs text-slate-400">{s.generatedAt(new Date(report.generatedAt).toLocaleString(lang === "tr" ? "tr-TR" : "en-US"), STRINGS[lang].mode.modes.find((m) => m.id === report.mode)?.title ?? report.mode)}</p>
         </div>
         <div className="flex gap-2">
           <button className="btn-secondary" onClick={() => window.print()}>
@@ -129,8 +129,8 @@ export default function Report({
                   <td className="py-2 pr-3 text-slate-600">
                     {r.targetLevelCurrentRole ? levelLabel(r.targetLevelCurrentRole, lang) : r.targetLevelFutureRole ? levelLabel(r.targetLevelFutureRole, lang) : STRINGS[lang].common.dash}
                   </td>
-                  <td className="py-2 pr-3 text-slate-600">{r.confidence}</td>
-                  <td className="py-2 pr-3 text-slate-600">{r.evidenceStrength}</td>
+                  <td className="py-2 pr-3 text-slate-600">{r.confidenceLabel}</td>
+                  <td className="py-2 pr-3 text-slate-600">{r.evidenceStrengthLabel}</td>
                 </tr>
               ))}
             </tbody>

@@ -1,7 +1,7 @@
 {
   "meta": {
     "label": "Application-layer role profiles",
-    "disclaimer": "These 12 role profiles are NOT part of the RM Comp framework in the source PDF. They are an assessment-navigation / relevance-weighting layer created for this tool, used only to decide which competencies get more or fewer adaptive questions and to suggest (never impose) a starting target-level default. Users can always request the Full RM Comp Assessment mode, which ignores relevance weighting and assesses every competency equally.",
+    "disclaimer": "These 12 role profiles are NOT part of the RM Comp framework in the source PDF. They are an assessment-navigation / relevance-weighting layer created for this tool, used only to decide which competencies are asked about and to suggest (never impose) a starting target-level default. Users can always request the Full RM Comp Assessment mode, which ignores relevance weighting and assesses every competency equally.",
     "relevanceLevels": ["High", "Medium", "Low"],
     "targetLevelGuidanceNote": "targetLevelByExperience is only a starting suggestion shown to the user during the Target Role step. It is never applied automatically — the user explicitly confirms or overrides the target level for their current and/or desired role."
   },

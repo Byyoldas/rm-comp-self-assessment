@@ -46,7 +46,7 @@ function suggestedEvidenceFor(competencyId: string, lang: Lang): string[] {
   const c = getLocalizedCompetency(competencyId, lang);
   const text = REPORT_TEXT[lang];
   const domainSuggestions = text.evidenceSuggestionsByDomain[c.domain] ?? [];
-  return [...domainSuggestions, text.specificExampleSuggestion(c.name.toLowerCase())];
+  return [...domainSuggestions, text.specificExampleSuggestion(c.name)];
 }
 
 function developmentActivitiesFor(missingBehaviours: string[], lang: Lang): string[] {
@@ -130,6 +130,8 @@ function buildRow(state: CompetencyAssessmentState, lang: Lang): CompetencyRepor
     targetLevelFutureRole: state.targetLevelFutureRole,
     confidence: state.confidence,
     evidenceStrength: state.evidenceStrength,
+    confidenceLabel: REPORT_TEXT[lang].confidenceLabels[state.confidence],
+    evidenceStrengthLabel: REPORT_TEXT[lang].evidenceStrengthLabels[state.evidenceStrength],
     conclusionStatus: state.conclusionStatus,
     contradictionFlag: state.contradictionFlag,
     demonstratedBehaviours: demonstrated,
@@ -164,10 +166,10 @@ export function buildReport(session: AssessmentSession): AssessmentReport {
   }
 
   const topStrengths = rows
-    .filter((r) => r.conclusionStatus === "demonstrated" && r.confidence !== "Low")
+    .filter((r) => r.conclusionStatus === "demonstrated" && r.confidence !== "Low" && levelIndex(r.currentLevel) >= levelIndex("Advanced"))
     .sort((a, b) => levelIndex(b.currentLevel) - levelIndex(a.currentLevel))
     .slice(0, 6)
-    .map((r) => text.topStrengthEntry(r.competencyName, levelLabel(r.currentLevel as Level, lang), r.confidence, r.evidenceStrength));
+    .map((r) => text.topStrengthEntry(r.competencyName, levelLabel(r.currentLevel as Level, lang), r.confidenceLabel, r.evidenceStrengthLabel));
 
   const gaps: DevelopmentGap[] = [];
   for (const state of states) {

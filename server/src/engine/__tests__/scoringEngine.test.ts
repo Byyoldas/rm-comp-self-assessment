@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { computeGap, summarizeDomainLevel } from "../scoringEngine.js";
+import { buildReport, computeGap, summarizeDomainLevel } from "../scoringEngine.js";
 import { initCompetencyState, recordAnswer } from "../adaptiveEngine.js";
 import { questionFor } from "../questionBank.js";
+import type { AssessmentSession, Lang, Level } from "../../../../shared/types.js";
 
 const COMPETENCY = "pre-award";
 
@@ -51,5 +52,51 @@ describe("scoringEngine: domain summary level", () => {
 
   it("gives no level when nothing in the domain could be rated", () => {
     expect(summarizeDomainLevel([null, null])).toEqual({ level: null, ratedCount: 0, assessedCount: 2 });
+  });
+});
+
+function sessionWith(levels: Record<string, Level>, lang: Lang = "en"): AssessmentSession {
+  const competencyStates = Object.fromEntries(
+    Object.entries(levels).map(([id, level]) => [
+      id,
+      {
+        ...initCompetencyState(id, "High", "High"),
+        status: "sufficient" as const,
+        currentLevelEstimate: level,
+        confidence: "Moderate" as const,
+        evidenceStrength: "Low" as const,
+        conclusionStatus: "demonstrated" as const,
+      },
+    ])
+  );
+  return { id: "s1", lang, mode: "quick", competencyStates } as unknown as AssessmentSession;
+}
+
+describe("scoringEngine: top strengths", () => {
+  it("lists only Advanced and Expert results, highest first", () => {
+    const report = buildReport(
+      sessionWith({ creativity: "Foundational", "critical-thinking": "Intermediate", "problem-solving": "Advanced", "pre-award": "Expert" })
+    );
+    expect(report.topStrengths.map((s) => s.split(" — ")[0])).toEqual(["Pre-Award", "Problem Solving"]);
+  });
+
+  it("stays empty when nothing reached Advanced", () => {
+    const report = buildReport(sessionWith({ creativity: "Intermediate" }));
+    expect(report.topStrengths).toEqual([]);
+  });
+});
+
+describe("scoringEngine: Turkish report values", () => {
+  it("localizes confidence and evidence strength", () => {
+    const report = buildReport(sessionWith({ "pre-award": "Expert" }, "tr"));
+    expect(report.rows[0].confidenceLabel).toBe("Orta");
+    expect(report.rows[0].evidenceStrengthLabel).toBe("Düşük");
+    expect(report.topStrengths[0]).toContain("Uzman (güven: Orta, kanıt gücü: Düşük)");
+  });
+
+  it("quotes the competency name unchanged, so Turkish capitals survive", () => {
+    const state = initCompetencyState("people-management", "High", "High");
+    const gap = computeGap(state, "Advanced", "tr");
+    expect(gap!.suggestedEvidence.join(" ")).toContain("“İnsan Yönetimi ve Ekip Performansı Yönetimi”");
   });
 });

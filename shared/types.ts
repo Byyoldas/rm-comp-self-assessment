@@ -210,6 +210,9 @@ export interface CompetencyReportRow {
   targetLevelFutureRole?: Level;
   confidence: Confidence;
   evidenceStrength: EvidenceStrength;
+  /** Display text for `confidence` and `evidenceStrength` in the report's language. */
+  confidenceLabel: string;
+  evidenceStrengthLabel: string;
   conclusionStatus: ConclusionStatus;
   contradictionFlag: boolean;
   demonstratedBehaviours: string[];

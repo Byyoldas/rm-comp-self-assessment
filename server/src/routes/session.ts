@@ -11,6 +11,7 @@ import { evaluateExample } from "../engine/evidenceEvaluator.js";
 import { questionFor } from "../engine/questionBank.js";
 import { extractDocumentaryEvidence } from "../engine/documentaryEvidence.js";
 import { buildReport } from "../engine/scoringEngine.js";
+import { reportCsv } from "../lib/reportCsv.js";
 
 export const sessionRouter = Router();
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 15 * 1024 * 1024 } });
@@ -207,61 +208,11 @@ sessionRouter.get("/sessions/:id/export.json", (req, res) => {
   res.json({ session, report });
 });
 
-const CSV_HEADERS: Record<Lang, string[]> = {
-  en: [
-    "Domain",
-    "Competency",
-    "Relevance (current role)",
-    "Relevance (target role)",
-    "Current Level",
-    "Target Level (current role)",
-    "Target Level (future role)",
-    "Confidence",
-    "Evidence Strength",
-    "Conclusion Status",
-    "Contradiction Flagged",
-  ],
-  tr: [
-    "Alan",
-    "Yetkinlik",
-    "İlgililik (mevcut rol)",
-    "İlgililik (hedef rol)",
-    "Mevcut Düzey",
-    "Hedef Düzey (mevcut rol)",
-    "Hedef Düzey (gelecek rol)",
-    "Güven",
-    "Kanıt Gücü",
-    "Sonuç Durumu",
-    "Çelişki İşaretlendi mi",
-  ],
-};
-
 sessionRouter.get("/sessions/:id/export.csv", (req, res) => {
   const session = requireSession(req, res);
   if (!session) return;
   const report = buildReport(session);
-  const header = CSV_HEADERS[session.lang];
-  const yes = session.lang === "tr" ? "Evet" : "Yes";
-  const no = session.lang === "tr" ? "Hayır" : "No";
-  const escape = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const rows = report.rows.map((r) =>
-    [
-      r.domain,
-      r.competencyName,
-      r.relevanceCurrent,
-      r.relevanceTarget,
-      r.currentLevel ?? "",
-      r.targetLevelCurrentRole ?? "",
-      r.targetLevelFutureRole ?? "",
-      r.confidence,
-      r.evidenceStrength,
-      r.conclusionStatus,
-      r.contradictionFlag ? yes : no,
-    ]
-      .map(escape)
-      .join(",")
-  );
-  const csv = [header.map(escape).join(","), ...rows].join("\n");
+  const csv = reportCsv(report);
   res.setHeader("Content-Type", "text/csv");
   res.setHeader("Content-Disposition", `attachment; filename="rm-comp-assessment-${session.id}.csv"`);
   res.send(csv);

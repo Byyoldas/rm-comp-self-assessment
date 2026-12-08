@@ -1,7 +1,7 @@
 {
   "meta": {
     "label": "Uygulama katmanı rol profilleri",
-    "disclaimer": "Bu 12 rol profili, kaynak PDF'deki RM Comp çerçevesinin bir parçası DEĞİLDİR. Bunlar, yalnızca hangi yetkinliklerin daha fazla veya daha az uyarlanabilir soru aldığına karar vermek ve asla dayatılmayan, yalnızca önerilen bir başlangıç hedef düzeyi sunmak için bu araç için oluşturulmuş bir değerlendirme yönlendirme / ilgililik ağırlıklandırma katmanıdır. Kullanıcılar her zaman ilgililik ağırlıklandırmasını yok sayan Tam RM Comp Değerlendirmesi modunu talep edebilir.",
+    "disclaimer": "Bu 12 rol profili, kaynak PDF'deki RM Comp çerçevesinin bir parçası DEĞİLDİR. Bunlar, yalnızca hangi yetkinliklerin sorulacağına karar vermek ve asla dayatılmayan, yalnızca önerilen bir başlangıç hedef düzeyi sunmak için bu araç için oluşturulmuş bir değerlendirme yönlendirme / ilgililik ağırlıklandırma katmanıdır. Kullanıcılar her zaman ilgililik ağırlıklandırmasını yok sayan Tam RM Comp Değerlendirmesi modunu talep edebilir.",
     "relevanceLevels": ["High", "Medium", "Low"],
     "targetLevelGuidanceNote": "targetLevelByExperience yalnızca Hedef Rol adımında kullanıcıya gösterilen başlangıç önerisidir. Asla otomatik olarak uygulanmaz — kullanıcı, mevcut ve/veya arzu edilen rolü için hedef düzeyi açıkça onaylar veya değiştirir."
   },
@@ -39,7 +39,7 @@
     {
       "id": "research-finance",
       "name": "Araştırma Finansmanı",
-      "description": "Araştırma fonlaması ve projelerinin bütçesel, finansal planlama ve uyumluluk yönlerini denetler."
+      "description": "Araştırma fonlarının ve projelerinin bütçe, mali planlama ve uyum boyutlarını denetler."
     },
     {
       "id": "research-leadership",
@@ -59,7 +59,7 @@
     {
       "id": "research-communication-stakeholder",
       "name": "Araştırma İletişimi / Paydaş Yönetimi",
-      "description": "Yayma, medya, iletişim planlaması ve fon sağlayıcılar, ortaklar ve topluluklarla ilişki yönetimine liderlik eder."
+      "description": "Yaygınlaştırma, medya, iletişim planlaması ve fon sağlayıcılar, ortaklar ve topluluklarla ilişki yönetimine liderlik eder."
     },
     {
       "id": "research-support-office-management",
