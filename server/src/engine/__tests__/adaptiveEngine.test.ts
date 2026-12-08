@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { applyEvidence, initCompetencyState, recordAnswer, selectNextQuestionForCompetency, stoppingRuleMet } from "../adaptiveEngine.js";
 import { questionsForCompetency } from "../questionBank.js";
 import type { EvaluationResult } from "../evidenceEvaluator.js";
-import type { Evidence } from "../../../../shared/types.js";
+import type { Evidence, Question } from "../../../../shared/types.js";
 
 const COMPETENCY = "research-project-management";
 
@@ -112,5 +112,62 @@ describe("adaptiveEngine: question selection", () => {
       );
     }
     expect(seen.size).toBeGreaterThan(1);
+  });
+});
+
+describe("adaptiveEngine: climbing the level ladder", () => {
+  const LADDER = ["Foundational", "Intermediate", "Advanced", "Expert"] as const;
+
+  // Answers one question, supporting every level it asks about ("good") or none ("poor").
+  const answer = (state: ReturnType<typeof initCompetencyState>, q: Question, quality: "good" | "poor") => {
+    const signal = quality === "good" ? 0.6 : 0.05;
+    return recordAnswer(
+      state,
+      q,
+      { levelSignal: Object.fromEntries(q.targetLevels.map((l) => [l, signal])), specificityScore: 0.8, selfClaimLevel: null, sourceType: "scenario-performance", usedLLM: false },
+      "answer"
+    );
+  };
+
+  const run = (competencyId: string, quality: (asked: number) => "good" | "poor", max = 6) => {
+    let state = { ...initCompetencyState(competencyId, "High", "High"), status: "in-progress" as const } as ReturnType<typeof initCompetencyState>;
+    const asked: Question[] = [];
+    const levels: (string | null)[] = [];
+    while (!stoppingRuleMet(state, max)) {
+      const q = selectNextQuestionForCompetency(state)!;
+      asked.push(q);
+      state = answer(state, q, quality(asked.length));
+      levels.push(state.currentLevelEstimate);
+    }
+    return { state, asked, levels };
+  };
+
+  it("keeps asking higher levels while answers are good, up to Expert", () => {
+    const { state, levels } = run("pre-award", () => "good");
+    expect(levels).toEqual([...LADDER]);
+    expect(state.currentLevelEstimate).toBe("Expert");
+  });
+
+  it("raises the level by at most one step per answer", () => {
+    const { levels } = run(COMPETENCY, () => "good");
+    levels.forEach((level, i) => expect(LADDER.indexOf(level as (typeof LADDER)[number])).toBeLessThanOrEqual(i));
+  });
+
+  it("stops after two answers in a row fail to reach the next level", () => {
+    const { state, asked } = run("pre-award", (n) => (n <= 2 ? "good" : "poor"));
+    expect(state.currentLevelEstimate).toBe("Intermediate");
+    expect(asked).toHaveLength(4);
+  });
+
+  it("never uses autonomy or frequency self-ratings to decide a level", () => {
+    for (const quality of ["good", "poor"] as const) {
+      const { asked } = run("pre-award", () => quality);
+      expect(asked.filter((q) => q.type === "scope" || q.type === "frequency")).toEqual([]);
+    }
+  });
+
+  it("starts at Intermediate where the framework has no Foundational descriptors", () => {
+    const { state } = run("managing-grant-office", (n) => (n === 1 ? "poor" : "good"));
+    expect(["Advanced", "Expert"]).toContain(state.currentLevelEstimate);
   });
 });

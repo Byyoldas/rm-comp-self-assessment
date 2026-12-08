@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Lang } from "../../../shared/types";
 import { PAGE_ORDER, type Page } from "../App";
 import { LANG_NAMES, STRINGS } from "../i18n/strings";
+import FeedbackBox from "./FeedbackBox";
 
 export default function Layout({
   page,
@@ -10,6 +11,7 @@ export default function Layout({
   langLocked,
   completed,
   onReset,
+  participantName,
   children,
 }: {
   page: Page;
@@ -18,6 +20,7 @@ export default function Layout({
   langLocked: boolean;
   completed: boolean;
   onReset: () => void;
+  participantName?: string;
   children: ReactNode;
 }) {
   const s = STRINGS[lang].layout;
@@ -84,6 +87,7 @@ export default function Layout({
       <footer className="no-print border-t border-slate-200 py-4 text-center text-xs text-slate-400">
         {s.footer}
         {completed ? s.footerCompleted : ""}
+        <FeedbackBox lang={lang} page={page} participantName={participantName} />
       </footer>
     </div>
   );

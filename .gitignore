@@ -3,5 +3,6 @@ dist/
 .env
 server/data/sessions/*.json
 !server/data/sessions/.gitkeep
+server/data/feedback.jsonl
 .DS_Store
 *.tsbuildinfo

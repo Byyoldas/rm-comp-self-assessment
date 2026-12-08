@@ -8,6 +8,7 @@ interface Loaded {
   competencyName: string;
   domain: string;
   question: Question;
+  checklist: string[];
 }
 
 export default function Questioning({ lang, session, framework, onDone }: { lang: Lang; session: AssessmentSession; framework: Framework; onDone: () => void }) {
@@ -16,6 +17,7 @@ export default function Questioning({ lang, session, framework, onDone }: { lang
   const [progress, setProgress] = useState({ total: 0, sufficient: 0, inProgress: 0, notStarted: 0 });
   const [textResponse, setTextResponse] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
+  const [ticked, setTicked] = useState<number[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -26,6 +28,7 @@ export default function Questioning({ lang, session, framework, onDone }: { lang
     setLoading(true);
     setTextResponse("");
     setSelected(null);
+    setTicked([]);
     try {
       const res = await api.nextQuestion(session.id);
       setProgress(res.progress);
@@ -33,7 +36,7 @@ export default function Questioning({ lang, session, framework, onDone }: { lang
         onDone();
         return;
       }
-      setCurrent({ competencyId: res.competencyId, competencyName: res.competencyName!, domain: res.domain!, question: res.question });
+      setCurrent({ competencyId: res.competencyId, competencyName: res.competencyName!, domain: res.domain!, question: res.question, checklist: res.checklist ?? [] });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to load the next question");
     } finally {
@@ -55,16 +58,13 @@ export default function Questioning({ lang, session, framework, onDone }: { lang
     setSubmitting(true);
     setError(null);
     try {
-      const res = await api.answer(session.id, current.competencyId, q.id, response);
+      const res = await api.answer(session.id, current.competencyId, q.id, response, ticked);
       setProgress(res.progress);
-      if (res.done || !res.next) {
+      if (res.done) {
         onDone();
         return;
       }
-      const competency = framework.competencies.find((c) => c.id === res.next!.competencyId)!;
-      setCurrent({ competencyId: res.next.competencyId, competencyName: competency.name, domain: competency.domain, question: res.next.question });
-      setTextResponse("");
-      setSelected(null);
+      await loadNext();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to submit your answer");
     } finally {
@@ -129,6 +129,24 @@ export default function Questioning({ lang, session, framework, onDone }: { lang
             placeholder={s.placeholder}
             autoFocus
           />
+        )}
+
+        {current.checklist.length > 0 && (
+          <fieldset className="mt-4">
+            <legend className="text-sm font-medium text-slate-700 mb-1">{s.checklistLegend}</legend>
+            <p className="text-xs text-slate-500 mb-2">{s.checklistHint}</p>
+            {current.checklist.map((item, i) => (
+              <label key={item} className="flex gap-2 items-start text-sm text-slate-600 py-1 cursor-pointer">
+                <input
+                  type="checkbox"
+                  className="mt-1"
+                  checked={ticked.includes(i)}
+                  onChange={() => setTicked((t) => (t.includes(i) ? t.filter((x) => x !== i) : [...t, i]))}
+                />
+                <span>{item}</span>
+              </label>
+            ))}
+          </fieldset>
         )}
 
         {error && <p className="text-sm text-red-600 mt-2">{error}</p>}

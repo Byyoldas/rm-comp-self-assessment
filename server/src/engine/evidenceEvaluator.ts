@@ -36,6 +36,40 @@ export interface EvaluationResult {
   selfClaimLevel: Level | null;
   sourceType: "self-reported" | "scenario-performance";
   usedLLM: boolean;
+  /** Descriptor texts the person ticked as shown by their example. */
+  behaviours?: string[];
+}
+
+const MIN_WORDS = 25;
+const MIN_DISTINCT_WORDS = 15;
+
+/** Words the person wrote themselves: framework sentences pasted into the answer don't count. */
+function ownWords(text: string, competency: Competency, lang: Lang): string[] {
+  const flat = (v: string) => v.toLocaleLowerCase(lang).replace(/\s+/g, " ").trim().replace(/[.;]$/, "");
+  const rest = Object.values(competency.levels)
+    .flat()
+    .reduce((remaining, bullet) => remaining.split(flat(bullet)).join(" "), flat(text));
+  return rest.match(/[\p{L}\p{N}]+/gu) ?? [];
+}
+
+/**
+ * Scores a written answer: a level is supported by a concrete example in the person's own words
+ * AND at least half of that level's behaviours ticked. Wording is deliberately not matched
+ * against the framework; the tool cannot verify the example, so it is stored for review.
+ */
+export function evaluateExample(competency: Competency, level: Level, ticked: number, text: string, lang: Lang = "en"): EvaluationResult {
+  const total = competency.levels[level]?.length ?? 0;
+  const words = ownWords(text, competency, lang);
+  const concrete = words.length >= MIN_WORDS && new Set(words).size >= MIN_DISTINCT_WORDS;
+  const supported = concrete && total > 0 && ticked >= Math.ceil(total / 2);
+  const specificity = computeSpecificity(text, lang);
+  return {
+    levelSignal: { [level]: supported ? Math.round((0.35 + 0.5 * (ticked / total)) * 100) / 100 : 0.1 },
+    specificityScore: concrete ? Math.max(0.4, specificity) : Math.min(0.1, specificity),
+    selfClaimLevel: detectSelfClaimLevel(text, lang),
+    sourceType: "scenario-performance",
+    usedLLM: false,
+  };
 }
 
 function heuristicFreeText(question: Question, competency: Competency, text: string, lang: Lang): EvaluationResult {

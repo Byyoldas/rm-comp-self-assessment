@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { computeGap } from "../scoringEngine.js";
+import { computeGap, summarizeDomainLevel } from "../scoringEngine.js";
 import { initCompetencyState, recordAnswer } from "../adaptiveEngine.js";
 import { questionsForCompetency } from "../questionBank.js";
 
@@ -39,5 +39,19 @@ describe("scoringEngine: gap analysis", () => {
     const gap = computeGap(state, "Intermediate");
     expect(gap).not.toBeNull();
     expect(gap!.missingBehaviours.length).toBeGreaterThan(0);
+  });
+});
+
+describe("scoringEngine: domain summary level", () => {
+  it("takes the median of the rated competencies and ignores unrated ones", () => {
+    expect(summarizeDomainLevel(["Expert", null, "Foundational", "Advanced"])).toEqual({ level: "Advanced", ratedCount: 3, assessedCount: 4 });
+  });
+
+  it("takes the lower of the two middle levels, so it never rounds up", () => {
+    expect(summarizeDomainLevel(["Foundational", "Expert"]).level).toBe("Foundational");
+  });
+
+  it("gives no level when nothing in the domain could be rated", () => {
+    expect(summarizeDomainLevel([null, null])).toEqual({ level: null, ratedCount: 0, assessedCount: 2 });
   });
 });

@@ -131,6 +131,8 @@ export interface Evidence {
   sourceType: EvidenceSourceType;
   dimension: EvidenceDimension;
   rawResponse: string;
+  /** Descriptor texts ticked as shown by a written example. */
+  behaviours?: string[];
   /** Per-level support signal (0-1) this piece of evidence contributes, before aggregation. */
   levelSignal: Partial<Record<Level, number>>;
   specificityScore: number; // 0-1: concreteness/detail heuristic
@@ -181,7 +183,8 @@ export interface CompetencyAssessmentState {
   competencyId: string;
   relevanceCurrent: Relevance;
   relevanceTarget: Relevance;
-  levelProbabilities: Record<Level, number>;
+  /** Answers in a row that did not reach the next level. */
+  missesAtRung?: number;
   askedQuestionIds: string[];
   evidence: Evidence[];
   status: "not-started" | "in-progress" | "sufficient" | "skipped-low-relevance";
@@ -245,6 +248,12 @@ export interface CompetencyReportRow {
   notYetDemonstratedBehaviours: string[];
 }
 
+export interface DomainLevelSummary {
+  level: Level | null;
+  ratedCount: number;
+  assessedCount: number;
+}
+
 export interface AssessmentReport {
   generatedAt: string;
   sessionId: string;
@@ -253,6 +262,7 @@ export interface AssessmentReport {
   roleAnswers?: UserRoleAnswers;
   rows: CompetencyReportRow[];
   domainSummaries: Record<DomainId, { strengths: string[]; gaps: string[] }>;
+  domainLevels: Record<DomainId, DomainLevelSummary>;
   topStrengths: string[];
   topDevelopmentPriorities: DevelopmentGap[];
   uncertaintyNotes: string[];
@@ -275,4 +285,12 @@ export interface AdminSessionSummary {
   competencyCount: number;
   demonstratedCount: number;
   highPriorityGapCount: number;
+}
+
+export interface FeedbackEntry {
+  createdAt: string;
+  message: string;
+  participantName?: string;
+  page: string;
+  lang: Lang;
 }

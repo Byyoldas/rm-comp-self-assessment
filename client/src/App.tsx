@@ -115,7 +115,7 @@ export default function App() {
   }
 
   return (
-    <Layout page={page} lang={lang} onChangeLang={changeLang} langLocked={Boolean(session)} completed={session?.completed ?? false} onReset={resetSession}>
+    <Layout page={page} lang={lang} onChangeLang={changeLang} langLocked={Boolean(session)} completed={session?.completed ?? false} onReset={resetSession} participantName={session?.participantName}>
       {page === "welcome" && <Welcome lang={lang} onStart={startNewSession} />}
       {page === "mode" && session && (
         <ModeSelect lang={lang} session={session} framework={framework} onNext={async (mode, targetedIds) => {

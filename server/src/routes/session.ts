@@ -6,8 +6,8 @@ import { allCompetencies, getLocalizedCompetency } from "../lib/framework.js";
 import { extractText } from "../lib/documentExtract.js";
 import { createSession, loadSession, saveSession } from "../store/sessionStore.js";
 import { relevanceMap, activeCompetencyIds, maxQuestionsPerCompetency, suggestedTargetLevel } from "../engine/roleEngine.js";
-import { initCompetencyState, getNextQuestion, recordAnswer, finalizeIfSufficient, applyEvidence } from "../engine/adaptiveEngine.js";
-import { evaluateResponse } from "../engine/evidenceEvaluator.js";
+import { initCompetencyState, getNextQuestion, recordAnswer, finalizeIfSufficient, applyEvidence, behaviourChecklist } from "../engine/adaptiveEngine.js";
+import { evaluateExample, evaluateResponse } from "../engine/evidenceEvaluator.js";
 import { findQuestion } from "../engine/questionBank.js";
 import { extractDocumentaryEvidence } from "../engine/documentaryEvidence.js";
 import { buildReport } from "../engine/scoringEngine.js";
@@ -105,6 +105,7 @@ sessionRouter.get("/sessions/:id/next-question", (req, res) => {
     competencyName: competency.name,
     domain: competency.domain,
     question: result.question,
+    checklist: behaviourChecklist(session.competencyStates[result.competencyId], result.question, session.lang)?.items ?? [],
     progress: computeProgress(session),
   });
 });
@@ -112,15 +113,27 @@ sessionRouter.get("/sessions/:id/next-question", (req, res) => {
 sessionRouter.post("/sessions/:id/answer", async (req, res) => {
   const session = requireSession(req, res);
   if (!session) return;
-  const { competencyId, questionId, response } = req.body as { competencyId: string; questionId: string; response: string | string[] };
+  const { competencyId, questionId, response, behaviours } = req.body as {
+    competencyId: string;
+    questionId: string;
+    response: string | string[];
+    behaviours?: unknown;
+  };
 
   const state = session.competencyStates[competencyId];
   const question = findQuestion(competencyId, questionId, session.lang);
   if (!state || !question) return res.status(400).json({ error: "Unknown competency or question for this session" });
 
   const competency = getLocalizedCompetency(competencyId, session.lang);
-  const evaluation = await evaluateResponse(question, competency, response, session.lang);
-  const rawResponseText = Array.isArray(response) ? response.join(", ") : response;
+  const rawResponseText = Array.isArray(response) ? response.join(", ") : String(response ?? "");
+  const checklist = behaviourChecklist(state, question, session.lang);
+  let evaluation;
+  if (checklist) {
+    const ticked = checklist.items.filter((_, i) => Array.isArray(behaviours) && behaviours.includes(i));
+    evaluation = { ...evaluateExample(competency, checklist.level, ticked.length, rawResponseText, session.lang), behaviours: ticked };
+  } else {
+    evaluation = await evaluateResponse(question, competency, response, session.lang);
+  }
 
   let newState = recordAnswer(state, question, evaluation, rawResponseText, session.lang);
   newState = finalizeIfSufficient(newState, maxQuestionsPerCompetency(session.mode, newState.relevanceCurrent));

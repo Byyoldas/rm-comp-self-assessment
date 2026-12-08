@@ -11,6 +11,7 @@ import type {
   CompetencyReportRow,
   DevelopmentGap,
   DomainId,
+  DomainLevelSummary,
   Lang,
   Level,
   Priority,
@@ -22,6 +23,19 @@ const LEVELS: Level[] = ["Foundational", "Intermediate", "Advanced", "Expert"];
 
 function levelIndex(l: Level | null): number {
   return l ? LEVELS.indexOf(l) : -1;
+}
+
+/**
+ * One level per domain: the median of the competencies that could be rated, taking the lower
+ * of the two middle values so the summary never rounds up.
+ */
+export function summarizeDomainLevel(levels: (Level | null)[]): DomainLevelSummary {
+  const rated = levels.filter((l): l is Level => l !== null).sort((a, b) => levelIndex(a) - levelIndex(b));
+  return {
+    level: rated[Math.floor((rated.length - 1) / 2)] ?? null,
+    ratedCount: rated.length,
+    assessedCount: levels.length,
+  };
 }
 
 function hasEvidenceForLevel(state: CompetencyAssessmentState, level: Level): boolean {
@@ -98,7 +112,10 @@ export function computeGap(state: CompetencyAssessmentState, targetLevel: Level 
 function buildRow(state: CompetencyAssessmentState, lang: Lang): CompetencyReportRow {
   const c = getLocalizedCompetency(state.competencyId, lang);
   const currentIdx = levelIndex(state.currentLevelEstimate);
-  const demonstrated = state.currentLevelEstimate ? c.levels[state.currentLevelEstimate] ?? [] : [];
+  const level = state.currentLevelEstimate;
+  // Prefer what the person actually ticked for this level over the level's full descriptor list.
+  const ticked = level ? [...new Set(state.evidence.filter((e) => (e.levelSignal[level] ?? 0) >= 0.35).flatMap((e) => e.behaviours ?? []))] : [];
+  const demonstrated = ticked.length > 0 ? ticked : level ? c.levels[level] ?? [] : [];
   const nextLevel = currentIdx >= 0 && currentIdx < LEVELS.length - 1 ? LEVELS[currentIdx + 1] : null;
   const notYet = nextLevel ? (c.levels[nextLevel] ?? []).slice(0, 3) : [];
 
@@ -131,8 +148,10 @@ export function buildReport(session: AssessmentSession): AssessmentReport {
   const rows = states.map((s) => buildRow(s, lang));
 
   const domainSummaries: AssessmentReport["domainSummaries"] = {} as AssessmentReport["domainSummaries"];
+  const domainLevels = {} as AssessmentReport["domainLevels"];
   for (const domain of localizeFramework(lang).meta.domains) {
     const domainRows = rows.filter((r) => r.domain === domain.id);
+    domainLevels[domain.id] = summarizeDomainLevel(domainRows.map((r) => r.currentLevel));
     const strengths = domainRows
       .filter((r) => r.currentLevel === "Advanced" || r.currentLevel === "Expert")
       .sort((a, b) => levelIndex(b.currentLevel) - levelIndex(a.currentLevel))
@@ -185,6 +204,7 @@ export function buildReport(session: AssessmentSession): AssessmentReport {
     roleAnswers: session.roleAnswers,
     rows,
     domainSummaries,
+    domainLevels,
     topStrengths,
     topDevelopmentPriorities,
     uncertaintyNotes,

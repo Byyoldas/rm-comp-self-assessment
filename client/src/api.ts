@@ -3,6 +3,7 @@ import type {
   AssessmentMode,
   AssessmentReport,
   AssessmentSession,
+  FeedbackEntry,
   Framework,
   Lang,
   Level,
@@ -42,17 +43,17 @@ export const api = {
     req<AssessmentSession>(`/sessions/${id}/role`, { method: "POST", body: JSON.stringify(roleAnswers) }),
 
   nextQuestion: (id: string) =>
-    req<{ done: boolean; competencyId?: string; competencyName?: string; domain?: string; question?: Question; progress: { total: number; sufficient: number; inProgress: number; notStarted: number } }>(
+    req<{ done: boolean; competencyId?: string; competencyName?: string; domain?: string; question?: Question; checklist?: string[]; progress: { total: number; sufficient: number; inProgress: number; notStarted: number } }>(
       `/sessions/${id}/next-question`
     ),
 
-  answer: (id: string, competencyId: string, questionId: string, response: string | string[]) =>
+  answer: (id: string, competencyId: string, questionId: string, response: string | string[], behaviours: number[] = []) =>
     req<{
       state: AssessmentSession["competencyStates"][string];
       done: boolean;
       next: { competencyId: string; question: Question } | null;
       progress: { total: number; sufficient: number; inProgress: number; notStarted: number };
-    }>(`/sessions/${id}/answer`, { method: "POST", body: JSON.stringify({ competencyId, questionId, response }) }),
+    }>(`/sessions/${id}/answer`, { method: "POST", body: JSON.stringify({ competencyId, questionId, response, behaviours }) }),
 
   setTargetLevel: (id: string, competencyId: string, targetLevelCurrentRole?: Level, targetLevelFutureRole?: Level) =>
     req(`/sessions/${id}/target-level`, { method: "POST", body: JSON.stringify({ competencyId, targetLevelCurrentRole, targetLevelFutureRole }) }),
@@ -72,7 +73,11 @@ export const api = {
   exportJsonUrl: (id: string) => `${BASE}/sessions/${id}/export.json`,
   exportCsvUrl: (id: string) => `${BASE}/sessions/${id}/export.csv`,
 
+  sendFeedback: (entry: Omit<FeedbackEntry, "createdAt">) =>
+    req<{ ok: boolean }>("/feedback", { method: "POST", body: JSON.stringify(entry) }),
+
   admin: {
+    listFeedback: (token: string) => req<FeedbackEntry[]>(`/admin/feedback?token=${encodeURIComponent(token)}`),
     listSessions: (token: string) => req<AdminSessionSummary[]>(`/admin/sessions?token=${encodeURIComponent(token)}`),
     exportAllJsonUrl: (token: string) => `${BASE}/admin/export.json?token=${encodeURIComponent(token)}`,
     exportAllCsvUrl: (token: string) => `${BASE}/admin/export.csv?token=${encodeURIComponent(token)}`,

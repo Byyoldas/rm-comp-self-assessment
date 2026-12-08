@@ -56,6 +56,27 @@ export default function Report({
       </div>
 
       <section className="card p-6">
+        <h2 className="text-lg font-semibold text-slate-800 mb-3">{s.domainLevels}</h2>
+        <ul className="divide-y divide-slate-100">
+          {framework.meta.domains.map((d) => {
+            const { level, ratedCount, assessedCount } = report.domainLevels[d.id];
+            return (
+              <li key={d.id} className="py-2 flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-sm font-medium text-slate-700">{d.name}</p>
+                  {assessedCount > 0 && <p className="text-xs text-slate-400">{s.domainBasis(ratedCount, assessedCount)}</p>}
+                </div>
+                <span className={"pill shrink-0 " + levelBadgeClass(level)}>
+                  {level ? levelLabel(level, lang) : assessedCount > 0 ? STRINGS[lang].dashboard.insufficientEvidence : s.notAssessed}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="text-xs text-slate-400 mt-3">{s.domainLevelsNote}</p>
+      </section>
+
+      <section className="card p-6">
         <h2 className="text-lg font-semibold text-slate-800 mb-2">{s.executiveSummary}</h2>
         <p className="text-sm text-slate-600 leading-relaxed">{report.executiveSummary}</p>
       </section>

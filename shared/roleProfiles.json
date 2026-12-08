@@ -75,7 +75,7 @@
       "name": "Research Administration",
       "description": "Handles operational, administrative, and compliance processes underpinning research activity (contracts, records, systems, HR-adjacent processes).",
       "domainDefaults": { "COG": "Medium", "TECH": "Medium", "RPO": "Medium", "STK": "Low", "LMT": "Low", "COM": "Low", "SME": "Medium" },
-      "overrides": { "hr-research": "Medium", "legal-skills": "Medium", "data-stewardship": "Medium", "managing-grant-office": "Medium" },
+      "overrides": { "hr-research": "High", "legal-skills": "High", "data-stewardship": "High", "managing-grant-office": "High" },
       "targetLevelByExperience": { "0-2 years": "Foundational", "3-5 years": "Intermediate", "6-10 years": "Intermediate", "10+ years": "Advanced" }
     },
     {

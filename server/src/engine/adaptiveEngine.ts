@@ -1,7 +1,6 @@
-// The adaptive assessment engine: maintains a level-probability distribution per
-// competency, updates it from each piece of evidence, decides when enough
-// evidence has been gathered, and selects the next most informative question
-// across the whole session (not just within one competency).
+// The adaptive assessment engine. RM Comp levels are a ladder: each competency starts at
+// the bottom, climbs one level per supporting answer, and stops once answers no longer
+// support the next level (or the top / the question limit is reached).
 import type {
   AssessmentSession,
   CompetencyAssessmentState,
@@ -14,15 +13,17 @@ import type {
   Question,
   Relevance,
 } from "../../../shared/types.js";
-import { getCompetency } from "../lib/framework.js";
+import { getCompetency, getLocalizedCompetency } from "../lib/framework.js";
 import { questionsForCompetency } from "./questionBank.js";
 import type { EvaluationResult } from "./evidenceEvaluator.js";
 import { REPORT_TEXT, levelLabel } from "../i18n/reportText.js";
 
 const LEVELS: Level[] = ["Foundational", "Intermediate", "Advanced", "Expert"];
 
-// Conservative prior: a higher level must be *earned* by evidence, not assumed.
-const PRIOR: Record<Level, number> = { Foundational: 0.4, Intermediate: 0.3, Advanced: 0.2, Expert: 0.1 };
+/** Signal an answer or document needs to count as direct evidence for a level. */
+const SUPPORT = 0.35;
+/** Answers in a row that fail to reach the next level before a competency is closed. */
+const MAX_MISSES = 2;
 
 const RELEVANCE_WEIGHT: Record<Relevance, number> = { High: 1.2, Medium: 1.0, Low: 0.7 };
 
@@ -35,7 +36,6 @@ export function initCompetencyState(
     competencyId,
     relevanceCurrent,
     relevanceTarget,
-    levelProbabilities: { ...PRIOR },
     askedQuestionIds: [],
     evidence: [],
     status: "not-started",
@@ -47,49 +47,33 @@ export function initCompetencyState(
   };
 }
 
-function normalize(dist: Record<Level, number>): Record<Level, number> {
-  const sum = LEVELS.reduce((s, l) => s + dist[l], 0) || 1;
-  const out = {} as Record<Level, number>;
-  for (const l of LEVELS) out[l] = dist[l] / sum;
-  return out;
-}
-
-function updatePosterior(prior: Record<Level, number>, levelSignal: Partial<Record<Level, number>>): Record<Level, number> {
-  const posterior = {} as Record<Level, number>;
-  for (const level of LEVELS) {
-    const likelihood = (levelSignal[level] ?? 0) + 0.15; // additive smoothing: untested levels aren't crushed to 0
-    posterior[level] = prior[level] * likelihood;
-  }
-  return normalize(posterior);
-}
-
-function cumulativeFromTop(dist: Record<Level, number>): Record<Level, number> {
-  const cum = {} as Record<Level, number>;
-  let running = 0;
+/** Index of the highest level with direct evidence, or -1. */
+function supportedIndex(evidence: Evidence[]): number {
   for (let i = LEVELS.length - 1; i >= 0; i--) {
-    running += dist[LEVELS[i]];
-    cum[LEVELS[i]] = running;
+    if (evidence.some((e) => (e.levelSignal[LEVELS[i]] ?? 0) >= SUPPORT)) return i;
   }
-  return cum;
+  return -1;
+}
+
+/** The level to test next: the first one above the supported level that the framework describes. */
+function nextLevelToTest(state: CompetencyAssessmentState): Level | null {
+  const { levels } = getCompetency(state.competencyId);
+  return LEVELS.slice(supportedIndex(state.evidence) + 1).find((l) => (levels[l]?.length ?? 0) > 0) ?? null;
+}
+
+/** The behaviours offered as tick boxes under a written question: those of the level being tested. */
+export function behaviourChecklist(state: CompetencyAssessmentState, question: Question, lang: Lang = "en"): { level: Level; items: string[] } | null {
+  const level = nextLevelToTest(state);
+  if (question.responseFormat !== "free-text" || !level) return null;
+  return { level, items: getLocalizedCompetency(state.competencyId, lang).levels[level] };
 }
 
 function deriveCurrentLevelEstimate(state: CompetencyAssessmentState): Level | null {
-  if (state.evidence.length === 0) return null;
-  const cum = cumulativeFromTop(state.levelProbabilities);
-  // Highest level whose cumulative posterior mass clears the bar AND which has
-  // at least one piece of *direct* touched evidence (evidence signal, not just
-  // decayed uncertainty from smoothing) — this is the conservative-award rule.
-  for (let i = LEVELS.length - 1; i >= 0; i--) {
-    const level = LEVELS[i];
-    const hasDirectEvidence = state.evidence.some((e) => (e.levelSignal[level] ?? 0) >= 0.35);
-    if (cum[level] >= 0.5 && hasDirectEvidence) return level;
-  }
-  // Fall back to the level with the single highest posterior if nothing clears the bar,
-  // but only if there is at least weak direct evidence somewhere.
+  const supported = supportedIndex(state.evidence);
+  if (supported >= 0) return LEVELS[supported];
+  // Weak but real evidence is credited at the entry level only.
   const anyEvidence = state.evidence.some((e) => Object.values(e.levelSignal).some((v) => (v ?? 0) >= 0.2));
-  if (!anyEvidence) return null;
-  const sorted = [...LEVELS].sort((a, b) => state.levelProbabilities[b] - state.levelProbabilities[a]);
-  return sorted[0];
+  return anyEvidence ? nextLevelToTest(state) : null;
 }
 
 function avgSpecificity(evidence: Evidence[]): number {
@@ -98,11 +82,11 @@ function avgSpecificity(evidence: Evidence[]): number {
 }
 
 function deriveConfidence(state: CompetencyAssessmentState): Confidence {
-  const sorted = [...LEVELS].sort((a, b) => state.levelProbabilities[b] - state.levelProbabilities[a]);
-  const margin = state.levelProbabilities[sorted[0]] - state.levelProbabilities[sorted[1]];
+  const level = state.currentLevelEstimate;
+  const support = level ? Math.max(0, ...state.evidence.map((e) => e.levelSignal[level] ?? 0)) : 0;
   const volumeScore = Math.min(1, state.evidence.length / 4);
   const specScore = avgSpecificity(state.evidence);
-  const score = margin * 0.4 + volumeScore * 0.3 + specScore * 0.3;
+  const score = support * 0.4 + volumeScore * 0.3 + specScore * 0.3;
   if (score >= 0.6) return "High";
   if (score >= 0.35) return "Moderate";
   return "Low";
@@ -180,7 +164,6 @@ export function applyEvidence(
   const next: CompetencyAssessmentState = {
     ...state,
     evidence: [...state.evidence, gatedEvidence],
-    levelProbabilities: updatePosterior(state.levelProbabilities, gatedEvidence.levelSignal),
     status: state.status === "not-started" ? "in-progress" : state.status,
   };
 
@@ -197,6 +180,17 @@ export function applyEvidence(
   return next;
 }
 
+/** Moves any signal above `top` down to `top`, so one answer climbs at most one level. */
+function capAtLevel(levelSignal: Partial<Record<Level, number>>, top: Level): Partial<Record<Level, number>> {
+  const capped = { ...levelSignal };
+  for (const level of LEVELS.slice(LEVELS.indexOf(top) + 1)) {
+    if (capped[level] === undefined) continue;
+    capped[top] = Math.max(capped[top] ?? 0, capped[level]);
+    delete capped[level];
+  }
+  return capped;
+}
+
 /** Applies one evaluated answer to a competency's state (records the question as asked). */
 export function recordAnswer(
   state: CompetencyAssessmentState,
@@ -205,6 +199,7 @@ export function recordAnswer(
   rawResponseText: string,
   lang: Lang = "en"
 ): CompetencyAssessmentState {
+  const testing = nextLevelToTest(state);
   const evidence: Evidence = {
     id: `${question.id}__${state.evidence.length}`,
     competencyId: state.competencyId,
@@ -212,21 +207,27 @@ export function recordAnswer(
     sourceType: evaluation.sourceType,
     dimension: question.dimension,
     rawResponse: rawResponseText,
-    levelSignal: evaluation.levelSignal,
+    behaviours: evaluation.behaviours,
+    levelSignal: testing ? capAtLevel(evaluation.levelSignal, testing) : evaluation.levelSignal,
     specificityScore: evaluation.specificityScore,
     createdAt: new Date().toISOString(),
   };
 
   const next = applyEvidence(state, evidence, evaluation.selfClaimLevel, lang);
-  return { ...next, askedQuestionIds: [...state.askedQuestionIds, question.id] };
+  const climbed = supportedIndex(next.evidence) > supportedIndex(state.evidence);
+  return {
+    ...next,
+    askedQuestionIds: [...state.askedQuestionIds, question.id],
+    missesAtRung: climbed ? 0 : (state.missesAtRung ?? 0) + 1,
+  };
 }
 
 export function stoppingRuleMet(state: CompetencyAssessmentState, maxQuestions: number): boolean {
-  const sorted = [...LEVELS].sort((a, b) => state.levelProbabilities[b] - state.levelProbabilities[a]);
-  const margin = state.levelProbabilities[sorted[0]] - state.levelProbabilities[sorted[1]];
-  const minQuestions = 2;
-  if (state.evidence.length >= maxQuestions) return true;
-  return state.evidence.length >= minQuestions && margin >= 0.3;
+  return (
+    state.evidence.length >= maxQuestions ||
+    (state.missesAtRung ?? 0) >= MAX_MISSES ||
+    selectNextQuestionForCompetency(state) === null
+  );
 }
 
 export function finalizeIfSufficient(state: CompetencyAssessmentState, maxQuestions: number): CompetencyAssessmentState {
@@ -236,20 +237,18 @@ export function finalizeIfSufficient(state: CompetencyAssessmentState, maxQuesti
   return state;
 }
 
-/** Picks the next unanswered question for a competency, favouring the current top-2 ambiguous levels. */
+/** Picks the next unanswered question that tests the level this competency is trying to reach. */
 export function selectNextQuestionForCompetency(state: CompetencyAssessmentState, lang: Lang = "en"): Question | null {
-  const pool = questionsForCompetency(state.competencyId, lang).filter((q) => !state.askedQuestionIds.includes(q.id));
-  if (pool.length === 0) return null;
+  // Autonomy and frequency questions are generic self-ratings: ticking the top option would
+  // climb the ladder without a single example, so they are not used to decide levels.
+  const pool = questionsForCompetency(state.competencyId, lang).filter(
+    (q) => !state.askedQuestionIds.includes(q.id) && q.type !== "scope" && q.type !== "frequency"
+  );
 
-  if (state.evidence.length === 0) {
-    const opening = pool.find((q) => q.id.endsWith("__opening"));
-    return opening ?? pool[0];
-  }
+  if (state.evidence.length === 0) return pool.find((q) => q.id.endsWith("__opening")) ?? pool[0] ?? null;
 
-  const sortedLevels = [...LEVELS].sort((a, b) => state.levelProbabilities[b] - state.levelProbabilities[a]);
-  const top2 = new Set(sortedLevels.slice(0, 2));
-  const boundaryMatch = pool.find((q) => q.targetLevels.some((l) => top2.has(l)));
-  return boundaryMatch ?? pool[0];
+  const testing = nextLevelToTest(state);
+  return testing ? pool.find((q) => q.targetLevels.includes(testing)) ?? null : null;
 }
 
 export interface NextQuestionResult {
@@ -275,23 +274,11 @@ export function pickNextCompetency(
 
   const inProgress = activeIds.filter((id) => {
     const s = states[id];
-    if (!s || s.status !== "in-progress") return false;
-    const max = maxQuestionsFn(id, s.relevanceCurrent);
-    return s.evidence.length < max && questionsForCompetency(id, lang).some((q) => !s.askedQuestionIds.includes(q.id));
+    return s?.status === "in-progress" && !stoppingRuleMet(s, maxQuestionsFn(id, s.relevanceCurrent));
   });
-  if (inProgress.length === 0) return null;
-
-  inProgress.sort((a, b) => {
-    const score = (id: string) => {
-      const s = states[id];
-      const sorted = [...LEVELS].sort((x, y) => s.levelProbabilities[y] - s.levelProbabilities[x]);
-      const margin = s.levelProbabilities[sorted[0]] - s.levelProbabilities[sorted[1]];
-      const ambiguity = 1 - margin;
-      return ambiguity * RELEVANCE_WEIGHT[s.relevanceCurrent];
-    };
-    return score(b) - score(a);
-  });
-  return inProgress[0];
+  // Stable sort: one competency is finished before the next, so follow-ups follow their question.
+  inProgress.sort((a, b) => RELEVANCE_WEIGHT[states[b].relevanceCurrent] - RELEVANCE_WEIGHT[states[a].relevanceCurrent]);
+  return inProgress[0] ?? null;
 }
 
 export function getNextQuestion(

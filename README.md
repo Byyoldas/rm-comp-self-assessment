@@ -22,9 +22,7 @@ cd client && npm install && npm run dev   # http://localhost:5173
 
 Open `http://localhost:5173`. That's the whole app.
 
-Optional: copy `server/.env.example` to `server/.env` and set `ANTHROPIC_API_KEY` to enable
-LLM-assisted evidence evaluation (see [LLM use](#llm-use) below). Everything works correctly
-without it.
+Everything runs offline; no API key is needed.
 
 **Tests & framework validation:**
 ```bash
@@ -41,12 +39,11 @@ copy, since each copy only knows about its own local sessions.
 1. **Enable the admin dashboard.** Copy `server/.env.example` to `server/.env` and set
    `ADMIN_TOKEN` to any long random string. Keep this value private — it's the password to see
    everyone's results.
-2. **Start both servers as usual** (`npm run dev` in `server/` and `client/`).
-3. **Expose your machine to your colleagues.** If they're on the same network, share your local IP
-   and the client's port (e.g. `http://192.168.1.23:5173`). If they're remote, use a tunnel — e.g.
-   [ngrok](https://ngrok.com) (`ngrok http 5173`) — which gives you a temporary public URL with no
-   domain or hosting account needed. The tunnel only needs to stay up while people are taking the
-   assessment; it doesn't need to be permanent.
+2. **Set a shared password.** In the same `server/.env`, set `SHARE_PASSWORD`. Colleagues sign in
+   with username `team` and this password.
+3. **Run `./share.sh`.** It builds the app, serves it on port 4000 and opens an
+   [ngrok](https://ngrok.com) tunnel (free account needed). It refuses to start without a password.
+   Your machine has to stay on and online; press Ctrl+C to stop sharing.
 4. **Send colleagues the URL.** Each person enters their name on the welcome screen (this is what
    identifies their submission to you later), works through the assessment, and can close the tab
    at any point — their session id is remembered in their own browser's `localStorage`, so they can
@@ -63,6 +60,9 @@ permanent link people can return to independently of your laptop, you'd deploy `
 `client/` to a small persistent host instead (e.g. Render/Railway), which is a separate step not
 covered here.
 
+Colleagues can also leave comments about the tool itself (button in the page footer); they appear
+at the bottom of the admin page and are stored in `server/data/feedback.jsonl`.
+
 **Privacy note:** competency self-assessment is sensitive, appraisal-adjacent information. The
 `/admin` route is the only place that aggregates multiple people's results, and it's useless
 without the token — never share `ADMIN_TOKEN` with anyone who shouldn't see the whole team's
@@ -77,7 +77,7 @@ completed session's direct link somewhere public.
 | Structured RM Comp dataset (50 competencies, 7 domains, verbatim descriptors) | `shared/framework.json` |
 | Role-profile relevance layer (application-layer, not RM Comp) | `shared/roleProfiles.json` |
 | Question generation engine (descriptor-traceable) | `server/src/engine/questionBank.ts`, `flagshipQuestions.ts` |
-| Evidence evaluator (heuristic, always-available) | `server/src/engine/evidenceEvaluator.ts` |
+| Evidence evaluator (written example + ticked behaviours) | `server/src/engine/evidenceEvaluator.ts` |
 | Optional LLM evidence evaluator | `server/src/engine/llmService.ts` |
 | Adaptive assessment engine | `server/src/engine/adaptiveEngine.ts` |
 | Scoring / gap-analysis / report engine | `server/src/engine/scoringEngine.ts` |
@@ -169,31 +169,28 @@ the user* is swapped, via a display-only `levelLabel(level, lang)` helper on bot
    traceable questions from the 50-competency framework — verified by the fidelity checker, which
    fails the build if any question can't be traced back to real descriptor text.
 
-2. **Evidence evaluation** (`evidenceEvaluator.ts`): each answer is scored per targeted level.
-   Structured answers (autonomy/frequency selects) map directly via pre-authored level weights.
-   Free-text answers are scored by a *specificity-gated* heuristic — the response earns credit
-   proportional to how concrete and on-topic it is (numbers, named outcomes, action verbs, length,
-   relevant vocabulary), not from reusing the descriptor's exact wording. Generic confidence
-   language ("I'm very experienced", "I'm an expert at this") is actively penalised, not rewarded.
+2. **Evidence evaluation** (`evidenceEvaluator.ts`): each written question comes with tick boxes
+   listing the behaviours of the level being tested. A level is supported by an example of at least
+   25 own words (framework sentences pasted in don't count) **and** at least half of its behaviours
+   ticked. Wording is not matched against the framework, and the tool cannot verify that an example
+   is true or relevant, so results are partly self-declared; the text and ticks are stored for
+   review. Scenario multiple-choice questions use pre-authored level weights. Uploaded documents are
+   keyword-matched with a capped signal and cannot establish a level above the entry level. The
+   optional LLM scoring no longer applies to written answers.
 
-3. **Adaptive engine** (`adaptiveEngine.ts`): each competency holds a probability distribution
-   over the 4 levels, starting with a prior deliberately weighted toward the lower levels (a
-   higher level must be earned). Each answer updates the distribution. The engine then:
-   - picks the next competency to ask about — breadth-first across not-yet-started competencies
-     (weighted by role relevance), then depth-first on whichever in-progress competency is most
-     ambiguous (smallest margin between its top two candidate levels);
-   - picks the next question for that competency — preferring one that discriminates the current
-     top two candidate levels;
-   - stops a competency once its top level has a clear margin over the second-place level (after a
-     minimum of 2 questions) or a mode-dependent question cap is hit.
+3. **Adaptive engine** (`adaptiveEngine.ts`): RM Comp levels are treated as a ladder.
+   - Every competency first gets an opening question (highest role relevance first); after that,
+     one competency is finished before the next.
+   - The next question always tests the first level above the one already supported. One answer
+     can raise the level by at most one step.
+   - A competency closes after two answers in a row fail to reach the next level, at Expert, or at
+     the mode-dependent question cap.
+   - Autonomy and frequency self-ratings are not asked: they are generic ticks that could climb
+     the ladder without any example.
 
-4. **Conservative award rule**: a level is only assigned if (a) the cumulative posterior mass at
-   or above that level clears 50%, **and** (b) at least one piece of evidence directly touched
-   that level with signal ≥ 0.35. This is enforced twice — once implicitly through evaluator
-   scoring, and again independently at the point evidence is recorded
-   (`gateBySpecificity` in `adaptiveEngine.ts`), so a future evaluator (e.g. a different LLM
-   integration) can't accidentally bypass it by reporting high signal for a low-specificity
-   answer. This was caught by the test suite during development — see `__tests__/adaptiveEngine.test.ts`.
+4. **Conservative award rule**: a level needs direct evidence with signal ≥ 0.35 (weaker evidence
+   is credited at the entry level only). Low-specificity answers are gated independently of the
+   evaluator (`gateBySpecificity` in `adaptiveEngine.ts`), so a future evaluator can't bypass it.
 
 ## Current vs. target competence
 
@@ -206,34 +203,25 @@ a future role, or both (`RoleProfile.tsx`).
 
 ## Evidence handling
 
-- **Self-reported** (free-text / structured answers to direct questions) — the primary evidence
-  source, scored as above.
+- **Written examples with ticked behaviours** — the primary evidence source, scored as above.
 - **Documentary** (uploaded CV/JD/etc.) — extracted via `pdf-parse` / `mammoth`, then matched
-  against descriptor vocabulary in `documentaryEvidence.ts`. This is *deliberately capped low*
-  (max signal 0.3, specificity fixed at 0.3): a keyword appearing in a document is never treated
-  as proof of competence on its own. It nudges the posterior; it can't single-handedly produce a
-  level.
-- **Scenario-performance** — graded multiple-choice scenario responses.
-- Documents are processed locally by this app's own server and are not sent anywhere else unless
-  LLM-assisted evaluation is explicitly enabled via `ANTHROPIC_API_KEY`.
+  against descriptor vocabulary in `documentaryEvidence.ts`. Deliberately capped low (max signal
+  0.3): on its own it can credit the entry level at most.
+- **Scenario-performance** — graded multiple-choice scenario responses. One can raise a level by
+  one step without a written example.
+- Documents are processed locally by this app's own server.
 
 ## LLM use
 
-Entirely optional, isolated behind `server/src/engine/llmService.ts`, and never the sole source of
-truth. When `ANTHROPIC_API_KEY` is set, free-text answers are also evaluated by an LLM prompted to
-map the response strictly against that competency's own descriptor text (never inventing new
-descriptors), and the result is blended with — not substituted for — the heuristic score, still
-gated by the same specificity dampener. Without a key, the tool runs fully offline on the
-heuristic evaluator alone.
+`llmService.ts` remains in the code but is not used for written answers since the checklist rule
+replaced free-text scoring.
 
 ## Known limitations
 
-- The offline heuristic evaluator uses keyword/topicality overlap plus a specificity heuristic —
-  it's a reasonable, conservative, always-available approximation, not true semantic understanding.
-  Enabling LLM-assisted evaluation improves this considerably.
-- Only ~15 competencies (Grant/Proposal Management persona, Full mode aside) get hand-crafted
-  scenario questions; the rest rely on the template-generated question set. All are descriptor-
-  traceable, but the hand-crafted ones read more naturally.
+- Results are partly self-declared: the tool checks that an example is long enough and own-worded,
+  not that it is true, relevant to the competency, or different from other answers.
+- Only 6 competencies have hand-crafted scenario questions; the rest use the template-generated
+  set.
 - Document extraction supports `.txt`, `.md`, `.pdf`, `.docx`. No OCR for scanned/image-only PDFs.
 - Session storage is flat JSON files — fine for individual/small-team local use, not designed for
   concurrent multi-tenant production load.

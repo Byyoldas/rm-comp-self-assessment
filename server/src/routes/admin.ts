@@ -8,6 +8,7 @@ import { Router, type Request, type Response } from "express";
 import type { AdminSessionSummary } from "../../../shared/types.js";
 import { listSessions } from "../store/sessionStore.js";
 import { buildReport } from "../engine/scoringEngine.js";
+import { listFeedback } from "../store/feedbackStore.js";
 
 export const adminRouter = Router();
 
@@ -50,6 +51,11 @@ adminRouter.get("/admin/sessions", (req, res) => {
     .map(summarize)
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   res.json(summaries);
+});
+
+adminRouter.get("/admin/feedback", (req, res) => {
+  if (!checkToken(req, res)) return;
+  res.json(listFeedback());
 });
 
 adminRouter.get("/admin/export.json", (req, res) => {

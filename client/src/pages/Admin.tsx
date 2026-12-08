@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import type { AdminSessionSummary } from "../../../shared/types";
+import type { AdminSessionSummary, FeedbackEntry } from "../../../shared/types";
 import { api } from "../api";
 
 const TOKEN_KEY = "rmcomp_admin_token";
@@ -8,6 +8,7 @@ export default function Admin() {
   const [token, setToken] = useState(() => localStorage.getItem(TOKEN_KEY) ?? "");
   const [tokenInput, setTokenInput] = useState(token);
   const [sessions, setSessions] = useState<AdminSessionSummary[] | null>(null);
+  const [feedback, setFeedback] = useState<FeedbackEntry[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -16,8 +17,9 @@ export default function Admin() {
     setLoading(true);
     setError(null);
     try {
-      const list = await api.admin.listSessions(t);
+      const [list, comments] = await Promise.all([api.admin.listSessions(t), api.admin.listFeedback(t)]);
       setSessions(list);
+      setFeedback(comments);
       localStorage.setItem(TOKEN_KEY, t);
     } catch (e) {
       setSessions(null);
@@ -147,6 +149,21 @@ export default function Admin() {
               </tbody>
             </table>
           </div>
+        )}
+        <h2 className="font-semibold text-slate-800 mt-8 mb-2">Feedback on the tool ({feedback.length})</h2>
+        {feedback.length === 0 ? (
+          <div className="card p-4 text-sm text-slate-500">No feedback yet.</div>
+        ) : (
+          <ul className="card divide-y divide-slate-100">
+            {feedback.map((f, i) => (
+              <li key={i} className="p-3">
+                <p className="text-xs text-slate-400">
+                  {f.participantName || "(no name)"} · {f.page} · {f.lang.toUpperCase()} · {new Date(f.createdAt).toLocaleString()}
+                </p>
+                <p className="text-sm text-slate-700 whitespace-pre-wrap">{f.message}</p>
+              </li>
+            ))}
+          </ul>
         )}
         <p className="text-xs text-slate-400 mt-4">
           This page lists every assessment stored on this server, including in-progress ones. Keep the admin token

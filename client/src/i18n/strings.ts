@@ -10,6 +10,14 @@ export interface Strings {
     footerCompleted: string;
     langLockedTitle: string;
   };
+  feedback: {
+    open: string;
+    prompt: string;
+    send: string;
+    cancel: string;
+    thanks: string;
+    failed: string;
+  };
   welcome: {
     badge: string;
     title: string;
@@ -70,6 +78,8 @@ export interface Strings {
     coveredLabel: (sufficient: number, total: number) => string;
     whyLabel: string;
     placeholder: string;
+    checklistLegend: string;
+    checklistHint: string;
     continue: string;
     saving: string;
   };
@@ -115,6 +125,10 @@ export interface Strings {
     experienceLabel: string;
     assessedAgainstLabel: string;
     competencyProfile: string;
+    domainLevels: string;
+    domainLevelsNote: string;
+    domainBasis: (rated: number, assessed: number) => string;
+    notAssessed: string;
     tableHeaders: { competency: string; current: string; target: string; confidence: string; evidence: string };
     domainAnalysis: string;
     strengthsPrefix: string;
@@ -143,6 +157,14 @@ export const STRINGS: Record<Lang, Strings> = {
       footerCompleted: " Assessment complete.",
       langLockedTitle: "Language is fixed for this assessment once it has started.",
     },
+    feedback: {
+      open: "Give feedback on this tool",
+      prompt: "What worked, what was confusing, what is missing? Your name is attached if you have started an assessment.",
+      send: "Send",
+      cancel: "Cancel",
+      thanks: "Thank you, your feedback was sent.",
+      failed: "Couldn't send. Please try again.",
+    },
     welcome: {
       badge: "European Competence Framework for Research Managers (RM Comp)",
       title: "A defensible, evidence-based competency self-assessment",
@@ -158,16 +180,16 @@ export const STRINGS: Record<Lang, Strings> = {
       namePrompt: "Your name",
       namePlaceholder: "So your results can be identified if this is shared with a team lead",
       start: "Start the assessment",
-      footnote: "Takes 10–30 minutes depending on the mode you choose. You can pause and resume at any time.",
+      footnote: "Allow about 2 minutes per answer. You can pause and resume at any time.",
     },
     mode: {
       title: "Choose an assessment mode",
       subtitle: "You can always come back and run the Full assessment later.",
       modes: [
-        { id: "quick", title: "Quick Assessment", desc: "Only the competencies most relevant to your role. Fastest way to get a useful picture.", time: "~10 min" },
-        { id: "standard", title: "Standard Assessment", desc: "Competencies of high and medium relevance to your role, assessed in more depth.", time: "~20 min" },
-        { id: "full", title: "Full RM Comp Assessment", desc: "Every competency in the framework, regardless of relevance to your current role.", time: "~45+ min" },
-        { id: "targeted", title: "Targeted Assessment", desc: "You choose exactly which competencies to assess.", time: "Varies" },
+        { id: "quick", title: "Quick Assessment", desc: "Only the competencies most relevant to your role. The shortest of the role-based modes.", time: "2–4 answers per competency" },
+        { id: "standard", title: "Standard Assessment", desc: "Competencies of high and medium relevance to your role, assessed in more depth.", time: "2–5 answers per competency" },
+        { id: "full", title: "Full RM Comp Assessment", desc: "Every competency in the framework, regardless of relevance to your current role.", time: "50 competencies, 100+ answers" },
+        { id: "targeted", title: "Targeted Assessment", desc: "You choose exactly which competencies to assess.", time: "2–7 answers per competency" },
       ],
       targetedHeading: (n) => `Choose competencies (${n} selected)`,
       continue: "Continue",
@@ -225,6 +247,8 @@ export const STRINGS: Record<Lang, Strings> = {
       coveredLabel: (sufficient, total) => `${sufficient} of ${total} competencies covered`,
       whyLabel: "Why am I being asked this?",
       placeholder: "Describe a specific, real example — what you did, and what happened.",
+      checklistLegend: "Which of these does your example show?",
+      checklistHint: "Write your own example in at least 25 words, then tick only what you really did in it. Pasting the descriptions does not count.",
       continue: "Continue",
       saving: "Saving…",
     },
@@ -270,6 +294,10 @@ export const STRINGS: Record<Lang, Strings> = {
       experienceLabel: "Experience",
       assessedAgainstLabel: "Assessed against",
       competencyProfile: "Competency Profile",
+      domainLevels: "Your level by domain",
+      domainLevelsNote: "Each domain shows the middle level of the competencies in it that could be rated (the lower one if there are two). A level based on only a few competencies is a weak signal.",
+      domainBasis: (rated, assessed) => `Based on ${rated} of ${assessed} assessed competencies`,
+      notAssessed: "Not assessed",
       tableHeaders: { competency: "Competency", current: "Current", target: "Target", confidence: "Confidence", evidence: "Evidence" },
       domainAnalysis: "Domain Analysis",
       strengthsPrefix: "Strengths",
@@ -294,6 +322,14 @@ export const STRINGS: Record<Lang, Strings> = {
       footerCompleted: " Değerlendirme tamamlandı.",
       langLockedTitle: "Değerlendirme başladıktan sonra dil değiştirilemez.",
     },
+    feedback: {
+      open: "Araç hakkında görüş bildirin",
+      prompt: "Neyi beğendiniz, nerede kafanız karıştı, ne eksik? Değerlendirmeye başladıysanız adınız da iletilir.",
+      send: "Gönder",
+      cancel: "Vazgeç",
+      thanks: "Teşekkürler, görüşünüz bize ulaştı.",
+      failed: "Gönderilemedi. Lütfen tekrar deneyin.",
+    },
     welcome: {
       badge: "Araştırma Yöneticileri için Avrupa Yetkinlik Çerçevesi (RM Comp)",
       title: "Güvenilir, kanıta dayalı bir yetkinlik öz-değerlendirmesi",
@@ -309,16 +345,16 @@ export const STRINGS: Record<Lang, Strings> = {
       namePrompt: "Adınız",
       namePlaceholder: "Bu bir ekip lideriyle paylaşılırsa sonuçlarınız tanınabilsin diye",
       start: "Değerlendirmeyi başlat",
-      footnote: "Seçtiğiniz moda göre 10-30 dakika sürer. İstediğiniz an duraklatıp kaldığınız yerden devam edebilirsiniz.",
+      footnote: "Her cevap için yaklaşık 2 dakika ayırın. İstediğiniz an duraklatıp kaldığınız yerden devam edebilirsiniz.",
     },
     mode: {
       title: "Bir değerlendirme modu seçin",
       subtitle: "Daha sonra istediğiniz zaman geri dönüp Tam değerlendirmeyi de yapabilirsiniz.",
       modes: [
-        { id: "quick", title: "Hızlı Değerlendirme", desc: "Yalnızca rolünüzle en çok ilgili yetkinlikler değerlendirilir. Faydalı bir sonuç almanın en hızlı yolu.", time: "~10 dk" },
-        { id: "standard", title: "Standart Değerlendirme", desc: "Rolünüzle yüksek ve orta düzeyde ilgili yetkinlikler, biraz daha derinlemesine değerlendirilir.", time: "~20 dk" },
-        { id: "full", title: "Tam RM Comp Değerlendirmesi", desc: "Mevcut rolünüzle ne kadar ilgili olduğuna bakılmaksızın çerçevedeki tüm yetkinlikler değerlendirilir.", time: "~45+ dk" },
-        { id: "targeted", title: "Hedefli Değerlendirme", desc: "Hangi yetkinliklerin değerlendirileceğine siz karar verirsiniz.", time: "Değişken" },
+        { id: "quick", title: "Hızlı Değerlendirme", desc: "Yalnızca rolünüzle en çok ilgili yetkinlikler değerlendirilir. Role göre belirlenen modların en kısası.", time: "Yetkinlik başına 2–4 cevap" },
+        { id: "standard", title: "Standart Değerlendirme", desc: "Rolünüzle yüksek ve orta düzeyde ilgili yetkinlikler, biraz daha derinlemesine değerlendirilir.", time: "Yetkinlik başına 2–5 cevap" },
+        { id: "full", title: "Tam RM Comp Değerlendirmesi", desc: "Mevcut rolünüzle ne kadar ilgili olduğuna bakılmaksızın çerçevedeki tüm yetkinlikler değerlendirilir.", time: "50 yetkinlik, 100'den fazla cevap" },
+        { id: "targeted", title: "Hedefli Değerlendirme", desc: "Hangi yetkinliklerin değerlendirileceğine siz karar verirsiniz.", time: "Yetkinlik başına 2–7 cevap" },
       ],
       targetedHeading: (n) => `Yetkinlikleri seçin (${n} seçildi)`,
       continue: "Devam et",
@@ -376,6 +412,8 @@ export const STRINGS: Record<Lang, Strings> = {
       coveredLabel: (sufficient, total) => `${total} yetkinlikten ${sufficient} tanesi kapsandı`,
       whyLabel: "Bu neden soruluyor?",
       placeholder: "Somut, gerçek bir örnek anlatın — ne yaptığınızı ve ne olduğunu.",
+      checklistLegend: "Örneğiniz aşağıdakilerden hangilerini gösteriyor?",
+      checklistHint: "Kendi cümlelerinizle en az 25 kelimelik bir örnek yazın, sonra yalnızca o örnekte gerçekten yaptıklarınızı işaretleyin. Tanımları kopyalamak sayılmaz.",
       continue: "Devam et",
       saving: "Kaydediliyor…",
     },
@@ -421,6 +459,10 @@ export const STRINGS: Record<Lang, Strings> = {
       experienceLabel: "Deneyim",
       assessedAgainstLabel: "Şuna göre değerlendirildi",
       competencyProfile: "Yetkinlik Profili",
+      domainLevels: "Alanlara göre düzeyiniz",
+      domainLevelsNote: "Her alanda, düzey verilebilen yetkinliklerinizin ortadaki düzeyi gösterilir (ortada iki düzey varsa alttaki). Yalnızca birkaç yetkinliğe dayanan sonucu kesin kabul etmeyin.",
+      domainBasis: (rated, assessed) => `Değerlendirilen ${assessed} yetkinlikten ${rated} tanesine dayanıyor`,
+      notAssessed: "Değerlendirilmedi",
       tableHeaders: { competency: "Yetkinlik", current: "Mevcut", target: "Hedef", confidence: "Güven", evidence: "Kanıt" },
       domainAnalysis: "Alan Analizi",
       strengthsPrefix: "Güçlü yönler",
