@@ -167,6 +167,9 @@ export interface CompetencyAssessmentState {
   targetLevelFutureRole?: Level;
 }
 
+/** When a person intends to address a development gap; "later" means not planned for now. */
+export type PlanTimeline = "short" | "medium" | "long" | "later";
+
 export interface AssessmentSession {
   id: string;
   createdAt: string;
@@ -179,6 +182,8 @@ export interface AssessmentSession {
   roleAnswers?: UserRoleAnswers;
   documents: UploadedDocument[];
   competencyStates: Record<string, CompetencyAssessmentState>;
+  /** The person's own choice of when to address each gap, keyed by competency id. */
+  planTimeline?: Partial<Record<string, PlanTimeline>>;
   currentQuestionQueueHint?: string[];
   completed: boolean;
 }
@@ -186,6 +191,13 @@ export interface AssessmentSession {
 // ---------------- Gap analysis & report ----------------
 
 export type Priority = "High" | "Medium" | "Low" | "N/A";
+
+/** A free CARDEA Academy module that covers a competency (see shared/academyModules.json). */
+export interface AcademyModuleRef {
+  number: number;
+  title: string;
+  url: string;
+}
 
 export interface DevelopmentGap {
   competencyId: string;
@@ -197,6 +209,10 @@ export interface DevelopmentGap {
   missingBehaviours: string[];
   developmentFocus: string[];
   suggestedEvidence: string[];
+  /** Foundational-level CARDEA Academy modules; only set when the gap starts at or below Foundational. */
+  academyModules: AcademyModuleRef[];
+  /** The person's chosen timeline for this gap, if they have chosen one. */
+  timeline?: PlanTimeline;
 }
 
 export interface CompetencyReportRow {
@@ -228,6 +244,7 @@ export interface DomainLevelSummary {
 export interface AssessmentReport {
   generatedAt: string;
   sessionId: string;
+  participantName?: string;
   lang: Lang;
   mode: AssessmentMode;
   roleAnswers?: UserRoleAnswers;
@@ -264,4 +281,39 @@ export interface FeedbackEntry {
   participantName?: string;
   page: string;
   lang: Lang;
+}
+
+// ---------------- Organisation-level training needs (admin) ----------------
+
+/** CARDEA's urgency x importance matrix: urgent+important first, neither last. */
+export type NeedQuadrant = "immediate" | "short-term" | "long-term" | "monitor";
+
+export interface OrgTrainingNeed {
+  competencyId: string;
+  competencyName: string;
+  domain: DomainId;
+  /** Completed assessments in which this competency was assessed. */
+  assessed: number;
+  /** Of those, people whose evidence-based level is below their target. */
+  withGap: number;
+  /** People whose evidence did not allow a level to be set (not counted as a gap). */
+  insufficientEvidence: number;
+  highPriority: number;
+  /** Mean number of levels below target among people with a gap. */
+  averageGapSize: number;
+  /** Mean relevance to the target role: 1 (Low) to 3 (High). */
+  importance: number;
+  /** Share (0-1) of those assessed who have a gap. */
+  urgency: number;
+  quadrant: NeedQuadrant;
+  academyModules: AcademyModuleRef[];
+}
+
+export interface OrgTrainingNeeds {
+  generatedAt: string;
+  /** Completed assessments the figures are based on. */
+  participantCount: number;
+  /** Cut-offs used for the matrix, so the screen can state them. */
+  thresholds: { importance: number; urgency: number };
+  needs: OrgTrainingNeed[];
 }

@@ -9,6 +9,7 @@ import type { AdminSessionSummary } from "../../../shared/types.js";
 import { listSessions } from "../store/sessionStore.js";
 import { buildReport } from "../engine/scoringEngine.js";
 import { listFeedback } from "../store/feedbackStore.js";
+import { buildOrgTrainingNeeds } from "../engine/orgNeeds.js";
 
 export const adminRouter = Router();
 
@@ -51,6 +52,12 @@ adminRouter.get("/admin/sessions", (req, res) => {
     .map(summarize)
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   res.json(summaries);
+});
+
+// Anonymous, aggregated across everyone who finished: no names or session ids.
+adminRouter.get("/admin/training-needs", (req, res) => {
+  if (!checkToken(req, res)) return;
+  res.json(buildOrgTrainingNeeds(listSessions()));
 });
 
 adminRouter.get("/admin/feedback", (req, res) => {

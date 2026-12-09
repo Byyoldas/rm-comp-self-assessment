@@ -1,7 +1,7 @@
 import { Router, type Request, type Response } from "express";
 import multer from "multer";
 import { randomUUID } from "node:crypto";
-import type { AssessmentMode, BehaviourTicks, Lang, Level, UploadedDocument } from "../../../shared/types.js";
+import type { AssessmentMode, BehaviourTicks, Lang, Level, PlanTimeline, UploadedDocument } from "../../../shared/types.js";
 import { allCompetencies, getLocalizedCompetency } from "../lib/framework.js";
 import { extractText } from "../lib/documentExtract.js";
 import { createSession, loadSession, saveSession } from "../store/sessionStore.js";
@@ -12,6 +12,7 @@ import { questionFor } from "../engine/questionBank.js";
 import { extractDocumentaryEvidence } from "../engine/documentaryEvidence.js";
 import { buildReport } from "../engine/scoringEngine.js";
 import { reportCsv } from "../lib/reportCsv.js";
+import { buildPlanDocx } from "../lib/planDocx.js";
 
 export const sessionRouter = Router();
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 15 * 1024 * 1024 } });
@@ -136,6 +137,23 @@ sessionRouter.post("/sessions/:id/target-level", (req, res) => {
   res.json(session.competencyStates[competencyId]);
 });
 
+const PLAN_TIMELINES: PlanTimeline[] = ["short", "medium", "long", "later"];
+
+// The person's own choice of when to address a gap. `timeline: null` clears the choice.
+sessionRouter.post("/sessions/:id/plan-timeline", (req, res) => {
+  const session = requireSession(req, res);
+  if (!session) return;
+  const { competencyId, timeline } = req.body as { competencyId?: string; timeline?: PlanTimeline | null };
+  if (!competencyId || !session.competencyStates[competencyId]) return res.status(400).json({ error: "Unknown competency for this assessment" });
+  if (timeline !== null && !PLAN_TIMELINES.includes(timeline as PlanTimeline)) return res.status(400).json({ error: "Invalid timeline" });
+
+  session.planTimeline = { ...session.planTimeline };
+  if (timeline === null) delete session.planTimeline[competencyId];
+  else session.planTimeline[competencyId] = timeline;
+  saveSession(session);
+  res.json({ competencyId, timeline });
+});
+
 sessionRouter.post("/sessions/:id/documents", upload.single("file"), async (req, res) => {
   const session = requireSession(req, res);
   if (!session) return;
@@ -206,6 +224,20 @@ sessionRouter.get("/sessions/:id/export.json", (req, res) => {
   const report = buildReport(session);
   res.setHeader("Content-Disposition", `attachment; filename="rm-comp-assessment-${session.id}.json"`);
   res.json({ session, report });
+});
+
+sessionRouter.get("/sessions/:id/development-plan.docx", async (req, res, next) => {
+  const session = requireSession(req, res);
+  if (!session) return;
+  let buffer: Buffer;
+  try {
+    buffer = await buildPlanDocx(buildReport(session));
+  } catch (err) {
+    return next(err); // Express 4 does not catch rejected promises itself
+  }
+  res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+  res.setHeader("Content-Disposition", `attachment; filename="rm-comp-development-plan-${session.id}.docx"`);
+  res.send(buffer);
 });
 
 sessionRouter.get("/sessions/:id/export.csv", (req, res) => {

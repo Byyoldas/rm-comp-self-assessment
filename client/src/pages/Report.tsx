@@ -46,6 +46,11 @@ export default function Report({
           <button className="btn-secondary" onClick={() => window.print()}>
             {s.print}
           </button>
+          {report.topDevelopmentPriorities.length > 0 && (
+            <a className="btn-secondary" href={api.planDocxUrl(session.id)}>
+              {s.exportPlan}
+            </a>
+          )}
           <a className="btn-secondary" href={api.exportJsonUrl(session.id)}>
             {s.exportJson}
           </a>
@@ -189,6 +194,7 @@ export default function Report({
                   ({g.currentLevel ? levelLabel(g.currentLevel, lang) : STRINGS[lang].dashboard.insufficientEvidence} {STRINGS[lang].gaps.arrowToTarget(levelLabel(g.targetLevel, lang))}, {STRINGS[lang].gaps.priorityLabels[g.priority === "N/A" ? "Low" : g.priority]})
                 </span>
                 <p className="text-slate-600">{g.developmentFocus[0]}</p>
+                {g.timeline && <p className="text-xs text-slate-500">{s.timelineLine(STRINGS[lang].gaps.timelineOptions[g.timeline])}</p>}
               </li>
             ))}
           </ol>

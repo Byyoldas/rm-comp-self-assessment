@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import type { AdminSessionSummary, FeedbackEntry } from "../../../shared/types";
+import type { AdminSessionSummary, FeedbackEntry, OrgTrainingNeeds } from "../../../shared/types";
 import { api } from "../api";
+import TrainingNeeds from "../components/TrainingNeeds";
 
 const TOKEN_KEY = "rmcomp_admin_token";
 
@@ -9,6 +10,7 @@ export default function Admin() {
   const [tokenInput, setTokenInput] = useState(token);
   const [sessions, setSessions] = useState<AdminSessionSummary[] | null>(null);
   const [feedback, setFeedback] = useState<FeedbackEntry[]>([]);
+  const [needs, setNeeds] = useState<OrgTrainingNeeds | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -17,9 +19,10 @@ export default function Admin() {
     setLoading(true);
     setError(null);
     try {
-      const [list, comments] = await Promise.all([api.admin.listSessions(t), api.admin.listFeedback(t)]);
+      const [list, comments, trainingNeeds] = await Promise.all([api.admin.listSessions(t), api.admin.listFeedback(t), api.admin.trainingNeeds(t)]);
       setSessions(list);
       setFeedback(comments);
+      setNeeds(trainingNeeds);
       localStorage.setItem(TOKEN_KEY, t);
     } catch (e) {
       setSessions(null);
@@ -150,6 +153,8 @@ export default function Admin() {
             </table>
           </div>
         )}
+        <h2 className="font-semibold text-slate-800 mt-8 mb-2">Training needs across the organisation</h2>
+        {needs && <TrainingNeeds data={needs} />}
         <h2 className="font-semibold text-slate-800 mt-8 mb-2">Feedback on the tool ({feedback.length})</h2>
         {feedback.length === 0 ? (
           <div className="card p-4 text-sm text-slate-500">No feedback yet.</div>

@@ -9,6 +9,8 @@ import type {
   Framework,
   Lang,
   Level,
+  OrgTrainingNeeds,
+  PlanTimeline,
   Question,
   RoleProfilesFile,
   UserRoleAnswers,
@@ -58,6 +60,10 @@ export const api = {
   setTargetLevel: (id: string, competencyId: string, targetLevelCurrentRole?: Level, targetLevelFutureRole?: Level) =>
     req(`/sessions/${id}/target-level`, { method: "POST", body: JSON.stringify({ competencyId, targetLevelCurrentRole, targetLevelFutureRole }) }),
 
+  setPlanTimeline: (id: string, competencyId: string, timeline: PlanTimeline | null) =>
+    req(`/sessions/${id}/plan-timeline`, { method: "POST", body: JSON.stringify({ competencyId, timeline }) }),
+  planDocxUrl: (id: string) => `${BASE}/sessions/${id}/development-plan.docx`,
+
   uploadDocument: (id: string, file: File) => {
     const form = new FormData();
     form.append("file", file);
@@ -79,6 +85,7 @@ export const api = {
   admin: {
     listFeedback: (token: string) => req<FeedbackEntry[]>(`/admin/feedback?token=${encodeURIComponent(token)}`),
     listSessions: (token: string) => req<AdminSessionSummary[]>(`/admin/sessions?token=${encodeURIComponent(token)}`),
+    trainingNeeds: (token: string) => req<OrgTrainingNeeds>(`/admin/training-needs?token=${encodeURIComponent(token)}`),
     exportAllJsonUrl: (token: string) => `${BASE}/admin/export.json?token=${encodeURIComponent(token)}`,
     exportAllCsvUrl: (token: string) => `${BASE}/admin/export.csv?token=${encodeURIComponent(token)}`,
   },

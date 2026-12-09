@@ -108,6 +108,14 @@ export interface Strings {
     developmentFocus: string;
     suggestedEvidence: string;
     arrowToTarget: (target: string) => string;
+    timelineLabel: string;
+    timelineUnset: string;
+    timelineOptions: { short: string; medium: string; long: string; later: string };
+    timelineSaveFailed: string;
+    academyHeading: string;
+    academyNote: string;
+    academyModule: (n: number) => string;
+    downloadPlan: string;
     back: string;
     generateReport: string;
     loading: string;
@@ -118,6 +126,8 @@ export interface Strings {
     print: string;
     exportJson: string;
     exportCsv: string;
+    exportPlan: string;
+    timelineLine: (label: string) => string;
     executiveSummary: string;
     roleProfile: string;
     jobTitleLabel: string;
@@ -277,6 +287,14 @@ export const STRINGS: Record<Lang, Strings> = {
       developmentFocus: "Development focus",
       suggestedEvidence: "Evidence you could build toward this",
       arrowToTarget: (target) => `→ target ${target}`,
+      timelineLabel: "When will you address this?",
+      timelineUnset: "Choose…",
+      timelineOptions: { short: "Short-term (within 6 months)", medium: "Medium-term (within 1 year)", long: "Long-term (over 1 year)", later: "Not planned for now" },
+      timelineSaveFailed: "Couldn't save your choice. Please try again.",
+      academyHeading: "Free CARDEA Academy training",
+      academyNote: "Online, in English, covers foundational skills.",
+      academyModule: (n) => `Module ${n}`,
+      downloadPlan: "Download development plan (Word)",
       back: "Back to profile",
       generateReport: "Generate final report",
       loading: "Loading gap analysis…",
@@ -287,6 +305,8 @@ export const STRINGS: Record<Lang, Strings> = {
       print: "Print / Save as PDF",
       exportJson: "Export JSON",
       exportCsv: "Export CSV",
+      exportPlan: "Development plan (Word)",
+      timelineLine: (label) => `Timeline: ${label}`,
       executiveSummary: "Executive Summary",
       roleProfile: "Role Profile",
       jobTitleLabel: "Job title",
@@ -442,6 +462,14 @@ export const STRINGS: Record<Lang, Strings> = {
       developmentFocus: "Gelişim odağı",
       suggestedEvidence: "Toplayabileceğiniz kanıtlar",
       arrowToTarget: (target) => `→ hedef ${target}`,
+      timelineLabel: "Bunu ne zaman ele alacaksınız?",
+      timelineUnset: "Seçin…",
+      timelineOptions: { short: "Kısa vade (6 ay içinde)", medium: "Orta vade (1 yıl içinde)", long: "Uzun vade (1 yıldan uzun)", later: "Şimdilik planlanmadı" },
+      timelineSaveFailed: "Seçiminiz kaydedilemedi. Lütfen tekrar deneyin.",
+      academyHeading: "Ücretsiz CARDEA Academy eğitimi",
+      academyNote: "Çevrimiçi, İngilizce, temel düzey becerileri kapsar.",
+      academyModule: (n) => `Modül ${n}`,
+      downloadPlan: "Gelişim planını indir (Word)",
       back: "Profile dön",
       generateReport: "Nihai raporu oluştur",
       loading: "Açık analizi yükleniyor…",
@@ -452,6 +480,8 @@ export const STRINGS: Record<Lang, Strings> = {
       print: "Yazdır / PDF olarak kaydet",
       exportJson: "JSON olarak dışa aktar",
       exportCsv: "CSV olarak dışa aktar",
+      exportPlan: "Gelişim planı (Word)",
+      timelineLine: (label) => `Vade: ${label}`,
       executiveSummary: "Yönetici Özeti",
       roleProfile: "Rol Profili",
       jobTitleLabel: "İş unvanı",

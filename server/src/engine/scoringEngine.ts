@@ -18,6 +18,7 @@ import type {
 } from "../../../shared/types.js";
 import { getLocalizedCompetency, localizeFramework } from "../lib/framework.js";
 import { REPORT_TEXT, levelLabel } from "../i18n/reportText.js";
+import { academyModulesFor } from "../lib/academy.js";
 
 const LEVELS: Level[] = ["Foundational", "Intermediate", "Advanced", "Expert"];
 
@@ -72,6 +73,7 @@ export function computeGap(state: CompetencyAssessmentState, targetLevel: Level 
       missingBehaviours: [],
       developmentFocus: [text.insufficientEvidenceDevelopmentFocus],
       suggestedEvidence: suggestedEvidenceFor(state.competencyId, lang),
+      academyModules: academyModulesFor(state.competencyId),
     };
   }
 
@@ -106,6 +108,8 @@ export function computeGap(state: CompetencyAssessmentState, targetLevel: Level 
     missingBehaviours: missingBehaviours.length > 0 ? missingBehaviours : [text.behaviourNotYetDemonstrated(levelLabel(LEVELS[currentIdx + 1], lang))],
     developmentFocus: developmentActivitiesFor(missingBehaviours, lang),
     suggestedEvidence: suggestedEvidenceFor(state.competencyId, lang),
+    // The Academy teaches foundational skills: pointing someone at Intermediate or above to it would mislead.
+    academyModules: currentIdx <= 0 ? academyModulesFor(state.competencyId) : [],
   };
 }
 
@@ -143,6 +147,19 @@ export function domainName(id: DomainId, lang: Lang = "en"): string {
   return localizeFramework(lang).meta.domains.find((d) => d.id === id)?.name ?? id;
 }
 
+/** Every development gap for the session, most important first. */
+export function collectGaps(session: AssessmentSession): DevelopmentGap[] {
+  const lang = session.lang ?? "en";
+  const gaps: DevelopmentGap[] = [];
+  for (const state of Object.values(session.competencyStates)) {
+    if (state.status === "skipped-low-relevance" && state.evidence.length === 0) continue;
+    const gap = computeGap(state, state.targetLevelCurrentRole ?? state.targetLevelFutureRole, lang);
+    if (gap) gaps.push({ ...gap, timeline: session.planTimeline?.[gap.competencyId] });
+  }
+  const priorityOrder: Record<Priority, number> = { High: 0, Medium: 1, Low: 2, "N/A": 3 };
+  return gaps.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
+}
+
 export function buildReport(session: AssessmentSession): AssessmentReport {
   const lang = session.lang ?? "en";
   const text = REPORT_TEXT[lang];
@@ -171,14 +188,7 @@ export function buildReport(session: AssessmentSession): AssessmentReport {
     .slice(0, 6)
     .map((r) => text.topStrengthEntry(r.competencyName, levelLabel(r.currentLevel as Level, lang), r.confidenceLabel, r.evidenceStrengthLabel));
 
-  const gaps: DevelopmentGap[] = [];
-  for (const state of states) {
-    const target = state.targetLevelCurrentRole ?? state.targetLevelFutureRole;
-    const gap = computeGap(state, target, lang);
-    if (gap) gaps.push(gap);
-  }
-  const priorityOrder: Record<Priority, number> = { High: 0, Medium: 1, Low: 2, "N/A": 3 };
-  const topDevelopmentPriorities = gaps.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]).slice(0, 8);
+  const topDevelopmentPriorities = collectGaps(session).slice(0, 8);
 
   const uncertaintyNotes: string[] = [];
   for (const r of rows) {
@@ -201,6 +211,7 @@ export function buildReport(session: AssessmentSession): AssessmentReport {
   return {
     generatedAt: new Date().toISOString(),
     sessionId: session.id,
+    participantName: session.participantName,
     lang,
     mode: session.mode,
     roleAnswers: session.roleAnswers,

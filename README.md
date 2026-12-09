@@ -184,6 +184,26 @@ and/or their described future role, with a role-profile-based suggestion offered
 point the user can freely override. Users choose whether to assess against their current role,
 a future role, or both (`RoleProfile.tsx`).
 
+## Development plan and training needs (after the CARDEA toolkit)
+
+Inspired by the CARDEA project's toolkit (self-assessment, training needs analysis, development plan):
+
+- **Timeline per gap.** On the Gap Analysis page each gap has a selector: short term (6 months),
+  medium term (1 year), long term, or "not planned for now". Stored as `session.planTimeline`
+  (`POST /api/sessions/:id/plan-timeline`) and carried on `DevelopmentGap.timeline`.
+- **Development plan (Word).** `GET /api/sessions/:id/development-plan.docx` (`server/src/lib/planDocx.ts`,
+  wording in `server/src/i18n/planText.ts`, English or Turkish to match the assessment). Gaps are ordered by the
+  chosen timeline; gaps put off to "later" are listed separately. Fields for projects, evaluation and manager
+  sign-off are left blank to complete by hand.
+- **CARDEA Academy modules.** `shared/academyModules.json` maps RM Comp competencies to the Academy's free modules.
+  The module list was read from a screenshot of cardeahub.eu/cardea-academy, and the competency-to-module mapping is
+  this tool's own proposal, not CARDEA's: review it. Modules are suggested only where the gap starts at Foundational or
+  below, because the Academy teaches foundational skills.
+- **Organisation training needs (admin).** `GET /api/admin/training-needs?token=…` and a section on `/admin`:
+  across completed assessments, each competency's share of people below target (urgency) and average relevance to
+  their target role (importance), placed in CARDEA's urgency x importance matrix (`server/src/engine/orgNeeds.ts`).
+  Anonymous: no names or session ids. Missing evidence is reported but not counted as a gap.
+
 ## Evidence handling
 
 - **Written examples with ticked behaviours** — the primary evidence source, scored as above.
